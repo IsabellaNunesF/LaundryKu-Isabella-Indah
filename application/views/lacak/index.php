@@ -15,5 +15,5 @@
 <?php foreach ($det as $d): ?><tr><td><?= h($d['nama_layanan']) ?> (<?= h($d['paket_ukuran']) ?>)</td><td><?= (float)$d['jumlah'] ?><?= $d['kategori'] === 'Kiloan' ? ' Kg' : '' ?></td></tr><?php endforeach; ?></table>
 <p class="small text-muted mb-0">Tanggal estimasi untuk bed cover, sprei, dan sepatu berupa perkiraan (4 sampai 5 hari).</p>
 <?php endif; ?></div></main>
-<footer class="bg-dark text-light text-center py-3 small">Laundry Salma &middot; Desain oleh <a class="text-light" href="https://templatemo.com" target="_blank" rel="noopener">TemplateMo</a></footer>
+<footer class="bg-dark text-light text-center py-3 small">Laundry Salma</footer>
 </body></html>

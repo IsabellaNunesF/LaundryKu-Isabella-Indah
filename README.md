@@ -274,3 +274,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 63: watermark di belakang isi
 - Watermark pindah ke belakang teks, kartu, dan menu samping.
 - Kartu dan tabel dibuat tembus sebagian supaya logo tetap kelihatan di tengah.
+
+### Tahap 64: tulisan TemplateMo dihapus
+- Footer login dan tracking hanya menulis "Laundry Salma".

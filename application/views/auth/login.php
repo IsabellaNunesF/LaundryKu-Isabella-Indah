@@ -13,5 +13,5 @@
 <label class="form-label" for="password">Password</label><input id="password" type="password" name="password" class="form-control mb-4" required>
 <button class="btn btn-success text-white">Masuk</button></form>
 </div></main>
-<footer class="bg-dark text-light text-center py-3 small">Laundry Salma &middot; Desain oleh <a class="text-light" href="https://templatemo.com" target="_blank" rel="noopener">TemplateMo</a></footer>
+<footer class="bg-dark text-light text-center py-3 small">Laundry Salma</footer>
 </body></html>
