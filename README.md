@@ -188,3 +188,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 40: tampilan minimalis
 - Warna diambil dari logo, latar terang, garis tipis tanpa bayangan. Hanya CSS yang berubah; alur dan isi halaman tetap.
+
+### Tahap 41: logo LaundryKu
+- Logo baru (tanpa tulisan "Sistem Informasi Laundry") di bilah atas, login, lacak, dan profil.
+- Watermark diganti logo ini, lebih kecil, diam di tengah layar saat digulir, termasuk saat nota dibuka. Menggantikan watermark Tahap 12.

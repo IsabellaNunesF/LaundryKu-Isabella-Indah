@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="<?= base_url('assets/zay/css/bootstrap.min.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/zay/css/templatemo.min.css') ?>">
 <link rel="stylesheet" href="<?= base_url('assets/publik.css') ?>"></head><body>
-<nav class="navbar bg-white shadow-sm"><div class="container justify-content-center"><span class="navbar-brand logo h1 m-0 text-success"><b>Laundry</b>Ku</span></div></nav>
+<nav class="navbar bg-white shadow-sm"><div class="container justify-content-center"><span class="navbar-brand logo h1 m-0 text-success"><img src="<?= base_url('assets/img/logo-head.png') ?>" alt="LaundryKu" height="34"></span></div></nav>
 <main><div class="kartu">
 <h1 class="text-center">Selamat datang</h1>
 <p class="text-center text-muted">Masuk untuk mengelola order Laundry Salma</p>

@@ -66,15 +66,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media(max-width:767px){.content{padding:18px 14px}.main-header .navbar{border-top:0}}
 @media print{.main-header,.main-sidebar,.noprint{display:none}.content-wrapper{margin-left:0!important}}
 
-/* Watermark logo bulat di tengah halaman. pointer-events:none supaya tombol tetap bisa diklik. */
-body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/min(70vmin,520px) no-repeat;opacity:.05;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media(min-width:768px){body.sidebar-mini:after{left:230px}}
-/* watermark milik nota, ikut di tengah nota */
-.nota{position:relative}
-.nota:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/auto 90% no-repeat;opacity:.1;pointer-events:none}
+/* Watermark logo diam di tengah layar, tidak ikut digulir. pointer-events:none supaya tombol tetap bisa diklik. */
+body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-laundryku.png) center/auto min(42vmin,300px) no-repeat;opacity:.08;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(min-width:768px){body.sidebar-mini:after{left:230px}body.sidebar-mini.sidebar-collapse:after{left:50px}}
 .nota pre{min-height:320px;background:none;border:0}
-/* nota terbuka: cukup satu watermark, supaya tidak menumpuk */
-body:has(.nota[open]):after{display:none}
+.main-header .logo-lg img{height:34px;vertical-align:middle}.main-header .logo-mini img{height:30px;vertical-align:middle}
 .profil{max-width:420px;margin:0 auto;text-align:center}
 .profil .kartu{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin:16px 0}
 .profil .kartu img{width:120px;height:120px;border-radius:50%;object-fit:cover}

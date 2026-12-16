@@ -17,7 +17,7 @@ if ($u['peran'] === 'Pemilik') array_push($menu, ['layanan', 'Layanan dan Tarif'
 </head><body class="hold-transition skin-blue sidebar-mini">
 <div class="wrapper">
 <header class="main-header">
-<a href="<?= site_url() ?>" class="logo"><span class="logo-mini"><b>LK</b></span><span class="logo-lg"><b>Laundry</b>Ku</span></a>
+<a href="<?= site_url() ?>" class="logo"><span class="logo-mini"><img src="<?= base_url('assets/img/logo-mark.png') ?>" alt="LaundryKu"></span><span class="logo-lg"><img src="<?= base_url('assets/img/logo-head.png') ?>" alt="LaundryKu"></span></a>
 <nav class="navbar navbar-static-top">
 <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button"><span class="sr-only">Buka menu</span></a>
 <div class="navbar-custom-menu"><ul class="nav navbar-nav">
