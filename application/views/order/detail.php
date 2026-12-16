@@ -9,14 +9,14 @@
 <?php endif; ?>
 </div>
 
-<table><tr><th>Layanan</th><th>Jumlah</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr>
+<table class="kartu-hp"><tr class="kepala"><th>Layanan</th><th>Jumlah</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr>
 <?php foreach ($det as $d): ?><tr><td><?= h($d['nama_layanan']) ?> (<?= h($d['paket_ukuran']) ?>)</td><td><?= (float)$d['jumlah'] ?><?= $d['kategori'] === 'Kiloan' ? ' Kg' : '' ?></td><td><?= rupiah($d['harga_satuan']) ?></td><td><?= rupiah($d['subtotal']) ?></td><td><?= h($d['keterangan']) ?></td></tr><?php endforeach; ?>
-<tr><th colspan="3" class="kanan">Total</th><th colspan="2"><?= rupiah($o['total']) ?></th></tr>
-<tr><td colspan="3" class="kanan">Sudah dibayar</td><td colspan="2"><?= rupiah($dibayar) ?></td></tr>
-<tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
+<tr class="jumlah"><th colspan="3" class="kanan">Total</th><th colspan="2"><?= rupiah($o['total']) ?></th></tr>
+<tr class="jumlah"><td colspan="3" class="kanan">Sudah dibayar</td><td colspan="2"><?= rupiah($dibayar) ?></td></tr>
+<tr class="jumlah"><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
 
 <h3>Pembayaran</h3>
-<table><tr><th>Kode</th><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th><?php $pemilik = user()['peran'] === 'Pemilik'; if ($pemilik): ?><th class="noprint">Koreksi</th><?php endif; ?></tr>
+<table class="kartu-hp"><tr class="kepala"><th>Kode</th><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th><?php $pemilik = user()['peran'] === 'Pemilik'; if ($pemilik): ?><th class="noprint">Koreksi</th><?php endif; ?></tr>
 <?php foreach ($bay as $b): ?><tr><td><?= h($b['id_bayar']) ?></td><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
 <td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . site_url('bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td><?php if ($pemilik): ?>
 <td class="noprint"><form method="post" onsubmit="return confirm('Batalkan pembayaran ini? Catatan dan foto buktinya dihapus permanen.')"><?= csrf_field() ?><input type="hidden" name="aksi" value="batal_bayar"><input type="hidden" name="id_bayar" value="<?= h($b['id_bayar']) ?>"><button class="btn btn-danger" style="background:#dd4b39">Batalkan pembayaran</button></form></td><?php endif; ?></tr>
@@ -42,7 +42,7 @@
 <p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
 
 <h3>Antar jemput (gratis)</h3>
-<table><tr><th>Kode</th><th>Jadwal jemput</th><th>Jadwal antar</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
+<table class="kartu-hp"><tr class="kepala"><th>Kode</th><th>Jadwal jemput</th><th>Jadwal antar</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
 <?php foreach ($aj as $a): ?><tr><td><?= h($a['id_aj']) ?></td><td><?= tgl_jam($a['jadwal_jemput']) ?></td><td><?= tgl_jam($a['jadwal_antar']) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
 <?php endforeach; if (!$aj): ?><tr><td colspan="5">Belum ada antar jemput.</td></tr><?php endif; ?></table>
 <form method="post" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="antar"><input type="hidden" name="no" value="<?= h($no) ?>">

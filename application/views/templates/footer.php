@@ -8,6 +8,12 @@
 <script src="<?= base_url('assets/adminlte/dist/js/adminlte.min.js') ?>"></script>
 <script>
 $('.content table').wrap('<div class="table-wrap"></div>');
+// Di HP tabel .kartu-hp jadi kartu: judul kolom disalin jadi label tiap isian. Harus sebelum DataTables.
+$('table.kartu-hp').each(function () {
+  var $t = $(this), nama = $t.find('tr.kepala th').map(function () { return $(this).text().trim(); }).get();
+  $t.parent().addClass('wrap-kartu');
+  $t.find('tr:not(.kepala)').children('td:not([colspan])').each(function () { $(this).attr('data-label', nama[this.cellIndex]); });
+});
 $('.js-data-table').each(function () {
   var $t = $(this), $kepala = $t.find('tr:first');
   if ($t.find('td[colspan]').length) return; // tabel kosong

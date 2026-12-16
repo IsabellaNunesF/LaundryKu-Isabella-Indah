@@ -255,3 +255,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 57: sasaran ketuk 44px
 - Link, tombol, centang, halaman tabel, dan tombol menu minimal 44px.
+
+### Tahap 58: tabel jadi kartu di HP
+- Di bawah 768px: baris layanan, Daftar Order, detail order, dan Pelanggan tampil sebagai kartu.

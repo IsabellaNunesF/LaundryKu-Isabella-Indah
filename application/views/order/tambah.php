@@ -6,7 +6,7 @@
 <?php foreach ($pel as $p): ?><option value="<?= h($p['id_pelanggan']) ?>" data-alamat="<?= h($p['alamat']) ?>" <?= ($_POST['id_pelanggan'] ?? '') === $p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
 <a class="tautan" href="<?= site_url('pelanggan') ?>?kembali=1">+ pelanggan baru</a>
 <h3>Layanan</h3>
-<table id="tb"><tr><th>Layanan</th><th>Jumlah (Kg / satuan)</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr></table>
+<table id="tb" class="kartu-hp"><tr class="kepala"><th>Layanan</th><th>Jumlah (Kg / satuan)</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr></table>
 <p><button type="button" class="btn abu" onclick="tambah()">+ Tambah baris layanan</button></p>
 <p><b>Total: <span id="total">Rp0</span></b><br>Estimasi selesai: <b id="estimasi">-</b></p>
 <?php $lama = $_POST; $alamat = ''; $estimasi = null; require APPPATH . 'views/order/_antar.php'; ?>
@@ -19,10 +19,10 @@ function tambah() {
   const tr = document.createElement('tr');
   let opt = '<option value="">- pilih -</option>';
   L.forEach(l => opt += `<option value="${l.id_layanan}">${l.nama_layanan} - ${l.paket_ukuran}</option>`);
-  tr.innerHTML = `<td><select name="id_layanan[]" onchange="pilih(this)">${opt}</select></td>
-   <td><input name="jumlah[]" type="number" step="0.01" min="0" style="width:90px" oninput="hitung()"></td>
-   <td><input name="harga[]" type="number" style="width:100px" readonly></td>
-   <td class="sub">Rp0</td><td><input name="ket[]" style="width:130px"></td>`;
+  tr.innerHTML = `<td data-label="Layanan"><select name="id_layanan[]" onchange="pilih(this)">${opt}</select></td>
+   <td data-label="Jumlah (Kg / satuan)"><input name="jumlah[]" type="number" step="0.01" min="0" oninput="hitung()"></td>
+   <td data-label="Harga satuan"><input name="harga[]" type="number" readonly></td>
+   <td class="sub" data-label="Subtotal">Rp0</td><td data-label="Keterangan"><input name="ket[]"></td>`;
   document.getElementById('tb').appendChild(tr);
 }
 function pilih(sel) {

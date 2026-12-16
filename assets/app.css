@@ -121,3 +121,18 @@ body{font-size:16px}
 .content label.centang{min-height:44px}
 .content input:not([type=checkbox]),.content select{min-height:44px}
 .content .pagination>li>a,.content .pagination>li>span{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+
+/* Di bawah 768px: satu baris jadi satu kartu, label di kiri, nilai di kanan */
+@media(min-width:768px){#tb [name="jumlah[]"]{width:90px}#tb [name="harga[]"]{width:100px}#tb [name="ket[]"]{width:130px}}
+@media screen and (max-width:767px){
+.content .wrap-kartu{background:none;border:0;border-radius:0;overflow:visible}
+.content .kartu-hp,.content .kartu-hp tbody{display:block}
+.content .kartu-hp thead,.content .kartu-hp tr.kepala{display:none}
+.content .kartu-hp tr{display:flex;flex-direction:column;background:#fff;border:1px solid var(--garis);border-radius:10px;padding:6px 0;margin-bottom:12px}
+.content .kartu-hp td,.content .kartu-hp th{display:flex;justify-content:space-between;align-items:center;gap:12px;width:auto;border:0;padding:4px 14px;text-align:right;white-space:normal;overflow-wrap:anywhere}
+.content .kartu-hp td[data-label]:before{content:attr(data-label);flex:none;max-width:45%;text-align:left;font-weight:600;font-size:14px;color:var(--redup)}
+.content .kartu-hp td>select,.content .kartu-hp td>input{min-width:0;width:60%}
+.content .kartu-hp td[colspan]:only-child{justify-content:center;text-align:center}
+.content .kartu-hp tr.jumlah{flex-direction:row;justify-content:space-between}
+.content .daftar-order td:nth-child(6){order:-3}.content .daftar-order td:nth-child(7){order:-2}.content .daftar-order td:nth-child(8){order:-1}
+}
