@@ -1,39 +1,86 @@
-/* Penyesuaian kelas aplikasi di atas AdminLTE. Ganti tampilan cukup lewat berkas ini. */
-.content .card{background:#fff;border-top:3px solid #3c8dbc;border-radius:3px;box-shadow:0 1px 1px rgba(0,0,0,.1);padding:14px;margin-bottom:20px}
-.content .row{display:flex;flex-wrap:wrap;gap:15px;margin:0}.content .row:before,.content .row:after{display:none}
+/* Tampilan minimalis di atas AdminLTE. Warna diambil dari logo Laundry Salma. */
+:root{--tinta:#1c2b3a;--redup:#5f6f7f;--biru:#23507a;--biru-tua:#1a3d5e;--air:#e4f1fa;--riak:#8cc2e6;--latar:#f7fafc;--garis:#e2eaf1}
+
+body,h1,h2,h3,h4,.main-header .logo{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+body{color:var(--tinta);font-size:14.5px;font-variant-numeric:tabular-nums}
+.content-wrapper,.main-footer{background:var(--latar)}
+.content{padding:28px 30px}
+.content h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
+.content h3{font-size:16px;font-weight:600;margin:30px 0 12px}
+.content a{color:var(--biru)}.content a.btn{color:#fff}
+.main-footer{border:0;color:var(--redup);font-size:12.5px;padding:14px 30px}
+
+/* Kepala dan menu samping: putih, dipisah garis tipis */
+.skin-blue .main-header .navbar,.skin-blue .main-header .logo,.skin-blue .main-header .logo:hover{background:#fff;color:var(--biru);border-bottom:1px solid var(--garis)}
+.skin-blue .main-header .navbar .sidebar-toggle,.skin-blue .main-header .navbar .nav>li>a,.main-header .keluar button{color:var(--redup)}
+.skin-blue .main-header .navbar .sidebar-toggle:hover,.skin-blue .main-header li a:hover,.main-header .keluar button:hover{background:var(--air);color:var(--biru)}
+.skin-blue .main-sidebar{background:#fff;border-right:1px solid var(--garis)}
+.skin-blue .sidebar-menu>li.header{background:#fff;color:var(--redup);font-size:12px;padding-top:18px}
+.skin-blue .sidebar-menu>li>a{color:var(--redup);border-left:0;margin:2px 10px;border-radius:8px}
+.skin-blue .sidebar-menu>li.active>a,.skin-blue .sidebar-menu>li:hover>a{background:var(--air);color:var(--biru);font-weight:600}
+@media(min-width:768px){.sidebar-mini.sidebar-collapse .sidebar-menu>li>a{margin:2px 4px}}
+
+/* Kartu dan tata letak */
+.content .card{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:18px;margin-bottom:20px}
+.content .row{display:flex;flex-wrap:wrap;gap:14px;margin:0}.content .row:before,.content .row:after{display:none}
 .content .row>div{flex:1;min-width:180px}
-.content table{width:100%;background:#fff;margin-bottom:20px}
-.content th,.content td{border:1px solid #ddd;padding:8px;vertical-align:top}.content th{background:#f4f6f9}
-.table-wrap{overflow-x:auto}
-input:not([type=checkbox]),select,textarea{padding:6px 8px;border:1px solid #ccc;border-radius:3px;max-width:100%}
-.content label{display:block;margin:8px 0 3px}
-.btn{background:#3c8dbc;color:#fff}.btn:hover,.btn:focus{background:#367fa9;color:#fff}
-.btn.abu{background:#7d8798}.btn.wa{background:#25a244}
-.ok,.err{padding:10px 14px;border-radius:3px;margin-bottom:15px}
-.ok{background:#dff0d8;color:#2b542c}.err{background:#f2dede;color:#a94442}
-.kanan{text-align:right}.kecil{font-size:12px;color:#666}
+
+/* Tabel: hanya garis mendatar */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--garis);border-radius:10px;margin-bottom:22px}
+.content .table-wrap table{width:100%;margin:0!important;border:0}
+.content th,.content td{border:0;border-bottom:1px solid var(--garis);padding:11px 14px;vertical-align:top}
+.content tr:last-child>td,.content tr:last-child>th{border-bottom:0}
+.content th{color:var(--redup);font-weight:600;font-size:13px;white-space:nowrap}
+.content tr:hover>td{background:var(--latar)}
+.dataTables_wrapper>.row{padding:10px 14px;align-items:center}
+
+/* Isian dan tombol */
+input:not([type=checkbox]),select,textarea{padding:8px 11px;border:1px solid #cbd8e3;border-radius:8px;max-width:100%;background:#fff;color:var(--tinta)}
+input[readonly]{background:var(--latar)}
+input:focus,select:focus,textarea:focus{border-color:var(--biru);outline:3px solid var(--air)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--riak);outline-offset:2px}
+.content label{display:block;margin:8px 0 5px;font-weight:600;font-size:13px;color:var(--redup)}
+.btn,.btn:hover,.btn:focus{border-radius:8px;border:1px solid transparent;color:#fff;padding:8px 16px;font-weight:600}
+.btn{background:var(--biru)}.btn:hover,.btn:focus{background:var(--biru-tua)}
+.btn.abu{background:#fff;border-color:#cbd8e3;color:var(--tinta)}.content a.btn.abu{color:var(--tinta)}.btn.abu:hover{background:var(--air)}
+.btn.wa{background:#1d7a46}.btn.wa:hover{background:#166138}
+.content .btn-danger{background:#fff!important;border-color:#e8b9b5;color:#a8362c}.content .btn-danger:hover{background:#fbeceb!important}
+.btn:disabled{opacity:.55}
+
+/* Pesan dan label status */
+.ok,.err{padding:11px 15px;border-radius:8px;margin-bottom:16px}
+.ok{background:#e6f4ea;color:#1f5c36}.err{background:#fbeceb;color:#8f2d25}
+.badge{border-radius:6px;padding:4px 9px;font-weight:600;background:var(--air);color:var(--biru);vertical-align:middle}
+.badge.bg-green{background:#e6f4ea!important;color:#1f5c36!important}
+.badge.bg-yellow{background:#fdf3dc!important;color:#7a5300!important}
+.badge.bg-red{background:#fbeceb!important;color:#8f2d25!important}
+.kanan{text-align:right}.kecil{font-size:12.5px;color:var(--redup)}
+
+/* Ringkasan Beranda: angka besar dengan garis air di bawahnya */
+.content .small-box{background:#fff!important;color:var(--tinta)!important;border:1px solid var(--garis);border-bottom:4px solid var(--riak);border-radius:10px;box-shadow:none;margin:0 0 16px}
+.content .small-box .inner{padding:16px 18px}.content .small-box h3{font-size:34px;font-weight:600;margin:0 0 2px}
+.content .small-box p{color:var(--redup);margin:0}
+.content .small-box .icon{display:none}
+
 .main-header .keluar{display:inline;float:left}.main-header .keluar button{background:none;border:0;border-radius:0;height:50px;padding:0 15px}
+@media(max-width:767px){.content{padding:18px 14px}.main-header .navbar{border-top:0}}
 @media print{.main-header,.main-sidebar,.noprint{display:none}.content-wrapper{margin-left:0!important}}
 
-/* Palet Zay (acuan): hijau #59ab6e, gelap #212934, latar #e9eef5 */
-.skin-blue .main-header .navbar,.skin-blue .main-header .logo,.skin-blue .main-header .logo:hover,.skin-blue .main-header .navbar .sidebar-toggle:hover,.skin-blue .main-header li a:hover{background-color:#59ab6e}
-.skin-blue .main-sidebar,.skin-blue .sidebar-menu>li.header{background:#212934}
-.skin-blue .sidebar-menu>li.active>a,.skin-blue .sidebar-menu>li:hover>a{background:#2c3644;border-left-color:#59ab6e}
-.content-wrapper{background:#e9eef5}.content a{color:#3f8a53}.content a.btn{color:#fff}
-.content .card{border:0;border-radius:12px;box-shadow:0 4px 14px rgba(33,41,52,.08);padding:18px}
-.btn,.btn:hover,.btn:focus{border-radius:8px}.btn{background:#59ab6e}.btn:hover,.btn:focus{background:#4a925d}
-.content th{background:#f3f6fa}
-.content .small-box{border-radius:12px;overflow:hidden}.content .small-box h3{margin-top:0}
-
 /* Watermark logo bulat di tengah halaman. pointer-events:none supaya tombol tetap bisa diklik. */
-body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/min(70vmin,520px) no-repeat;opacity:.08;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/min(70vmin,520px) no-repeat;opacity:.05;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media(min-width:768px){body.sidebar-mini:after{left:230px}}
 /* watermark milik nota, ikut di tengah nota */
 .nota{position:relative}
 .nota:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/auto 90% no-repeat;opacity:.1;pointer-events:none}
-.nota pre{min-height:320px;background:none}
+.nota pre{min-height:320px;background:none;border:0}
 /* nota terbuka: cukup satu watermark, supaya tidak menumpuk */
 body:has(.nota[open]):after{display:none}
 .profil{max-width:420px;margin:0 auto;text-align:center}
-.profil .kartu{background:#fff;border-top:4px solid #59ab6e;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(33,41,52,.08)}
-.profil .kartu img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #59ab6e}
+.profil .kartu{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin:16px 0}
+.profil .kartu img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+
+/* Tabel pencarian (DataTables) */
+.content .dataTables_wrapper>.row>.col-sm-12{padding:0}
+.content .dataTables_wrapper>.row:not(:nth-child(2))>div{padding:0 4px}
+.pagination>li>a,.pagination>li>span{border-color:var(--garis);color:var(--biru)}
+.pagination>.active>a,.pagination>.active>a:hover,.pagination>.active>a:focus{background:var(--biru);border-color:var(--biru)}

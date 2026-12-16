@@ -185,3 +185,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 39: nominal pembayaran dalam rupiah
 - Kolom nominal tampil sebagai `Rp 150.000,00` saat diisi.
+
+### Tahap 40: tampilan minimalis
+- Warna diambil dari logo, latar terang, garis tipis tanpa bayangan. Hanya CSS yang berubah; alur dan isi halaman tetap.
