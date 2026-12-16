@@ -45,9 +45,11 @@
 <table class="kartu-hp"><tr class="kepala"><th>Kode</th><th>Jadwal jemput</th><th>Jadwal antar</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
 <?php foreach ($aj as $a): ?><tr><td><?= h($a['id_aj']) ?></td><td><?= tgl_jam($a['jadwal_jemput']) ?></td><td><?= tgl_jam($a['jadwal_antar']) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
 <?php endforeach; if (!$aj): ?><tr><td colspan="5">Belum ada antar jemput.</td></tr><?php endif; ?></table>
+<?php if (!$aj && !in_array($o['status'], ['Diambil', 'Diantar'], true)): ?>
 <form method="post" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="antar"><input type="hidden" name="no" value="<?= h($no) ?>">
 <?php $alamat = $o['alamat_pel']; $estimasi = tgl($o['tgl_estimasi']); require APPPATH . 'views/order/_antar.php'; ?>
 <p><button class="btn">Catat antar jemput</button></p></form>
+<?php endif; ?>
 
 <?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>
 <script>

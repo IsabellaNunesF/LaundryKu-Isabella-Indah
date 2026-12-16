@@ -89,16 +89,20 @@ try {
     cek((int)$satu('SELECT COUNT(*) FROM pembayaran') === 0, 'bayar melebihi tagihan ditolak');
     $karyawan->kirim("order/detail/$no", ['aksi' => 'bayar', 'tgl_bayar' => $hari, 'metode' => 'Cash', 'nominal' => 'Rp 16.450,00']);
     cek((int)$satu('SELECT SUM(nominal) FROM pembayaran') === 16450, 'pembayaran tercatat');
+    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Jalan Uji', 'jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
+    cek($satu('SELECT id_aj FROM antar_jemput') === 'AJ001', 'kode antar jemput AJ001');
+    cek($satu('SELECT jadwal_antar FROM antar_jemput') === null, 'jadwal antar boleh kosong');
+    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Lagi', 'jadwal_jemput' => $hari . 'T11:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
+    cek((int)$satu('SELECT COUNT(*) FROM antar_jemput') === 1, 'antar jemput hanya bisa diisi sekali');
+    cek(strpos($karyawan->buka('antar-jemput'), '>Telah dijemput<') === false, 'masih Diterima belum ditandai dijemput');
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
     foreach (['Diterima', 'Diproses', 'Selesai'] as $mundur) $karyawan->kirim('order/status', ['no' => $no, 'status' => $mundur], "order/detail/$no");
     cek($satu("SELECT status FROM `order` WHERE no_order='$no'") === 'Diambil', 'order yang sudah diambil tidak bisa mundur');
     cek(strpos($karyawan->buka('order'), '>Selesai</span>') !== false, 'order yang sudah diambil ditandai selesai');
+    cek(strpos($karyawan->buka('antar-jemput'), '>Telah dijemput<') !== false, 'antar jemput ditandai telah dijemput');
 
     cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');
-    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Jalan Uji', 'jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
-    cek($satu('SELECT id_aj FROM antar_jemput') === 'AJ001', 'kode antar jemput AJ001');
-    cek($satu('SELECT jadwal_antar FROM antar_jemput') === null, 'jadwal antar boleh kosong');
     $db->exec("UPDATE layanan SET harga_max=9000 WHERE id_layanan='KL001'"); // sisa data lama, harus diabaikan
     $n0 = $satu('SELECT COUNT(*) FROM `order`');
     $karyawan->kirim('order/tambah', ['id_pelanggan' => $idPel, 'id_layanan' => ['KL001'], 'jumlah' => ['1'], 'harga' => [9000], 'ket' => ['']]);

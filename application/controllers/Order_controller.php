@@ -96,7 +96,9 @@ class Order_controller extends Controller {
             elseif ($aksi === 'batal_bayar') $this->batalBayar($no);
             elseif ($aksi === 'antar' && !empty($_POST['pakai_antar'])) {
                 ['data' => $d, 'err' => $err] = $this->bacaAntar($_POST);
-                if ($err) flash($err, 'err');
+                // sekali dicatat, atau cucian sudah keluar, antar jemput tidak bisa diisi lagi
+                if (in_array($o['status'], ['Diambil', 'Diantar'], true) || $antar->untukOrder($no)) flash("Antar jemput order $no tidak bisa diisi lagi.", 'err');
+                elseif ($err) flash($err, 'err');
                 else { $antar->tambah($no, $d); flash('Antar jemput dicatat.'); }
             }
             redirect('order/detail/' . rawurlencode($no));

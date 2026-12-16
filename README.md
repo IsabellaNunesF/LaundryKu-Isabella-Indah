@@ -277,3 +277,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 64: tulisan TemplateMo dihapus
 - Footer login dan tracking hanya menulis "Laundry Salma".
+
+### Tahap 65: tanda dan kunci antar jemput
+- Halaman Antar Jemput punya kolom Tanda: "Telah dijemput" (status order sudah lewat Diterima) dan "Telah diantar" (status Diantar).
+- Antar jemput hanya bisa diisi sekali per order, dan tidak bisa diisi kalau order sudah Diambil/Diantar.
