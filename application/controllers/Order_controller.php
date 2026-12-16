@@ -135,7 +135,10 @@ class Order_controller extends Controller {
             $f = $_FILES['bukti']; $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
             $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png'][$mime] ?? null;
             if (!$ext || $f['size'] > 2 * 1024 * 1024) $err = 'Bukti harus berupa JPG atau PNG, maksimal 2 MB.';
-            else { $file = $no . '_' . bin2hex(random_bytes(4)) . '.' . $ext; move_uploaded_file($f['tmp_name'], FCPATH . 'uploads/bukti/' . $file); }
+            else {
+                $file = $no . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+                if (!move_uploaded_file($f['tmp_name'], FCPATH . 'uploads/bukti/' . $file)) $err = 'Foto gagal disimpan, pembayaran belum dicatat. Coba lagi.';
+            }
         }
         if ($err) flash($err, 'err');
         else { (new Pembayaran_model($this->db))->tambah($no, user()['id'], $tanggal, $metode, $nom, $file); flash('Pembayaran dicatat.'); }

@@ -126,3 +126,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 25: tanggal bayar dibatasi
 - Tanggal setelah hari ini ditolak. Karyawan hanya bisa mencatat pembayaran bertanggal hari ini.
+
+### Tahap 26: gagal simpan foto
+- Kalau foto bukti gagal disimpan, pembayaran tidak dicatat dan muncul pesan.
