@@ -111,3 +111,13 @@ body{font-size:16px}
 .content .input-sm{height:auto;line-height:normal}
 .content label,.content th,.content .kecil,.content td .btn,.content .badge,.main-footer,.skin-blue .sidebar-menu>li.header{font-size:14px}
 .content label.centang{font-size:16px}
+
+/* Sasaran ketuk minimal 44px */
+.main-header .sidebar-toggle{min-width:44px;min-height:44px}
+.content td>a,.content .tautan,.content .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px}
+.content td>a,.content .tautan{min-width:44px;justify-content:flex-start}
+.content td>a.btn{justify-content:center}
+.content summary{line-height:44px}
+.content label.centang{min-height:44px}
+.content input:not([type=checkbox]),.content select{min-height:44px}
+.content .pagination>li>a,.content .pagination>li>span{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
