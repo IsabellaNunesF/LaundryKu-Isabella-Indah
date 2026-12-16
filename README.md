@@ -223,3 +223,4 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 48: penomoran ulang hanya order LK
 - Migrasi hanya menomori ulang order `LK-`, melanjutkan nomor `ODR` terbesar. Order `ODR` tidak disentuh.
+- Versi pertama tahap ini menghasilkan nomor seperti `ODR2.0`; sudah diperbaiki.
