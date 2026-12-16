@@ -249,3 +249,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 55: judul laporan
 - Judul Laporan menampilkan tanggal atau bulan lagi; variabel di loop menu diganti nama.
+
+### Tahap 56: huruf 16px di admin
+- Isian 16px supaya iPhone tidak memperbesar layar, teks 16px, label minimal 14px.

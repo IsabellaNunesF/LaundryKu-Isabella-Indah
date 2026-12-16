@@ -104,3 +104,10 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .content label.centang{display:flex;align-items:center;gap:8px;margin:14px 0;color:var(--tinta);font-size:14.5px;cursor:pointer}
 .content label.centang input{width:18px;height:18px;margin:0}
 input[name=aksi]~.isian-antar:disabled+p{display:none}
+
+/* HP: isian 16px supaya iPhone tidak memperbesar layar saat diketuk; teks 16px, label minimal 14px */
+body{font-size:16px}
+.content input,.content select,.content textarea,.content .input-sm{font-size:16px}
+.content .input-sm{height:auto;line-height:normal}
+.content label,.content th,.content .kecil,.content td .btn,.content .badge,.main-footer,.skin-blue .sidebar-menu>li.header{font-size:14px}
+.content label.centang{font-size:16px}
