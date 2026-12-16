@@ -5,7 +5,7 @@ body{background:var(--latar);color:var(--tinta);min-height:100vh;display:flex;fl
 .navbar{background:#fff;border-bottom:1px solid var(--garis);box-shadow:none!important}
 .navbar-brand,.navbar-brand.text-success{color:var(--biru)!important;font-size:1.25rem!important}
 main{flex:1;width:100%;max-width:440px;margin:40px auto;padding:0 16px}
-.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:28px}
+.kartu{background:rgba(255,255,255,.5);border:1px solid var(--garis);border-radius:12px;padding:28px}
 .kartu h1{font-size:1.45rem;font-weight:600;margin-bottom:6px}
 .form-label{font-weight:600;font-size:.82rem;color:var(--redup)}
 .form-control{border-color:#cbd8e3;border-radius:8px;padding:10px 12px}
@@ -18,7 +18,7 @@ main{flex:1;width:100%;max-width:440px;margin:40px auto;padding:0 16px}
 .tahap .lalu{border-color:var(--riak)}.tahap .on{border-color:var(--biru);color:var(--tinta);font-weight:600}
 .text-muted{color:var(--redup)!important}
 footer.bg-dark{background:transparent!important;color:var(--redup)!important}footer .text-light{color:var(--redup)!important}
-body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-laundryku.png) center/auto min(42vmin,300px) no-repeat;opacity:.05;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-laundryku.png) center/auto min(42vmin,300px) no-repeat;opacity:.12;pointer-events:none;z-index:-1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* Template Zay memakai huruf, ukuran, dan warna sendiri: disamakan di sini */
 body,body p,body label,body input,body button,body a,body footer{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif!important;font-weight:400}
 main{font-size:15px}main p,main label{font-size:15px}main .small{font-size:13px}main .form-label{font-size:13px;font-weight:600}

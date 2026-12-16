@@ -3,7 +3,9 @@
 
 body,h1,h2,h3,h4,.main-header .logo{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 body{color:var(--tinta);font-size:14.5px;font-variant-numeric:tabular-nums}
-.content-wrapper,.main-footer{background:var(--latar)}
+/* latar dipasang di body supaya watermark (z-index -1) tampil di belakang isi */
+body{background:var(--latar)}
+.skin-blue .wrapper,.content-wrapper,.main-footer{background:transparent}
 .content{padding:28px 30px}
 .content h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 20px}
 .content h3{font-size:16px;font-weight:600;margin:30px 0 12px}
@@ -21,12 +23,12 @@ body{color:var(--tinta);font-size:14.5px;font-variant-numeric:tabular-nums}
 @media(min-width:768px){.sidebar-mini.sidebar-collapse .sidebar-menu>li>a{margin:2px 4px}}
 
 /* Kartu dan tata letak */
-.content .card{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:18px;margin-bottom:20px}
+.content .card{background:rgba(255,255,255,.5);border:1px solid var(--garis);border-radius:10px;padding:18px;margin-bottom:20px}
 .content .row{display:flex;flex-wrap:wrap;gap:14px;margin:0}.content .row:before,.content .row:after{display:none}
 .content .row>div{flex:1;min-width:180px}
 
 /* Tabel: hanya garis mendatar */
-.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--garis);border-radius:10px;margin-bottom:22px}
+.table-wrap{overflow-x:auto;background:rgba(255,255,255,.5);border:1px solid var(--garis);border-radius:10px;margin-bottom:22px}
 .content .table-wrap table{width:100%;margin:0!important;border:0}
 .content th,.content td{border:0;border-bottom:1px solid var(--garis);padding:11px 14px;vertical-align:top}
 .content tr:last-child>td,.content tr:last-child>th{border-bottom:0}
@@ -57,7 +59,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .kanan{text-align:right}.kecil{font-size:12.5px;color:var(--redup)}
 
 /* Ringkasan Beranda: angka besar dengan garis air di bawahnya */
-.content .small-box{background:#fff!important;color:var(--tinta)!important;border:1px solid var(--garis);border-bottom:4px solid var(--riak);border-radius:10px;box-shadow:none;margin:0 0 16px}
+.content .small-box{background:rgba(255,255,255,.5)!important;color:var(--tinta)!important;border:1px solid var(--garis);border-bottom:4px solid var(--riak);border-radius:10px;box-shadow:none;margin:0 0 16px}
 .content .small-box .inner{padding:16px 18px}.content .small-box h3{font-size:34px;font-weight:600;margin:0 0 2px}
 .content .small-box p{color:var(--redup);margin:0}
 .content .small-box .icon{display:none}
@@ -67,7 +69,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 @media print{.main-header,.main-sidebar,.noprint{display:none}.content-wrapper{margin-left:0!important}}
 
 /* Watermark logo diam di tengah layar, tidak ikut digulir. pointer-events:none supaya tombol tetap bisa diklik. */
-body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-laundryku.png) center/auto min(42vmin,300px) no-repeat;opacity:.08;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-laundryku.png) center/auto min(42vmin,300px) no-repeat;opacity:.16;pointer-events:none;z-index:-1;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media(min-width:768px){body.sidebar-mini:after{left:230px}body.sidebar-mini.sidebar-collapse:after{left:50px}}
 .nota pre{min-height:320px;background:none;border:0}
 .main-header .logo-lg img{height:34px;vertical-align:middle}.main-header .logo-mini img{height:30px;vertical-align:middle}
@@ -128,7 +130,7 @@ body{font-size:16px}
 .content .wrap-kartu{background:none;border:0;border-radius:0;overflow:visible}
 .content .kartu-hp,.content .kartu-hp tbody{display:block}
 .content .kartu-hp thead,.content .kartu-hp tr.kepala{display:none}
-.content .kartu-hp tr{display:flex;flex-direction:column;background:#fff;border:1px solid var(--garis);border-radius:10px;padding:6px 0;margin-bottom:12px}
+.content .kartu-hp tr{display:flex;flex-direction:column;background:rgba(255,255,255,.5);border:1px solid var(--garis);border-radius:10px;padding:6px 0;margin-bottom:12px}
 .content .kartu-hp td,.content .kartu-hp th{display:flex;justify-content:space-between;align-items:center;gap:12px;width:auto;border:0;padding:4px 14px;text-align:right;white-space:normal;overflow-wrap:anywhere}
 .content .kartu-hp td[data-label]:before{content:attr(data-label);flex:none;max-width:45%;text-align:left;font-weight:600;font-size:14px;color:var(--redup)}
 .content .kartu-hp td>select,.content .kartu-hp td>input{min-width:0;width:60%}
@@ -138,7 +140,7 @@ body{font-size:16px}
 }
 
 /* Lapisan putih ikut bergeser dan menutupi bayangan saat tabel sudah mentok kanan */
-.content .table-wrap.geser{background:linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right/48px 100% no-repeat local,linear-gradient(to left,rgba(28,43,58,.2),rgba(28,43,58,0)) right/18px 100% no-repeat scroll,#fff}
+.content .table-wrap.geser{background:linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right/48px 100% no-repeat local,linear-gradient(to left,rgba(28,43,58,.2),rgba(28,43,58,0)) right/18px 100% no-repeat scroll,rgba(255,255,255,.5)}
 
 /* HP: logo dan tombol satu baris */
 @media(max-width:767px){
