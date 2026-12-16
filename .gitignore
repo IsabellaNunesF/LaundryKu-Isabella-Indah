@@ -1,2 +1,3 @@
+config/koneksi.php
 uploads/bukti/*
 !uploads/bukti/.gitkeep

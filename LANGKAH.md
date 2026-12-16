@@ -5,11 +5,12 @@
 2. Salin folder `laundryku` ke `C:\laragon\www\`.
 3. Buka **Database** di Laragon (HeidiSQL), sambungkan ke MySQL (user `root`, password kosong).
 4. Jalankan isi `database/laundryku.sql` (File > Run SQL file, atau tempel lalu F9). Ini membuat database `laundryku`, 7 tabel, 2 pengguna, dan tarif dari wawancara.
+   Salin juga `config/koneksi.example.php` menjadi `config/koneksi.php`.
 5. Buka `http://localhost/laundryku/` (atau `http://laundryku.test` kalau Laragon membuat virtual host otomatis).
 6. Masuk dengan:
    - Pemilik: `pemilik` / `pemilik123`
    - Karyawan: `karyawan1` / `karyawan123`
-   Ganti password lewat menu Pengguna (khusus pemilik).
+   Password ini sementara: saat login pertama aplikasi meminta password baru.
 
 Kalau koneksi gagal, cek `config/koneksi.php` (host, user, password).
 

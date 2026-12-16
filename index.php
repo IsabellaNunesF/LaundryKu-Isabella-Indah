@@ -22,6 +22,7 @@ $rute = [
     'home'         => ['HomeController', 'index'],
     'login'        => ['AuthController', 'login'],
     'logout'       => ['AuthController', 'logout'],
+    'ganti_password' => ['AuthController', 'gantiPassword'],
     'order/baru'   => ['OrderController', 'baru'],
     'order/daftar' => ['OrderController', 'daftar'],
     'order/detail' => ['OrderController', 'detail'],

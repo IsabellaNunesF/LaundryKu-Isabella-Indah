@@ -5,8 +5,12 @@ function rupiah($n) { return 'Rp' . number_format((float)$n, 0, ',', '.'); }
 function tgl($d) { return $d ? date('d-m-Y', strtotime($d)) : '-'; }
 function user() { return $_SESSION['user'] ?? null; }
 
+// Password bawaan dari database/laundryku.sql, hanya berlaku sementara.
+const PASSWORD_BAWAAN = ['pemilik123', 'karyawan123'];
+
 function require_login() {
     if (!user()) { redirect('login'); }
+    if (!empty($_SESSION['wajib_ganti']) && ($_GET['r'] ?? '') !== 'ganti_password') { redirect('ganti_password'); }
 }
 function require_owner() {
     require_login();

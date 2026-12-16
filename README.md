@@ -14,3 +14,11 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Nomor order dikunci dengan `GET_LOCK` agar tidak kembar, dan penyimpanan order di-rollback jika gagal.
 - Detail error masuk ke log server, tidak ditampilkan di browser.
 - Pengujian: halaman hasil MVC dibandingkan dengan versi lama, POST tanpa token ditolak (403), dan 15 order serentak mendapat nomor berbeda.
+
+### Tahap 2: keamanan repositori publik
+- `config/koneksi.php` tidak disimpan di git. Salin `config/koneksi.example.php` menjadi `config/koneksi.php`.
+- Data contoh tidak memakai nama asli.
+- Password bawaan hanya sementara: pengguna wajib menggantinya (minimal 8 karakter) saat login pertama.
+- Semua pengguna bisa mengganti password sendiri lewat tautan "Ganti password".
+- Pengujian: dengan password bawaan semua halaman dialihkan ke ganti password, dan terbuka setelah password diganti.
+

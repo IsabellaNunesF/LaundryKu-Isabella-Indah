@@ -7,7 +7,7 @@ $u = user();
 <title><?= h($judul ?? 'LaundryKu') ?> | LaundryKu</title>
 <link rel="stylesheet" href="assets/style.css"></head><body>
 <header class="top"><b>LaundryKu</b><span>Laundry Salma</span><span class="sp"></span>
-<span><?= h($u['nama']) ?> (<?= h($u['peran']) ?>) <a href="index.php?r=logout">Keluar</a></span></header>
+<span><?= h($u['nama']) ?> (<?= h($u['peran']) ?>) <a href="index.php?r=ganti_password">Ganti password</a> | <a href="index.php?r=logout">Keluar</a></span></header>
 <nav class="nav">
 <a href="index.php">Beranda</a><a href="index.php?r=order/baru">Order Baru</a><a href="index.php?r=order/daftar">Daftar Order</a>
 <a href="index.php?r=pelanggan">Pelanggan</a><a href="index.php?r=antar_jemput">Antar Jemput</a>

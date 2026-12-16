@@ -1,4 +1,5 @@
 <?php
+// Salin file ini menjadi koneksi.php, lalu sesuaikan. koneksi.php tidak ikut ke git.
 // Pengaturan koneksi database (Laragon: user root, password kosong)
 $DB_HOST = '127.0.0.1';
 $DB_NAME = 'laundryku';
