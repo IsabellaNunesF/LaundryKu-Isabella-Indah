@@ -3,7 +3,7 @@
 <form method="post" class="card" onsubmit="this.querySelector('#simpan').disabled = true"><?= csrf_field() ?>
 <label>Pelanggan</label>
 <select name="id_pelanggan" required><option value="">- pilih pelanggan -</option>
-<?php foreach ($pel as $p): ?><option value="<?= (int)$p['id_pelanggan'] ?>" <?= (int)($_POST['id_pelanggan'] ?? 0) === (int)$p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
+<?php foreach ($pel as $p): ?><option value="<?= h($p['id_pelanggan']) ?>" <?= ($_POST['id_pelanggan'] ?? '') === $p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
 <a href="<?= site_url('pelanggan') ?>?kembali=1">+ pelanggan baru</a>
 <h3>Layanan</h3>
 <table id="tb"><tr><th>Layanan</th><th>Jumlah (Kg / satuan)</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr></table>

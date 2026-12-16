@@ -12,6 +12,8 @@
    - Karyawan: `karyawan1` / `karyawan123`
    Password ini sementara: saat login pertama aplikasi meminta password baru.
 
+Sudah punya database versi lama? Backup dulu, lalu jalankan `database/migrasi_kode.sql` sekali pada database `laundryku`.
+
 Kalau koneksi gagal, cek `application/config/database.php` (host, user, password).
 
 ## B. Alur pemakaian

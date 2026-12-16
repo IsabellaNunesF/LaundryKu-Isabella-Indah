@@ -8,7 +8,7 @@ class Controller {
         require_owner();
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); header('Allow: POST'); exit('Method Not Allowed'); }
         try {
-            $hapus((int)($_POST['id'] ?? 0)); // order memakai nomor teks, diambil sendiri oleh pemanggil
+            $hapus((string)($_POST['id'] ?? '')); // order diambil sendiri oleh pemanggil
             flash($berhasil);
             return true;
         } catch (PDOException $e) {

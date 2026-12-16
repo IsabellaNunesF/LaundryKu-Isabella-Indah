@@ -7,7 +7,7 @@ class Order_controller extends Controller {
         $err = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-            $idPel = (int)($_POST['id_pelanggan'] ?? 0);
+            $idPel = (string)($_POST['id_pelanggan'] ?? '');
             ['baris' => $baris, 'total' => $total, 'lama' => $lama, 'err' => $err] = $this->hitungOrder($_POST);
             if (!$err && !$idPel) $err = 'Pilih pelanggan.';
             if (!$err && !$baris) $err = 'Tambahkan minimal satu layanan.';
@@ -42,7 +42,7 @@ class Order_controller extends Controller {
         $layanan = new Layanan_model($this->db);
         $baris = []; $subtotal = []; $total = 0; $lama = 1; $err = '';
         foreach ((array)($post['id_layanan'] ?? []) as $i => $idl) {
-            $idl = (int)$idl; $jml = round((float)str_replace(',', '.', $post['jumlah'][$i] ?? 0), 2);
+            $idl = (string)$idl; $jml = round((float)str_replace(',', '.', $post['jumlah'][$i] ?? 0), 2);
             $harga = (int)($post['harga'][$i] ?? 0); $ket = trim($post['ket'][$i] ?? '');
             if (!$idl && $jml <= 0) continue;                      // baris kosong
             $tarif = $idl ? $layanan->ambilTarif($idl) : false;
@@ -80,10 +80,10 @@ class Order_controller extends Controller {
             elseif ($aksi === 'batal_bayar') $this->batalBayar($no);
             elseif ($aksi === 'antar') {
                 $al = trim($_POST['alamat']); $jd = str_replace('T', ' ', $_POST['jadwal'] ?? '');
-                $petugas = (int)($_POST['id_pengguna'] ?? 0);
+                $petugas = (string)($_POST['id_pengguna'] ?? '');
                 if ($al === '' || !tanggal_valid($jd, 'Y-m-d H:i')) flash('Alamat dan jadwal wajib diisi dengan benar.', 'err');
                 elseif (terlalu_panjang([[$al, 255]])) flash('Alamat maksimal 255 karakter.', 'err');
-                elseif (!in_array($petugas, array_map('intval', array_column((new Pengguna_model($this->db))->staf(), 'id_pengguna')), true)) flash('Karyawan tidak ditemukan.', 'err');
+                elseif (!in_array($petugas, array_column((new Pengguna_model($this->db))->staf(), 'id_pengguna'), true)) flash('Karyawan tidak ditemukan.', 'err');
                 else { $antar->tambah($no, $petugas, $al, $jd); flash('Antar jemput dicatat.'); }
             }
             redirect('order/detail/' . rawurlencode($no));
@@ -151,7 +151,7 @@ class Order_controller extends Controller {
     // Koreksi salah catat, khusus pemilik. Foto buktinya ikut dibuang.
     private function batalBayar($no) {
         require_owner();
-        $file = (new Pembayaran_model($this->db))->hapus($no, (int)($_POST['id_bayar'] ?? 0));
+        $file = (new Pembayaran_model($this->db))->hapus($no, (string)($_POST['id_bayar'] ?? ''));
         if ($file === false) { flash('Pembayaran tidak ditemukan.', 'err'); return; }
         if ($file) @unlink(FCPATH . 'uploads/bukti/' . basename($file));
         flash('Pembayaran dibatalkan.');

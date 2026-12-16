@@ -5,7 +5,7 @@ class Pengguna_model extends Model {
     public function semua() { return $this->query("SELECT * FROM pengguna ORDER BY peran DESC, nama")->fetchAll(); }
     public function staf() { return $this->query("SELECT id_pengguna, nama FROM pengguna ORDER BY nama")->fetchAll(); }
     public function tambah($nama, $un, $pw, $peran) {
-        $this->query("INSERT INTO pengguna (nama,username,password,peran) VALUES (?,?,?,?)", [$nama, $un, password_hash($pw, PASSWORD_DEFAULT), $peran]);
+        $this->sisip('pengguna', 'id_pengguna', 'US', ['nama' => $nama, 'username' => $un, 'password' => password_hash($pw, PASSWORD_DEFAULT), 'peran' => $peran]);
     }
     public function hapus($id) { $this->query("DELETE FROM pengguna WHERE id_pengguna=?", [$id]); }
     public function gantiPassword($id, $pw) {

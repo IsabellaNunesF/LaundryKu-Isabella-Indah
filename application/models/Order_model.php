@@ -22,7 +22,7 @@ class Order_model extends Model {
         return $this->query("SELECT o.no_order, o.tgl_terima, o.tgl_estimasi, o.status, pl.nama FROM `order` o JOIN pelanggan pl ON pl.id_pelanggan=o.id_pelanggan WHERE o.token_tracking=?", [$t])->fetch();
     }
     public function detail($no) {
-        return $this->query("SELECT d.*, l.nama_layanan, l.paket_ukuran, l.kategori FROM detail_order d JOIN layanan l ON l.id_layanan=d.id_layanan WHERE d.no_order=? ORDER BY d.id_detail", [$no])->fetchAll();
+        return $this->query("SELECT d.*, l.nama_layanan, l.paket_ukuran, l.kategori FROM detail_order d JOIN layanan l ON l.id_layanan=d.id_layanan WHERE d.no_order=? ORDER BY LENGTH(d.id_detail), d.id_detail", [$no])->fetchAll();
     }
     // $baris: [id_layanan, jumlah, harga, subtotal, keterangan]
     public function simpan($idPel, $idUser, $tglEstimasi, $total, array $baris) {
@@ -34,8 +34,10 @@ class Order_model extends Model {
             $token = $this->buatToken();
             $this->query("INSERT INTO `order` (no_order,id_pelanggan,id_pengguna,tgl_terima,tgl_estimasi,status,total,token_tracking) VALUES (?,?,?,?,?,?,?,?)",
                 [$no, $idPel, $idUser, date('Y-m-d'), $tglEstimasi, 'Diterima', $total, $token]);
-            $ins = $this->db->prepare("INSERT INTO detail_order (no_order,id_layanan,jumlah,harga_satuan,subtotal,keterangan) VALUES (?,?,?,?,?,?)");
-            foreach ($baris as $b) $ins->execute([$no, $b[0], $b[1], $b[2], $b[3], $b[4]]);
+            $ins = $this->db->prepare("INSERT INTO detail_order (id_detail,no_order,id_layanan,jumlah,harga_satuan,subtotal,keterangan) VALUES (?,?,?,?,?,?,?)");
+            // detail hanya dibuat di sini, di dalam kunci nomor order
+            $urut = (int)substr($this->idBaru('detail_order', 'id_detail', 'DODR'), 4);
+            foreach ($baris as $b) $ins->execute([kode('DODR', $urut++), $no, $b[0], $b[1], $b[2], $b[3], $b[4]]);
             $this->db->commit();
             return $no;
         } catch (Throwable $e) {
@@ -46,10 +48,7 @@ class Order_model extends Model {
         }
     }
     // Dipanggil di dalam kunci milik simpan().
-    private function buatNoOrder() {
-        $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 4) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE 'ODR%'")->fetchColumn();
-        return kode('ODR', $ada + 1);
-    }
+    private function buatNoOrder() { return $this->idBaru('`order`', 'no_order', 'ODR'); }
     private function buatToken() { return bin2hex(random_bytes(8)); }
     // Order yang punya pembayaran ditolak foreign key, lalu seluruh penghapusan dibatalkan.
     public function hapus($no) {

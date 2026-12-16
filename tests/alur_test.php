@@ -73,10 +73,11 @@ try {
 
     $karyawan->kirim('pelanggan', ['nama' => 'Uji', 'no_hp' => '081200000000', 'alamat' => 'Jalan Uji']);
     $idPel = $satu('SELECT id_pelanggan FROM pelanggan');
-    $karyawan->kirim('order/tambah', ['id_pelanggan' => $idPel, 'id_layanan' => [1], 'jumlah' => ['2.35'], 'harga' => [7000], 'ket' => ['']]);
+    $karyawan->kirim('order/tambah', ['id_pelanggan' => $idPel, 'id_layanan' => ['KL001'], 'jumlah' => ['2.35'], 'harga' => [7000], 'ket' => ['']]);
     $no = $satu('SELECT no_order FROM `order`');
     cek($no === 'ODR001', 'order tersimpan dengan nomor ODR001');
-    cek(strpos($karyawan->buka('pelanggan'), 'PEL00' . $idPel) !== false, 'kode pelanggan tampil');
+    cek($idPel === 'PLG001' && strpos($karyawan->buka('pelanggan'), 'PLG001') !== false, 'kode pelanggan PLG001');
+    cek($satu('SELECT id_detail FROM detail_order') === 'DODR001', 'kode detail order DODR001');
     cek($satu('SELECT tgl_terima FROM `order`') === $hari, 'tanggal terima memakai WIB');
     cek((float)$satu('SELECT jumlah FROM detail_order') === 2.35 && (int)$satu('SELECT total FROM `order`') === 16450, 'berat 2,35 kg: subtotal cocok');
 
@@ -90,6 +91,18 @@ try {
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
 
+    cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');
+    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'alamat' => 'Jalan Uji', 'jadwal' => $hari . 'T10:00', 'id_pengguna' => 'US002']);
+    cek($satu('SELECT id_aj FROM antar_jemput') === 'AJ001', 'kode antar jemput AJ001');
+    $karyawan->kirim('pelanggan', ['nama' => 'Hapus', 'no_hp' => '', 'alamat' => '']);
+    $pemilik->kirim('pelanggan/hapus', ['id' => 'PLG002'], 'pelanggan');
+    cek((int)$satu('SELECT COUNT(*) FROM pelanggan') === 1, 'pemilik bisa menghapus pelanggan');
+    $pemilik->kirim('pengguna', ['aksi' => 'tambah', 'nama' => 'Baru', 'username' => 'baru', 'password' => 'sandi-baru-1', 'peran' => 'Karyawan']);
+    cek($satu("SELECT id_pengguna FROM pengguna WHERE username='baru'") === 'US003', 'kode pengguna US003');
+    $pemilik->kirim('pengguna/hapus', ['id' => 'US003'], 'pengguna');
+    cek((int)$satu('SELECT COUNT(*) FROM pengguna') === 2, 'pemilik bisa menghapus pengguna lain');
+    $pemilik->kirim('layanan', ['kategori' => 'Sprei', 'nama_layanan' => 'Uji', 'paket_ukuran' => 'A', 'harga_min' => 1000, 'harga_max' => '', 'lama_pengerjaan' => 1]);
+    cek($satu("SELECT id_layanan FROM layanan WHERE nama_layanan='Uji'") === 'KL018', 'kode layanan KL018');
     $idBayar = $satu('SELECT id_bayar FROM pembayaran');
     $karyawan->kirim("order/detail/$no", ['aksi' => 'batal_bayar', 'id_bayar' => $idBayar]);
     cek($karyawan->kode === 403 && (int)$satu('SELECT COUNT(*) FROM pembayaran') === 1, 'karyawan tidak bisa membatalkan pembayaran');

@@ -2,7 +2,7 @@
 class Pengguna_controller extends Controller {
     public function hapus() {
         require_owner();
-        if ((int)($_POST['id'] ?? 0) === (int)user()['id']) flash('Tidak bisa menghapus akun yang sedang dipakai.', 'err');
+        if (($_POST['id'] ?? '') === user()['id']) flash('Tidak bisa menghapus akun yang sedang dipakai.', 'err');
         else $this->prosesHapus(fn($id) => (new Pengguna_model($this->db))->hapus($id), 'Pengguna dihapus.', 'Pengguna tidak bisa dihapus karena sudah punya catatan transaksi.');
         redirect('pengguna');
     }
@@ -21,8 +21,8 @@ class Pengguna_controller extends Controller {
             } elseif ($aksi === 'password') {
                 if (strlen($_POST['password']) < 8) flash('Password minimal 8 karakter.', 'err');
                 else {
-                    $hash = $pengguna->gantiPassword((int)$_POST['id'], $_POST['password']);
-                    if ((int)$_POST['id'] === (int)user()['id']) $_SESSION['user']['sidik'] = sidik($hash); // sesi sendiri tetap masuk
+                    $hash = $pengguna->gantiPassword((string)$_POST['id'], $_POST['password']);
+                    if ($_POST['id'] === user()['id']) $_SESSION['user']['sidik'] = sidik($hash); // sesi sendiri tetap masuk
                     flash('Password diganti.');
                 }
             }

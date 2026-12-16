@@ -10,7 +10,7 @@ class Pelanggan_controller extends Controller {
         $pelanggan = new Pelanggan_model($this->db);
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nama = trim($_POST['nama'] ?? ''); $hp = trim($_POST['no_hp'] ?? ''); $alamat = trim($_POST['alamat'] ?? '');
-            $id = (int)($_POST['id'] ?? 0);
+            $id = (string)($_POST['id'] ?? '');
             if ($nama === '') { flash('Nama wajib diisi.', 'err'); }
             elseif (terlalu_panjang([[$nama, 100], [$hp, 20], [$alamat, 255]])) { flash('Isian terlalu panjang.', 'err'); }
             elseif ($hp !== '' && !preg_match('/\A[0-9+(). -]+\z/', $hp)) { flash('Nomor WhatsApp hanya boleh berisi angka.', 'err'); }
@@ -20,7 +20,7 @@ class Pelanggan_controller extends Controller {
         }
         $q = trim($_GET['q'] ?? '');
         $this->view('pelanggan/index', ['judul' => 'Pelanggan', 'q' => $q,
-            'edit' => !empty($_GET['edit']) ? $pelanggan->find((int)$_GET['edit']) : null,
+            'edit' => !empty($_GET['edit']) ? $pelanggan->find((string)$_GET['edit']) : null,
             'rows' => $pelanggan->cari($q)]);
     }
 }
