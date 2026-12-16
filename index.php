@@ -5,6 +5,7 @@ define('APPPATH', FCPATH . 'application/');
 define('SYSPATH', FCPATH . 'system/');
 
 // Detail error masuk ke log server, tidak ditampilkan ke browser.
+date_default_timezone_set('Asia/Jakarta'); // PHP di laptop memakai UTC, toko memakai WIB
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 set_exception_handler(function ($e) {

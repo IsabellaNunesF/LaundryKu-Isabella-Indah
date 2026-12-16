@@ -99,3 +99,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 
 ### Tahap 17: perbaikan NIM
 - NIM di halaman profil pengembang dibetulkan.
+
+### Tahap 18: tanggal memakai WIB
+- Aplikasi memakai zona waktu Asia/Jakarta, jadi order sebelum pukul 07.00 tidak lagi bertanggal kemarin.
