@@ -106,3 +106,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 ### Tahap 19: pembayaran bisa dibatalkan
 - Pemilik bisa membatalkan pembayaran yang salah catat di halaman detail order. Foto buktinya ikut dihapus.
 - Karyawan tidak bisa. Kalau order sudah Diambil atau Diantar, pemilik perlu mencatat pembayaran yang benar.
+
+### Tahap 20: mencegah order dobel
+- Tombol "Simpan order" dimatikan setelah klik pertama.

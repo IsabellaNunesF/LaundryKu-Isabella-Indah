@@ -1,6 +1,6 @@
 <h2>Order Baru</h2>
 <?php if ($err): ?><div class="err"><?= h($err) ?></div><?php endif; ?>
-<form method="post" class="card"><?= csrf_field() ?>
+<form method="post" class="card" onsubmit="this.querySelector('#simpan').disabled = true"><?= csrf_field() ?>
 <label>Pelanggan</label>
 <select name="id_pelanggan" required><option value="">- pilih pelanggan -</option>
 <?php foreach ($pel as $p): ?><option value="<?= (int)$p['id_pelanggan'] ?>" <?= (int)($_POST['id_pelanggan'] ?? 0) === (int)$p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
@@ -10,7 +10,7 @@
 <p><button type="button" class="btn abu" onclick="tambah()">+ Tambah baris layanan</button></p>
 <p><b>Total: <span id="total">Rp0</span></b><br>Estimasi selesai: <b id="estimasi">-</b></p>
 <p class="kecil">Nomor order dan token tracking dibuat otomatis saat disimpan.</p>
-<button class="btn">Simpan order</button></form>
+<button class="btn" id="simpan">Simpan order</button></form>
 <script>
 const L = <?= json_encode($layanan, JSON_UNESCAPED_UNICODE) ?>;
 const rp = n => 'Rp' + Math.round(n).toLocaleString('id-ID');
@@ -44,4 +44,6 @@ async function hitung() {
   document.getElementById('estimasi').textContent = d.tanggalEstimasi;
 }
 tambah();
+// hidupkan lagi kalau halaman dibuka lewat tombol Kembali
+window.addEventListener('pageshow', () => document.getElementById('simpan').disabled = false);
 </script>
