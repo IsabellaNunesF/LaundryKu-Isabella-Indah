@@ -149,3 +149,5 @@ body{font-size:16px}
 .main-sidebar{padding-top:54px}
 }
 @media(max-width:479px){.nama-user{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.main-header .navbar .nav>li>a{min-width:44px;text-align:center}}
+
+@media(max-width:767px){.content .rapat th,.content .rapat td{padding:9px 5px}}

@@ -267,3 +267,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 61: tracking di HP kecil
 - Label tahap paling banyak dua baris; link footer minimal 44px.
+
+### Tahap 62: tabel Beranda di HP
+- Padding tabel Beranda dikurangi supaya kolom Status tidak terpotong.
