@@ -1,13 +1,17 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Masuk | LaundryKu</title><link rel="stylesheet" href="<?= base_url('assets/adminlte/bower_components/bootstrap/dist/css/bootstrap.min.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/adminlte/bower_components/font-awesome/css/font-awesome.min.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/adminlte/dist/css/AdminLTE.min.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/adminlte/dist/css/skins/skin-blue.min.css') ?>">
-<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>"></head><body class="hold-transition login-page">
-<div class="login-box"><div class="login-logo"><b>Laundry</b>Ku</div><div class="login-box-body content">
-<p class="login-box-msg">Laundry Salma</p>
-<?php if ($err): ?><div class="err"><?= h($err) ?></div><?php endif; ?>
-<form method="post"><?= csrf_field() ?><label>Username</label><input name="username" style="width:100%" required autofocus>
-<label>Password</label><input type="password" name="password" style="width:100%" required>
-<p><button class="btn" style="width:100%">Masuk</button></p></form>
-</div></div></body></html>
+<title>Masuk | LaundryKu</title>
+<link rel="stylesheet" href="<?= base_url('assets/zay/css/bootstrap.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/zay/css/templatemo.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/publik.css') ?>"></head><body>
+<nav class="navbar bg-white shadow-sm"><div class="container justify-content-center"><span class="navbar-brand logo h1 m-0 text-success"><b>Laundry</b>Ku</span></div></nav>
+<main><div class="kartu">
+<h1 class="text-center">Selamat datang</h1>
+<p class="text-center text-muted">Masuk untuk mengelola order Laundry Salma</p>
+<?php if ($err): ?><div class="alert alert-danger"><?= h($err) ?></div><?php endif; ?>
+<form method="post"><?= csrf_field() ?>
+<label class="form-label" for="username">Username</label><input id="username" name="username" class="form-control mb-3" required autofocus>
+<label class="form-label" for="password">Password</label><input id="password" type="password" name="password" class="form-control mb-4" required>
+<button class="btn btn-success text-white">Masuk</button></form>
+</div></main>
+<footer class="bg-dark text-light text-center py-3 small">Laundry Salma &middot; Desain oleh <a class="text-light" href="https://templatemo.com" target="_blank" rel="noopener">TemplateMo</a></footer>
+</body></html>

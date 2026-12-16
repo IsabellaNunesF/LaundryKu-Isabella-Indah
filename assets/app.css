@@ -14,4 +14,13 @@ input:not([type=checkbox]),select,textarea{padding:6px 8px;border:1px solid #ccc
 .kanan{text-align:right}.kecil{font-size:12px;color:#666}
 .main-header .keluar{display:inline;float:left}.main-header .keluar button{background:none;border:0;border-radius:0;height:50px;padding:0 15px}
 @media print{.main-header,.main-sidebar,.noprint{display:none}.content-wrapper{margin-left:0!important}}
-.login-box .btn{margin-top:12px}
+
+/* Palet Zay (acuan): hijau #59ab6e, gelap #212934, latar #e9eef5 */
+.skin-blue .main-header .navbar,.skin-blue .main-header .logo,.skin-blue .main-header .logo:hover,.skin-blue .main-header .navbar .sidebar-toggle:hover,.skin-blue .main-header li a:hover{background-color:#59ab6e}
+.skin-blue .main-sidebar,.skin-blue .sidebar-menu>li.header{background:#212934}
+.skin-blue .sidebar-menu>li.active>a,.skin-blue .sidebar-menu>li:hover>a{background:#2c3644;border-left-color:#59ab6e}
+.content-wrapper{background:#e9eef5}.content a{color:#3f8a53}.content a.btn{color:#fff}
+.content .card{border:0;border-radius:12px;box-shadow:0 4px 14px rgba(33,41,52,.08);padding:18px}
+.btn,.btn:hover,.btn:focus{border-radius:8px}.btn{background:#59ab6e}.btn:hover,.btn:focus{background:#4a925d}
+.content th{background:#f3f6fa}
+.content .small-box{border-radius:12px;overflow:hidden}.content .small-box h3{margin-top:0}

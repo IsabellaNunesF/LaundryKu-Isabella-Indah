@@ -45,8 +45,7 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 ### Tahap 6: tampilan AdminLTE
 - Tampilan memakai AdminLTE 2.4.18 (lisensi MIT) seperti acuan, dengan menu samping dan tabel yang bisa dicari.
 - Berkas yang dipakai disalin ke `assets/adminlte/`, jadi tidak perlu folder template terpisah.
-- Penyesuaian ada di `assets/app.css`. Halaman tracking pelanggan masih memakai `assets/style.css`.
-- Tampilan ini sementara; desain yang lebih menarik menyusul.
+- Penyesuaian ada di `assets/app.css`. Halaman pelanggan diperbarui pada tahap 8.
 
 ### Tahap 7: hapus data dan lihat nota
 - Pemilik bisa menghapus pelanggan, layanan, pengguna, dan order. Karyawan tidak bisa.
@@ -54,3 +53,8 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Nomor order baru diambil dari nomor terbesar hari itu, supaya tidak bentrok setelah ada order yang dihapus.
 - Nota bisa dilihat di layar pada halaman detail order.
 - Akun yang dihapus langsung keluar dari aplikasi.
+
+### Tahap 8: tampilan baru mengikuti acuan
+- Halaman login dan tracking pelanggan memakai template Zay (TemplateMo), sama seperti halaman publik pada repo acuan.
+- Halaman admin tetap AdminLTE, dengan warna Zay (hijau dan gelap) dan kartu ringkasan berikon di Beranda.
+- Penyesuaian warna ada di `assets/app.css` (admin) dan `assets/publik.css` (pelanggan).

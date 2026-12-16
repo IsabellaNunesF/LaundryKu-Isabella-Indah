@@ -1,9 +1,9 @@
 <h2>Beranda</h2>
 <div class="row">
-<?php foreach (['Diterima','Diproses','Selesai'] as $st): ?>
-<div class="card"><div class="kecil"><?= $st ?></div><b style="font-size:26px"><?= (int)($per[$st] ?? 0) ?></b></div>
+<?php foreach ([['Diterima', (int)($per['Diterima'] ?? 0), 'bg-aqua', 'inbox'], ['Diproses', (int)($per['Diproses'] ?? 0), 'bg-yellow', 'refresh'],
+    ['Selesai', (int)($per['Selesai'] ?? 0), 'bg-green', 'check'], ['Order hari ini', (int)$hariIni, 'bg-purple', 'calendar']] as [$label, $jumlah, $warna, $ikon]): ?>
+<div class="small-box <?= $warna ?>"><div class="inner"><h3><?= $jumlah ?></h3><p><?= $label ?></p></div><div class="icon"><i class="fa fa-<?= $ikon ?>"></i></div></div>
 <?php endforeach; ?>
-<div class="card"><div class="kecil">Order hari ini</div><b style="font-size:26px"><?= (int)$hariIni ?></b></div>
 </div>
 <a class="btn" href="<?= site_url('order/tambah') ?>">+ Order Baru</a>
 <h3>Cucian yang sedang dikerjakan (paling dekat estimasi)</h3>
