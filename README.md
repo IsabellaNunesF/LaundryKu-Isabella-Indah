@@ -16,6 +16,12 @@ Catatan tahap di bawah adalah riwayat; kalau berbeda, ikuti aturan di atas.
 ## Backup database
 `C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqldump -u root -r laundryku-backup.sql laundryku`
 
+### Sebelum migrasi database lama
+1. Backup dulu dengan perintah `mysqldump` di atas, simpan di luar folder aplikasi.
+2. Jalankan `database/migrasi_kode.sql`, lalu `database/migrasi_antar_jemput.sql`, masing-masing **hanya sekali**.
+3. Error `migrasi sudah pernah dijalankan` berarti tidak ada yang diubah.
+4. Kalau migrasi gagal di tengah, jangan diulang. Pulihkan dulu: `mysql -u root laundryku -e "DROP DATABASE laundryku; CREATE DATABASE laundryku"`, lalu `mysql -u root laundryku < laundryku-backup.sql`.
+
 Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data pelanggan. Foto bukti di `uploads/bukti/` disalin terpisah.
 
 ## Catatan pengembangan
@@ -210,3 +216,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 - Tabel `antar_jemput` punya `jadwal_jemput` dan `jadwal_antar` (menggantikan `jadwal`). Tabel tetap 7.
 - Isian muncul setelah "Pakai antar jemput" dicentang, di Order Baru dan detail order, disertai estimasi selesai.
 - Database lama: backup, lalu jalankan `database/migrasi_antar_jemput.sql` sekali.
+
+### Tahap 47: penjaga migrasi
+- `migrasi_kode.sql` berhenti dengan pesan "migrasi sudah pernah dijalankan" kalau dijalankan lagi, tanpa mengubah data atau foreign key.
+- README memuat langkah backup dan pemulihan migrasi.

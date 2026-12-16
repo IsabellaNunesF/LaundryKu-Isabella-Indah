@@ -1,5 +1,11 @@
 -- Mengubah database lama ke kode US, PLG, KL, ODR, DODR, BYR, AJ. Jalankan SEKALI saja, setelah backup.
 -- Pasang baru tidak memerlukan file ini.
+-- Penjaga: berhenti di sini kalau database sudah memakai kode. Pesannya muncul sebagai nama kolom di error.
+SET @cek = IF((SELECT DATA_TYPE FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'pengguna' AND COLUMN_NAME = 'id_pengguna') = 'varchar',
+  'SELECT `migrasi sudah pernah dijalankan, tidak ada yang diubah`', 'DO 0');
+PREPARE penjaga FROM @cek;
+EXECUTE penjaga;
+DEALLOCATE PREPARE penjaga;
 ALTER TABLE `order` DROP FOREIGN KEY order_ibfk_1;
 ALTER TABLE `order` DROP FOREIGN KEY order_ibfk_2;
 ALTER TABLE `detail_order` DROP FOREIGN KEY detail_order_ibfk_1;
@@ -19,17 +25,17 @@ ALTER TABLE `pembayaran` MODIFY id_bayar VARCHAR(10) NOT NULL;
 ALTER TABLE `pembayaran` MODIFY id_pengguna VARCHAR(10) NOT NULL;
 ALTER TABLE `antar_jemput` MODIFY id_aj VARCHAR(10) NOT NULL;
 ALTER TABLE `antar_jemput` MODIFY id_pengguna VARCHAR(10) NOT NULL;
-UPDATE `pengguna` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna));
-UPDATE `pelanggan` SET id_pelanggan = CONCAT('PLG', IF(CHAR_LENGTH(id_pelanggan) < 3, LPAD(id_pelanggan, 3, '0'), id_pelanggan));
-UPDATE `layanan` SET id_layanan = CONCAT('KL', IF(CHAR_LENGTH(id_layanan) < 3, LPAD(id_layanan, 3, '0'), id_layanan));
-UPDATE `order` SET id_pelanggan = CONCAT('PLG', IF(CHAR_LENGTH(id_pelanggan) < 3, LPAD(id_pelanggan, 3, '0'), id_pelanggan));
-UPDATE `order` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna));
-UPDATE `detail_order` SET id_detail = CONCAT('DODR', IF(CHAR_LENGTH(id_detail) < 3, LPAD(id_detail, 3, '0'), id_detail));
-UPDATE `detail_order` SET id_layanan = CONCAT('KL', IF(CHAR_LENGTH(id_layanan) < 3, LPAD(id_layanan, 3, '0'), id_layanan));
-UPDATE `pembayaran` SET id_bayar = CONCAT('BYR', IF(CHAR_LENGTH(id_bayar) < 3, LPAD(id_bayar, 3, '0'), id_bayar));
-UPDATE `pembayaran` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna));
-UPDATE `antar_jemput` SET id_aj = CONCAT('AJ', IF(CHAR_LENGTH(id_aj) < 3, LPAD(id_aj, 3, '0'), id_aj));
-UPDATE `antar_jemput` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna));
+UPDATE `pengguna` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
+UPDATE `pelanggan` SET id_pelanggan = CONCAT('PLG', IF(CHAR_LENGTH(id_pelanggan) < 3, LPAD(id_pelanggan, 3, '0'), id_pelanggan)) WHERE id_pelanggan REGEXP '^[0-9]+$';
+UPDATE `layanan` SET id_layanan = CONCAT('KL', IF(CHAR_LENGTH(id_layanan) < 3, LPAD(id_layanan, 3, '0'), id_layanan)) WHERE id_layanan REGEXP '^[0-9]+$';
+UPDATE `order` SET id_pelanggan = CONCAT('PLG', IF(CHAR_LENGTH(id_pelanggan) < 3, LPAD(id_pelanggan, 3, '0'), id_pelanggan)) WHERE id_pelanggan REGEXP '^[0-9]+$';
+UPDATE `order` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
+UPDATE `detail_order` SET id_detail = CONCAT('DODR', IF(CHAR_LENGTH(id_detail) < 3, LPAD(id_detail, 3, '0'), id_detail)) WHERE id_detail REGEXP '^[0-9]+$';
+UPDATE `detail_order` SET id_layanan = CONCAT('KL', IF(CHAR_LENGTH(id_layanan) < 3, LPAD(id_layanan, 3, '0'), id_layanan)) WHERE id_layanan REGEXP '^[0-9]+$';
+UPDATE `pembayaran` SET id_bayar = CONCAT('BYR', IF(CHAR_LENGTH(id_bayar) < 3, LPAD(id_bayar, 3, '0'), id_bayar)) WHERE id_bayar REGEXP '^[0-9]+$';
+UPDATE `pembayaran` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
+UPDATE `antar_jemput` SET id_aj = CONCAT('AJ', IF(CHAR_LENGTH(id_aj) < 3, LPAD(id_aj, 3, '0'), id_aj)) WHERE id_aj REGEXP '^[0-9]+$';
+UPDATE `antar_jemput` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
 CREATE TEMPORARY TABLE peta AS SELECT no_order lama, ROW_NUMBER() OVER (ORDER BY tgl_terima, no_order) n FROM `order`;
 UPDATE `order` x JOIN peta p ON p.lama = x.no_order SET x.no_order = CONCAT('ODR', IF(p.n < 1000, LPAD(p.n, 3, '0'), p.n));
 UPDATE `detail_order` x JOIN peta p ON p.lama = x.no_order SET x.no_order = CONCAT('ODR', IF(p.n < 1000, LPAD(p.n, 3, '0'), p.n));
