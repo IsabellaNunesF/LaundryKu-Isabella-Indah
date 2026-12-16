@@ -10,5 +10,5 @@
 <tr><td><a href="<?= site_url('order/detail') ?>/<?= h($r['no_order']) ?>"><?= h($r['no_order']) ?></a></td><td><?= h($r['nama']) ?></td><td><?= tgl($r['tgl_terima']) ?></td><td><?= tgl($r['tgl_estimasi']) ?></td>
 <td><?= rupiah($r['total']) ?></td><td><?= $bay ?></td>
 <td><form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($r['no_order']) ?>">
-<select name="status" onchange="this.form.submit()"><?php foreach (status_pilihan($r['status']) as $x): ?><option <?= $r['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select></form></td></tr>
+<select name="status" onchange="this.form.submit()"><?php foreach (STATUS_LIST as $x): ?><option <?= $r['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select></form></td></tr>
 <?php endforeach; if (!$rows): ?><tr><td colspan="7">Tidak ada order.</td></tr><?php endif; ?></table>

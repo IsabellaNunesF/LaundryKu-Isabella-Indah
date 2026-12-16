@@ -68,3 +68,9 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Order harus lunas sebelum karyawan menandainya Diambil atau Diantar.
 - Pemilik tetap bisa mengubah status ke mana saja untuk koreksi.
 - Tombol "Kirim info cucian selesai" hanya muncul saat status Selesai.
+
+### Tahap 11: menyesuaikan dengan perancangan laporan (menggantikan aturan Tahap 10)
+- Status boleh diubah ke tahap mana pun dari lima status: Diterima, Diproses, Selesai, Diambil, Diantar.
+- Pembayaran boleh dicatat kapan saja. Order yang belum lunas hanya diberi peringatan "Belum lunas", tidak diblokir.
+- Tombol "Kirim info cucian selesai" tetap hanya muncul saat status Selesai.
+- Struktur database tetap 7 tabel sesuai skema 3.2.
