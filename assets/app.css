@@ -136,3 +136,6 @@ body{font-size:16px}
 .content .kartu-hp tr.jumlah{flex-direction:row;justify-content:space-between}
 .content .daftar-order td:nth-child(6){order:-3}.content .daftar-order td:nth-child(7){order:-2}.content .daftar-order td:nth-child(8){order:-1}
 }
+
+/* Lapisan putih ikut bergeser dan menutupi bayangan saat tabel sudah mentok kanan */
+.content .table-wrap.geser{background:linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right/48px 100% no-repeat local,linear-gradient(to left,rgba(28,43,58,.2),rgba(28,43,58,0)) right/18px 100% no-repeat scroll,#fff}

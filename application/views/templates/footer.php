@@ -8,6 +8,7 @@
 <script src="<?= base_url('assets/adminlte/dist/js/adminlte.min.js') ?>"></script>
 <script>
 $('.content table').wrap('<div class="table-wrap"></div>');
+$('table.bayang').parent().addClass('geser'); // bayangan di tepi kanan selama masih bisa digeser
 // Di HP tabel .kartu-hp jadi kartu: judul kolom disalin jadi label tiap isian. Harus sebelum DataTables.
 $('table.kartu-hp').each(function () {
   var $t = $(this), nama = $t.find('tr.kepala th').map(function () { return $(this).text().trim(); }).get();

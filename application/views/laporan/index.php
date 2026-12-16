@@ -9,6 +9,6 @@
 <div class="card"><div class="kecil">Cash</div><b style="font-size:22px"><?= rupiah($cash) ?></b></div>
 <div class="card"><div class="kecil">Transfer</div><b style="font-size:22px"><?= rupiah($tf) ?></b></div>
 <div class="card"><div class="kecil">Order masuk</div><b style="font-size:22px"><?= (int)$jmlOrder ?></b><div class="kecil">nilai <?= rupiah($nilaiOrder) ?>, kiloan <?= $totKg ?> Kg</div></div></div>
-<table><tr><th>Tanggal</th><th>No. Order</th><th>Pelanggan</th><th>Metode</th><th>Nominal</th><th>Dicatat oleh</th></tr>
+<table class="bayang"><tr><th>Tanggal</th><th>No. Order</th><th>Pelanggan</th><th>Metode</th><th>Nominal</th><th>Dicatat oleh</th></tr>
 <?php foreach ($rows as $r): ?><tr><td><?= tgl($r['tgl_bayar']) ?></td><td><a href="<?= site_url('order/detail') ?>/<?= h($r['no_order']) ?>"><?= h($r['no_order']) ?></a></td><td><?= h($r['nama']) ?></td><td><?= h($r['metode']) ?></td><td><?= rupiah($r['nominal']) ?></td><td><?= h($r['petugas']) ?></td></tr>
 <?php endforeach; if (!$rows): ?><tr><td colspan="6">Tidak ada pembayaran pada periode ini.</td></tr><?php endif; ?></table>

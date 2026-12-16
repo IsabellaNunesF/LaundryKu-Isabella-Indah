@@ -258,3 +258,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 58: tabel jadi kartu di HP
 - Di bawah 768px: baris layanan, Daftar Order, detail order, dan Pelanggan tampil sebagai kartu.
+
+### Tahap 59: bayangan geser laporan
+- Tabel Laporan diberi bayangan di tepi kanan selama masih bisa digeser.
