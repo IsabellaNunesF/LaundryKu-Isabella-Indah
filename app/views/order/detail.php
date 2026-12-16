@@ -1,0 +1,45 @@
+<h2>Order <?= h($no) ?> <span class="badge"><?= h($o['status']) ?></span></h2>
+<div class="row">
+<div class="card"><b>Pelanggan</b><br><?= h($o['nama']) ?><br><?= h($o['no_hp'] ?: 'tanpa nomor WhatsApp') ?><br><span class="kecil"><?= h($o['alamat_pel']) ?></span></div>
+<div class="card"><b>Waktu</b><br>Terima: <?= tgl($o['tgl_terima']) ?><br>Estimasi selesai: <?= tgl($o['tgl_estimasi']) ?><br><span class="kecil">Dicatat oleh <?= h($o['petugas']) ?></span></div>
+<div class="card noprint"><b>Ubah status</b>
+<form method="post" action="index.php?r=order/status"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($no) ?>"><input type="hidden" name="kembali" value="order/detail">
+<select name="status"><?php foreach (STATUS_LIST as $x): ?><option <?= $o['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select> <button class="btn">Simpan</button></form></div>
+</div>
+
+<table><tr><th>Layanan</th><th>Jumlah</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr>
+<?php foreach ($det as $d): ?><tr><td><?= h($d['nama_layanan']) ?> (<?= h($d['paket_ukuran']) ?>)</td><td><?= (float)$d['jumlah'] ?><?= $d['kategori'] === 'Kiloan' ? ' Kg' : '' ?></td><td><?= rupiah($d['harga_satuan']) ?></td><td><?= rupiah($d['subtotal']) ?></td><td><?= h($d['keterangan']) ?></td></tr><?php endforeach; ?>
+<tr><th colspan="3" class="kanan">Total</th><th colspan="2"><?= rupiah($o['total']) ?></th></tr>
+<tr><td colspan="3" class="kanan">Sudah dibayar</td><td colspan="2"><?= rupiah($dibayar) ?></td></tr>
+<tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
+
+<h3>Kirim lewat WhatsApp</h3>
+<div class="card noprint">
+<?php if ($punyaHp): ?>
+<a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanNota)) ?>">Kirim nota dan link tracking</a>
+<a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a>
+<?php else: ?><div class="err">Pelanggan belum punya nomor WhatsApp. Gunakan nota manual, atau isi nomor di <a href="index.php?r=pelanggan&amp;edit=<?= (int)$o['id_pelanggan'] ?>">data pelanggan</a>.</div><?php endif; ?>
+<p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
+
+<h3>Pembayaran</h3>
+<table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th></tr>
+<?php foreach ($bay as $b): ?><tr><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
+<td><?= $b['bukti_transfer'] ? '<a target="_blank" href="uploads/bukti/' . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td></tr>
+<?php endforeach; if (!$bay): ?><tr><td colspan="5">Belum ada pembayaran.</td></tr><?php endif; ?></table>
+<?php if ($sisa > 0): ?>
+<form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
+<div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>"></div>
+<div><label>Metode</label><select name="metode"><option>Cash</option><option>Transfer</option></select></div>
+<div><label>Nominal</label><input type="number" name="nominal" value="<?= (int)$sisa ?>" required></div>
+<div><label>Foto bukti (jika transfer)</label><input type="file" name="bukti" accept="image/jpeg,image/png"></div></div>
+<p><button class="btn">Catat pembayaran</button></p></form><?php endif; ?>
+
+<h3>Antar jemput (gratis)</h3>
+<table><tr><th>Jadwal</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
+<?php foreach ($aj as $a): ?><tr><td><?= date('d-m-Y H:i', strtotime($a['jadwal'])) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
+<?php endforeach; if (!$aj): ?><tr><td colspan="3">Belum ada antar jemput.</td></tr><?php endif; ?></table>
+<form method="post" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="antar"><input type="hidden" name="no" value="<?= h($no) ?>">
+<div class="row"><div><label>Alamat</label><input name="alamat" style="width:100%" required value="<?= h($o['alamat_pel']) ?>"></div>
+<div><label>Jadwal</label><input type="datetime-local" name="jadwal" required></div>
+<div><label>Karyawan bertugas</label><select name="id_pengguna"><?php foreach ($staf as $x): ?><option value="<?= (int)$x['id_pengguna'] ?>" <?= $x['id_pengguna'] == user()['id'] ? 'selected' : '' ?>><?= h($x['nama']) ?></option><?php endforeach; ?></select></div></div>
+<p><button class="btn">Catat antar jemput</button></p></form>
