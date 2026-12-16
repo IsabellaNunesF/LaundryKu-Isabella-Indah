@@ -261,3 +261,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 59: bayangan geser laporan
 - Tabel Laporan diberi bayangan di tepi kanan selama masih bisa digeser.
+
+### Tahap 60: header satu baris dan menu tertutup
+- Header HP satu baris (nama pengguna jadi ikon), menu samping tertutup otomatis di bawah 992px.

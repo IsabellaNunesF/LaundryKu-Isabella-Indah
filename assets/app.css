@@ -139,3 +139,13 @@ body{font-size:16px}
 
 /* Lapisan putih ikut bergeser dan menutupi bayangan saat tabel sudah mentok kanan */
 .content .table-wrap.geser{background:linear-gradient(to left,#fff 40%,rgba(255,255,255,0)) right/48px 100% no-repeat local,linear-gradient(to left,rgba(28,43,58,.2),rgba(28,43,58,0)) right/18px 100% no-repeat scroll,#fff}
+
+/* HP: logo dan tombol satu baris */
+@media(max-width:767px){
+.main-header{display:flex}
+.main-header .logo{float:none;flex:none;width:auto;padding:0 10px}
+.main-header .logo-lg img{height:30px}
+.main-header .navbar{flex:1;min-width:0;width:auto;margin:0}
+.main-sidebar{padding-top:54px}
+}
+@media(max-width:479px){.nama-user{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.main-header .navbar .nav>li>a{min-width:44px;text-align:center}}
