@@ -264,3 +264,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 60: header satu baris dan menu tertutup
 - Header HP satu baris (nama pengguna jadi ikon), menu samping tertutup otomatis di bawah 992px.
+
+### Tahap 61: tracking di HP kecil
+- Label tahap paling banyak dua baris; link footer minimal 44px.

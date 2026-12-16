@@ -25,3 +25,7 @@ main{font-size:15px}main p,main label{font-size:15px}main .small{font-size:13px}
 footer,footer a{font-size:13px}
 main .btn-success,main .btn-success:focus{background:var(--biru)!important;font-weight:600}main .btn-success:hover{background:#1a3d5e!important}
 body p,body a,body footer{font-weight:400!important}main .form-label{font-weight:600!important}
+
+/* HP kecil: label tahap tidak patah tiga baris; link footer cukup besar untuk diketuk */
+footer a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+@media(max-width:420px){.kartu{padding:20px 16px}.tahap div{font-size:11px;min-width:0}}
