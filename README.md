@@ -36,3 +36,8 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Input divalidasi di server: panjang teks sesuai kolom database, tanggal, jumlah, nomor WhatsApp, dan petugas antar jemput. Password minimal 8 karakter.
 - Aksi yang mengubah data menolak method selain POST (405).
 - Pengujian: input tidak valid ditolak dengan pesan merah tanpa error server dan tanpa menambah data.
+
+### Tahap 5: foto bukti transfer terlindungi
+- Folder `uploads/` tidak bisa dibuka langsung dari browser.
+- Foto bukti dibuka lewat `bukti/NAMA_FILE`, hanya setelah login.
+- Pengujian: tamu dialihkan ke login, akses langsung ke `uploads/` ditolak (403), pengguna yang login bisa melihat foto.

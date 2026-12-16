@@ -13,4 +13,5 @@ $route['layanan']             = ['Layanan_controller', 'index'];
 $route['antar-jemput']        = ['AntarJemput_controller', 'index'];
 $route['laporan']             = ['Laporan_controller', 'index'];
 $route['pengguna']            = ['Pengguna_controller', 'index'];
+$route['bukti/(:any)']        = ['Bukti_controller', 'lihat'];
 $route['lacak']               = ['Lacak_controller', 'index']; // dipakai oleh track.php

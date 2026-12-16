@@ -24,7 +24,7 @@
 <h3>Pembayaran</h3>
 <table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th></tr>
 <?php foreach ($bay as $b): ?><tr><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
-<td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . base_url('uploads/bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td></tr>
+<td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . site_url('bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td></tr>
 <?php endforeach; if (!$bay): ?><tr><td colspan="5">Belum ada pembayaran.</td></tr><?php endif; ?></table>
 <?php if ($sisa > 0): ?>
 <form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
