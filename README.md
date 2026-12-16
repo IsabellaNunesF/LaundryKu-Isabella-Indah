@@ -149,3 +149,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 32: satu query tarif
 - `ambilTarif` memanggil `find`, jadi query tarif hanya di satu tempat.
+
+### Tahap 33: pengaturan tidak terpakai dihapus
+- `index_page` dihapus. Aplikasi memang memerlukan mod_rewrite.

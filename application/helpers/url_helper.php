@@ -1,9 +1,7 @@
 <?php
 function base_url($uri = '') { global $config; return $config['base_url'] . ltrim($uri, '/'); }
 function site_url($uri = '') {
-    global $config;
-    $index = $config['index_page'] === '' ? '' : $config['index_page'] . '/';
-    return $uri === '' ? base_url() : base_url($index . ltrim($uri, '/'));
+    return base_url($uri);
 }
 function redirect($uri = '') { header('Location: ' . site_url($uri)); exit; }
 
