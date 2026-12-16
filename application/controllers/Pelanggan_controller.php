@@ -1,5 +1,10 @@
 <?php
 class Pelanggan_controller extends Controller {
+    public function hapus() {
+        $this->prosesHapus(fn($id) => (new Pelanggan_model($this->db))->hapus($id), 'Pelanggan dihapus.', 'Pelanggan tidak bisa dihapus karena sudah punya order.');
+        redirect('pelanggan');
+    }
+
     public function index() {
         require_login();
         $pelanggan = new Pelanggan_model($this->db);

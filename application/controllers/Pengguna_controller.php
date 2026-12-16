@@ -1,5 +1,12 @@
 <?php
 class Pengguna_controller extends Controller {
+    public function hapus() {
+        require_owner();
+        if ((int)($_POST['id'] ?? 0) === (int)user()['id']) flash('Tidak bisa menghapus akun yang sedang dipakai.', 'err');
+        else $this->prosesHapus(fn($id) => (new Pengguna_model($this->db))->hapus($id), 'Pengguna dihapus.', 'Pengguna tidak bisa dihapus karena sudah punya catatan transaksi.');
+        redirect('pengguna');
+    }
+
     public function index() {
         require_owner();
         $pengguna = new Pengguna_model($this->db);

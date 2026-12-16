@@ -1,5 +1,10 @@
 <?php
 class Layanan_controller extends Controller {
+    public function hapus() {
+        $this->prosesHapus(fn($id) => (new Layanan_model($this->db))->hapus($id), 'Layanan dihapus.', 'Layanan tidak bisa dihapus karena sudah dipakai pada order.');
+        redirect('layanan');
+    }
+
     public function index() {
         require_owner();
         $layanan = new Layanan_model($this->db);

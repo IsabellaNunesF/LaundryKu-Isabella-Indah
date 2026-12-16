@@ -92,6 +92,12 @@ class Order_controller extends Controller {
         else { (new Pembayaran_model($this->db))->tambah($no, user()['id'], $tanggal, $metode, $nom, $file); flash('Pembayaran dicatat.'); }
     }
 
+    public function hapus() {
+        $no = $_POST['id'] ?? '';
+        $ok = $this->prosesHapus(fn() => (new Order_model($this->db))->hapus($no), "Order $no dihapus.", 'Order yang sudah ada pembayarannya tidak boleh dihapus.');
+        redirect($ok ? 'order' : 'order/detail/' . rawurlencode($no));
+    }
+
     public function status() {
         require_login();
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); header('Allow: POST'); exit('Method Not Allowed'); }

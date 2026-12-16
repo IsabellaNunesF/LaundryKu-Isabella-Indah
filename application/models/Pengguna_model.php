@@ -7,6 +7,7 @@ class Pengguna_model extends Model {
     public function tambah($nama, $un, $pw, $peran) {
         $this->query("INSERT INTO pengguna (nama,username,password,peran) VALUES (?,?,?,?)", [$nama, $un, password_hash($pw, PASSWORD_DEFAULT), $peran]);
     }
+    public function hapus($id) { $this->query("DELETE FROM pengguna WHERE id_pengguna=?", [$id]); }
     public function gantiPassword($id, $pw) {
         $this->query("UPDATE pengguna SET password=? WHERE id_pengguna=?", [password_hash($pw, PASSWORD_DEFAULT), $id]);
     }

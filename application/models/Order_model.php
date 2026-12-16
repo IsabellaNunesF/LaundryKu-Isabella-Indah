@@ -31,7 +31,7 @@ class Order_model extends Model {
         try {
             $this->db->beginTransaction();
             $awal = 'LK-' . date('ymd') . '-';
-            $ada = $this->query("SELECT COUNT(*) FROM `order` WHERE no_order LIKE ?", [$awal . '%'])->fetchColumn();
+            $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 11) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE ?", [$awal . '%'])->fetchColumn();
             $no = $awal . str_pad($ada + 1, 3, '0', STR_PAD_LEFT);
             $token = bin2hex(random_bytes(8));
             $this->query("INSERT INTO `order` (no_order,id_pelanggan,id_pengguna,tgl_terima,tgl_estimasi,status,total,token_tracking) VALUES (?,?,?,?,?,?,?,?)",
@@ -45,6 +45,17 @@ class Order_model extends Model {
             throw $e;
         } finally {
             $this->query("SELECT RELEASE_LOCK('laundryku_no_order')");
+        }
+    }
+    // Order yang punya pembayaran ditolak foreign key, lalu seluruh penghapusan dibatalkan.
+    public function hapus($no) {
+        $this->db->beginTransaction();
+        try {
+            foreach (['detail_order', 'antar_jemput', '`order`'] as $tabel) $this->query("DELETE FROM $tabel WHERE no_order=?", [$no]);
+            $this->db->commit();
+        } catch (Throwable $e) {
+            $this->db->rollBack();
+            throw $e;
         }
     }
     public function ubahStatus($no, $status) { $this->query("UPDATE `order` SET status=? WHERE no_order=?", [$status, $no]); }

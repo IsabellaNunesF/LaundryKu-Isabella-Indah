@@ -13,6 +13,10 @@
 <tr><td colspan="3" class="kanan">Sudah dibayar</td><td colspan="2"><?= rupiah($dibayar) ?></td></tr>
 <tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
 
+<details class="card"><summary><b>Lihat nota</b></summary><pre style="white-space:pre-wrap;margin-top:10px"><?= h($pesanNota) ?></pre></details>
+
+<?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>
+
 <h3>Kirim lewat WhatsApp</h3>
 <div class="card noprint">
 <?php if ($punyaHp): ?>

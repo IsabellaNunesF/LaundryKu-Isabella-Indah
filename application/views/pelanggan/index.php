@@ -10,5 +10,5 @@
 <form method="get" class="noprint"><input name="q" placeholder="Cari nama atau nomor" value="<?= h($q) ?>"> <button class="btn">Cari</button></form><br>
 <table class="js-data-table"><tr><th>Nama</th><th>No. WhatsApp</th><th>Alamat</th><th></th></tr>
 <?php foreach ($rows as $r): ?><tr><td><?= h($r['nama']) ?></td><td><?= h($r['no_hp']) ?></td><td><?= h($r['alamat']) ?></td>
-<td><a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$r['id_pelanggan'] ?>">Ubah</a></td></tr>
+<td><a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$r['id_pelanggan'] ?>">Ubah</a><?php if (user()['peran'] === 'Pemilik'): ?> <?= tombol_hapus('pelanggan/hapus', $r['id_pelanggan']) ?><?php endif; ?></td></tr>
 <?php endforeach; if (!$rows): ?><tr><td colspan="4">Belum ada data.</td></tr><?php endif; ?></table>

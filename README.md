@@ -47,3 +47,10 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Berkas yang dipakai disalin ke `assets/adminlte/`, jadi tidak perlu folder template terpisah.
 - Penyesuaian ada di `assets/app.css`. Halaman tracking pelanggan masih memakai `assets/style.css`.
 - Tampilan ini sementara; desain yang lebih menarik menyusul.
+
+### Tahap 7: hapus data dan lihat nota
+- Pemilik bisa menghapus pelanggan, layanan, pengguna, dan order. Karyawan tidak bisa.
+- Data yang sudah dipakai tidak bisa dihapus. Order yang sudah ada pembayarannya tetap disimpan agar pembukuan utuh.
+- Nomor order baru diambil dari nomor terbesar hari itu, supaya tidak bentrok setelah ada order yang dihapus.
+- Nota bisa dilihat di layar pada halaman detail order.
+- Akun yang dihapus langsung keluar dari aplikasi.
