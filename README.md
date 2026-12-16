@@ -179,3 +179,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 - ID berbentuk US001 (pengguna), PLG001 (pelanggan), KL001 (layanan), ODR001 (order), DODR001 (detail order), BYR001 (pembayaran), AJ001 (antar jemput). Menggantikan Tahap 36.
 - Kolom ID berubah dari INT menjadi VARCHAR(10). Tabel tetap 7.
 - Database lama: backup, lalu jalankan `database/migrasi_kode.sql` sekali setelah `git pull`. Order lama ikut dinomori ulang menjadi ODR.
+
+### Tahap 38: kolom order selesai
+- Daftar order menampilkan "Order selesai" untuk order yang sudah Diambil atau Diantar.

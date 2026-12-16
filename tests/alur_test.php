@@ -90,6 +90,7 @@ try {
     cek((int)$satu('SELECT SUM(nominal) FROM pembayaran') === 16450, 'pembayaran tercatat');
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
+    cek(strpos($karyawan->buka('order'), 'Order selesai') !== false, 'order yang sudah diambil ditandai selesai');
 
     cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');
     $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'alamat' => 'Jalan Uji', 'jadwal' => $hari . 'T10:00', 'id_pengguna' => 'US002']);
