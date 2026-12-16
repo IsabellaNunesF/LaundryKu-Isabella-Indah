@@ -1,5 +1,7 @@
 Options -Indexes
 RewriteEngine On
+# Tolak file dan folder berawalan titik (.git, .gitignore).
+RewriteRule (^|/)\. - [F]
 # Berkas dan folder asli tidak diteruskan ke router.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

@@ -117,3 +117,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 22: panduan pemasangan dipulihkan
 - `LANGKAH.md` dipulihkan dari riwayat git dan disesuaikan dengan aturan sekarang.
+
+### Tahap 23: folder .git tidak bisa dibuka
+- Semua path berawalan titik ditolak (403), jadi riwayat kode tidak bisa diunduh lewat WiFi.
