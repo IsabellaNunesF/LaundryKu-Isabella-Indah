@@ -3,6 +3,8 @@ Pengembangan web sistem informasi LaundryKu (mata kuliah Metodologi Pengembangan
 
 Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan tarif, order, pembayaran, antar jemput, laporan, dan halaman tracking pelanggan.
 
+Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
+
 
 ## Catatan pengembangan
 
@@ -112,3 +114,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 
 ### Tahap 21: berat dua angka desimal
 - Berat seperti 2,35 kg diterima. Jumlah dibulatkan ke 2 desimal sebelum subtotal dihitung, sama dengan database.
+
+### Tahap 22: panduan pemasangan dipulihkan
+- `LANGKAH.md` dipulihkan dari riwayat git dan disesuaikan dengan aturan sekarang.
