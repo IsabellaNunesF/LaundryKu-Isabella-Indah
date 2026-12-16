@@ -242,3 +242,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 53: status order yang sudah keluar dikunci
 - Order berstatus Diambil/Diantar tidak bisa diubah lagi. Pilihan statusnya juga disembunyikan di Daftar Order dan detail order. Satu-satunya jalan kembali ke Selesai: pemilik membatalkan pembayaran.
+
+### Tahap 54: harga maksimal dihapus
+- Layanan hanya punya satu harga. Harga di Order Baru tidak bisa diubah. Cuci Sepatu jadi Rp35.000.
+- Kolom `harga_max` masih ada di database (diisi sama dengan harga) supaya skema tidak berubah.

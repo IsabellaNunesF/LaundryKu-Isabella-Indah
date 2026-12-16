@@ -98,4 +98,4 @@ INSERT INTO layanan (id_layanan, kategori, nama_layanan, paket_ukuran, harga_min
 ('KL014','Sprei','Sprei','Rumbai',20000,20000,5),
 ('KL015','Sprei','Sprei','Ukuran 180',15000,15000,5),
 ('KL016','Sprei','Sprei','Single',12000,12000,5),
-('KL017','Sepatu','Cuci Sepatu','Per pasang',35000,40000,5);
+('KL017','Sepatu','Cuci Sepatu','Per pasang',35000,35000,5);

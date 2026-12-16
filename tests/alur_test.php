@@ -99,6 +99,10 @@ try {
     $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Jalan Uji', 'jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
     cek($satu('SELECT id_aj FROM antar_jemput') === 'AJ001', 'kode antar jemput AJ001');
     cek($satu('SELECT jadwal_antar FROM antar_jemput') === null, 'jadwal antar boleh kosong');
+    $db->exec("UPDATE layanan SET harga_max=9000 WHERE id_layanan='KL001'"); // sisa data lama, harus diabaikan
+    $n0 = $satu('SELECT COUNT(*) FROM `order`');
+    $karyawan->kirim('order/tambah', ['id_pelanggan' => $idPel, 'id_layanan' => ['KL001'], 'jumlah' => ['1'], 'harga' => [9000], 'ket' => ['']]);
+    cek($satu('SELECT COUNT(*) FROM `order`') === $n0, 'harga di atas tarif ditolak');
     $aj = ['pakai_antar' => 1, 'alamat' => 'A', 'id_pengguna' => 'US002', 'id_pelanggan' => $idPel, 'id_layanan' => ['KL001'], 'jumlah' => ['1'], 'harga' => [7000], 'ket' => ['']];
     $karyawan->kirim('order/tambah', $aj + ['jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => $hari . 'T09:00']);
     cek((int)$satu('SELECT COUNT(*) FROM `order`') === 1, 'antar sebelum jemput: order tidak tersimpan');

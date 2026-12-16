@@ -21,17 +21,13 @@ function tambah() {
   L.forEach(l => opt += `<option value="${l.id_layanan}">${l.nama_layanan} - ${l.paket_ukuran}</option>`);
   tr.innerHTML = `<td><select name="id_layanan[]" onchange="pilih(this)">${opt}</select></td>
    <td><input name="jumlah[]" type="number" step="0.01" min="0" style="width:90px" oninput="hitung()"></td>
-   <td><input name="harga[]" type="number" style="width:100px" readonly oninput="hitung()"><div class="kecil"></div></td>
+   <td><input name="harga[]" type="number" style="width:100px" readonly></td>
    <td class="sub">Rp0</td><td><input name="ket[]" style="width:130px"></td>`;
   document.getElementById('tb').appendChild(tr);
 }
 function pilih(sel) {
   const tr = sel.closest('tr'), l = L.find(x => x.id_layanan == sel.value), h = tr.querySelector('[name="harga[]"]');
-  if (!l) { h.value = ''; } else {
-    h.value = l.harga_min; h.readOnly = (l.harga_min == l.harga_max);
-    tr.querySelector('.kecil').textContent = h.readOnly ? '' : `Rp${(+l.harga_min).toLocaleString('id-ID')} sampai Rp${(+l.harga_max).toLocaleString('id-ID')}`;
-    h.min = l.harga_min; h.max = l.harga_max;
-  }
+  h.value = l ? l.harga_min : '';
   hitung();
 }
 let urutan = 0;

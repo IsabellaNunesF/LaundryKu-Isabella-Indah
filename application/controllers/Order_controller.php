@@ -65,7 +65,7 @@ class Order_controller extends Controller {
             if (terlalu_panjang([[$ket, 255]])) $salah = 'Keterangan maksimal 255 karakter.';
             elseif ($jml > 9999) $salah = 'Jumlah terlalu besar.';
             elseif (!$tarif || $jml <= 0) $salah = 'Setiap baris harus punya layanan dan jumlah lebih dari 0.';
-            elseif ($harga < $tarif['harga_min'] || $harga > $tarif['harga_max']) $salah = 'Harga ' . $tarif['nama_layanan'] . ' di luar tarif.';
+            elseif ($harga !== (int)$tarif['harga_min']) $salah = 'Harga ' . $tarif['nama_layanan'] . ' tidak sesuai tarif.';
             else $salah = '';
             if ($salah) { $err = $err ?: $salah; continue; }
             $sub = (int)round($jml * $harga); $total += $sub; $lama = max($lama, (int)$tarif['lama_pengerjaan']);
