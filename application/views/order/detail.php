@@ -21,7 +21,7 @@
 <?php endforeach; if (!$bay): ?><tr><td colspan="6">Belum ada pembayaran.</td></tr><?php endif; ?></table>
 <?php if ($sisa > 0): ?>
 <form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
-<div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>"></div>
+<div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" <?= user()['peran'] === 'Pemilik' ? '' : 'readonly' ?>></div>
 <div><label>Metode</label><select name="metode"><option>Cash</option><option>Transfer</option></select></div>
 <div><label>Nominal</label><input type="number" name="nominal" value="<?= (int)$sisa ?>" required></div>
 <div><label>Foto bukti (jika transfer)</label><input type="file" name="bukti" accept="image/jpeg,image/png"></div></div>

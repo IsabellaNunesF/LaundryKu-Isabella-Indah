@@ -123,3 +123,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 24: batas percobaan login
 - Setelah 5 kali salah password, akun itu dijeda 5 menit untuk alamat IP tersebut.
+
+### Tahap 25: tanggal bayar dibatasi
+- Tanggal setelah hari ini ditolak. Karyawan hanya bisa mencatat pembayaran bertanggal hari ini.

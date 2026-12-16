@@ -127,6 +127,8 @@ class Order_controller extends Controller {
         $tanggal = ($_POST['tgl_bayar'] ?? '') ?: date('Y-m-d');
         if ($nom <= 0) $err = 'Nominal harus lebih dari 0.';
         elseif (!tanggal_valid($tanggal)) $err = 'Tanggal bayar tidak valid.';
+        elseif ($tanggal > date('Y-m-d')) $err = 'Tanggal bayar tidak boleh di masa depan.';
+        elseif (user()['peran'] !== 'Pemilik' && $tanggal !== date('Y-m-d')) $err = 'Karyawan hanya bisa mencatat pembayaran hari ini.';
         elseif ($nom > $sisa) $err = 'Nominal melebihi sisa tagihan (' . rupiah($sisa) . ').';
         elseif ($metode === 'Transfer' && (empty($_FILES['bukti']['name']) || $_FILES['bukti']['error'] !== UPLOAD_ERR_OK)) $err = 'Foto bukti transfer wajib diunggah.';
         if (!$err && !empty($_FILES['bukti']['name'])) {
