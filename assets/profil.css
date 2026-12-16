@@ -1,0 +1,12 @@
+/* Profil pengembang: dipakai halaman di dalam aplikasi (profil/dalam.php) dan halaman publik (profil.php). */
+body.profil-publik{margin:0;background:#f7fafc;color:#1c2b3a;font-family:"Segoe UI",system-ui,sans-serif}
+.profil-publik main{max-width:600px;margin:0 auto;padding:24px 14px;text-align:center}
+.profil-publik h1{color:#23507a;font-weight:600;margin:0 0 4px}
+.profil-publik p{margin:4px 0;line-height:1.5}
+.profil{max-width:600px;margin:0 auto;text-align:center}
+.tim{display:flex;gap:32px;justify-content:center;align-items:stretch;margin:28px 0}
+.tim .kartu{flex:1;min-width:0;padding:20px 20px 22px;background:#fff;border:1px solid #e2eaf1;border-radius:10px}
+.tim img,.tim .tanpa-foto{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.tim .tanpa-foto{display:flex;align-items:center;justify-content:center;background:#e4f1fa;color:#5f6f7f}
+.tim .kartu h2{font-size:15px;font-weight:600;margin:12px 0 4px}
+@media(max-width:480px){.tim{gap:12px}.tim .kartu{padding:10px}}

@@ -18,9 +18,8 @@ class Pelanggan_controller extends Controller {
             else { $pelanggan->tambah($nama, $hp, $alamat); flash('Pelanggan ditambahkan.'); }
             redirect(!empty($_POST['kembali']) ? 'order/tambah' : 'pelanggan');
         }
-        $q = trim($_GET['q'] ?? '');
-        $this->view('pelanggan/index', ['judul' => 'Pelanggan', 'q' => $q,
+        $this->view('pelanggan/index', ['judul' => 'Pelanggan',
             'edit' => !empty($_GET['edit']) ? $pelanggan->find((string)$_GET['edit']) : null,
-            'rows' => $pelanggan->cari($q)]);
+            'rows' => $pelanggan->pilihan()]);
     }
 }

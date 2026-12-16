@@ -235,3 +235,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 51: kursor nominal tetap di tempat
 - Mengetik atau menghapus angka di tengah nominal tidak lagi melompatkan kursor ke belakang.
+
+### Tahap 52: menghapus kode tidak terpakai
+- Pencarian `$q` di Pelanggan dan logo lama `logo-bulat.png` dihapus.
+- Gaya profil pengembang disatukan di `assets/profil.css`.

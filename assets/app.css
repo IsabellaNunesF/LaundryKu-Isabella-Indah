@@ -71,9 +71,6 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 @media(min-width:768px){body.sidebar-mini:after{left:230px}body.sidebar-mini.sidebar-collapse:after{left:50px}}
 .nota pre{min-height:320px;background:none;border:0}
 .main-header .logo-lg img{height:34px;vertical-align:middle}.main-header .logo-mini img{height:30px;vertical-align:middle}
-.profil{max-width:600px;margin:0 auto;text-align:center}
-.profil .kartu{background:#fff;border:1px solid var(--garis);border-radius:10px;padding:20px;margin:16px 0}
-.profil .kartu img{width:120px;height:120px;border-radius:50%;object-fit:cover}
 
 /* Tabel pencarian (DataTables) */
 .content .dataTables_wrapper>.row>.col-sm-12{padding:0}
@@ -102,14 +99,6 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .content-wrapper{padding-top:50px}
 }
 @media print{.content-wrapper{padding-top:0}}
-
-/* Profil pengembang: dua foto bersebelahan */
-.profil .tim{display:flex;gap:32px;justify-content:center;align-items:stretch;margin:28px 0}
-.profil .tim .kartu{flex:1;min-width:0;margin:0;padding:20px 20px 22px}
-.profil .tim img,.profil .tim .tanpa-foto{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:0;border-radius:14px}
-.profil .tim .tanpa-foto{display:flex;align-items:center;justify-content:center;background:#e4f1fa;color:#5f6f7f}
-.profil .tim h2{font-size:15px;font-weight:600;margin:12px 0 4px}
-@media(max-width:480px){.tim{gap:12px!important}.tim .kartu{padding:10px!important}}
 
 /* Antar jemput: centang untuk membuka isian */
 .content label.centang{display:flex;align-items:center;gap:8px;margin:14px 0;color:var(--tinta);font-size:14.5px;cursor:pointer}
