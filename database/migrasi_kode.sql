@@ -36,7 +36,9 @@ UPDATE `pembayaran` SET id_bayar = CONCAT('BYR', IF(CHAR_LENGTH(id_bayar) < 3, L
 UPDATE `pembayaran` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
 UPDATE `antar_jemput` SET id_aj = CONCAT('AJ', IF(CHAR_LENGTH(id_aj) < 3, LPAD(id_aj, 3, '0'), id_aj)) WHERE id_aj REGEXP '^[0-9]+$';
 UPDATE `antar_jemput` SET id_pengguna = CONCAT('US', IF(CHAR_LENGTH(id_pengguna) < 3, LPAD(id_pengguna, 3, '0'), id_pengguna)) WHERE id_pengguna REGEXP '^[0-9]+$';
-CREATE TEMPORARY TABLE peta AS SELECT no_order lama, ROW_NUMBER() OVER (ORDER BY tgl_terima, no_order) n FROM `order`;
+-- Hanya order LK- yang dinomori ulang, melanjutkan nomor ODR terbesar. Order ODR tidak disentuh.
+SET @dasar = (SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 4) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE 'ODR%');
+CREATE TEMPORARY TABLE peta AS SELECT no_order lama, @dasar + ROW_NUMBER() OVER (ORDER BY tgl_terima, no_order) n FROM `order` WHERE no_order LIKE 'LK-%';
 UPDATE `order` x JOIN peta p ON p.lama = x.no_order SET x.no_order = CONCAT('ODR', IF(p.n < 1000, LPAD(p.n, 3, '0'), p.n));
 UPDATE `detail_order` x JOIN peta p ON p.lama = x.no_order SET x.no_order = CONCAT('ODR', IF(p.n < 1000, LPAD(p.n, 3, '0'), p.n));
 UPDATE `pembayaran` x JOIN peta p ON p.lama = x.no_order SET x.no_order = CONCAT('ODR', IF(p.n < 1000, LPAD(p.n, 3, '0'), p.n));

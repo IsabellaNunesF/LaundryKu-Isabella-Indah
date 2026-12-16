@@ -220,3 +220,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 47: penjaga migrasi
 - `migrasi_kode.sql` berhenti dengan pesan "migrasi sudah pernah dijalankan" kalau dijalankan lagi, tanpa mengubah data atau foreign key.
 - README memuat langkah backup dan pemulihan migrasi.
+
+### Tahap 48: penomoran ulang hanya order LK
+- Migrasi hanya menomori ulang order `LK-`, melanjutkan nomor `ODR` terbesar. Order `ODR` tidak disentuh.
