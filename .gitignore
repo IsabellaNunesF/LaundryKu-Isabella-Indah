@@ -2,3 +2,4 @@ application/config/database.php
 uploads/bukti/*
 !uploads/bukti/.gitkeep
 assets/dev/*.jpg
+application/catatan_status.log

@@ -52,6 +52,7 @@ class Klien {
 
 // Siapkan salinan aplikasi dan database kosong.
 foreach (['application', 'system', 'database'] as $d) salin("$akar/$d", "$salin/$d");
+@unlink("$salin/application/catatan_status.log");
 salin("$akar/index.php", "$salin/index.php");
 @mkdir("$salin/uploads/bukti", 0777, true);
 file_put_contents("$salin/application/config/database.php", str_replace("'laundryku'", "'laundryku_test'", file_get_contents("$akar/application/config/database.example.php")));
@@ -90,7 +91,7 @@ try {
     cek((int)$satu('SELECT SUM(nominal) FROM pembayaran') === 16450, 'pembayaran tercatat');
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
-    cek(strpos($karyawan->buka('order'), 'Order selesai') !== false, 'order yang sudah diambil ditandai selesai');
+    cek(strpos($karyawan->buka('order'), '>Selesai</span>') !== false, 'order yang sudah diambil ditandai selesai');
 
     cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');
     $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Jalan Uji', 'jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
@@ -115,6 +116,9 @@ try {
     cek($karyawan->kode === 403 && (int)$satu('SELECT COUNT(*) FROM pembayaran') === 1, 'karyawan tidak bisa membatalkan pembayaran');
     $pemilik->kirim("order/detail/$no", ['aksi' => 'batal_bayar', 'id_bayar' => $idBayar]);
     cek((int)$satu('SELECT COUNT(*) FROM pembayaran') === 0, 'pemilik bisa membatalkan pembayaran');
+    cek($satu('SELECT status FROM `order` WHERE no_order=\'ODR001\'') === 'Selesai', 'batal bayar mengembalikan status ke Selesai');
+    cek(strpos((string)@file_get_contents("$salin/application/catatan_status.log"), 'dikembalikan dari Diambil ke Selesai') !== false, 'alasan perubahan status dicatat');
+    cek(strpos($pemilik->buka('order'), '>Selesai</span>') === false, 'order belum lunas tidak ditandai selesai');
     $tebak = new Klien;
     for ($i = 0; $i < 5; $i++) $tebak->kirim('auth/login', ['username' => 'pemilik', 'password' => 'salah']);
     $tebak->kirim('auth/login', ['username' => 'pemilik', 'password' => 'pemilik123-baru']);

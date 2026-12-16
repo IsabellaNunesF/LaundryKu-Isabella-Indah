@@ -167,7 +167,16 @@ class Order_controller extends Controller {
         $file = (new Pembayaran_model($this->db))->hapus($no, (string)($_POST['id_bayar'] ?? ''));
         if ($file === false) { flash('Pembayaran tidak ditemukan.', 'err'); return; }
         if ($file) @unlink(FCPATH . 'uploads/bukti/' . basename($file));
-        flash('Pembayaran dibatalkan.');
+        $pesan = 'Pembayaran dibatalkan.';
+        // cucian tidak boleh tercatat Diambil/Diantar kalau jadi belum lunas
+        $order = new Order_model($this->db); $o = $order->find($no);
+        if (in_array($o['status'], ['Diambil', 'Diantar'], true) && (new Pembayaran_model($this->db))->totalDibayar($no) < $o['total']) {
+            $order->ubahStatus($no, 'Selesai');
+            $alasan = "Status $no dikembalikan dari {$o['status']} ke Selesai: pembayaran dibatalkan, order belum lunas.";
+            file_put_contents(APPPATH . 'catatan_status.log', date('Y-m-d H:i:s') . ' ' . user()['id'] . " $alasan\n", FILE_APPEND | LOCK_EX);
+            $pesan .= " $alasan";
+        }
+        flash($pesan);
     }
 
     public function hapus() {

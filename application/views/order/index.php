@@ -12,5 +12,5 @@
 <td><?= rupiah($r['total']) ?></td><td><?= $bay ?></td>
 <td><form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($r['no_order']) ?>">
 <select name="status" onchange="this.form.submit()"><?php foreach (STATUS_LIST as $x): ?><option <?= $r['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select></form></td>
-<td><?= in_array($r['status'], ['Diambil', 'Diantar'], true) ? '<span class="badge bg-green">Order selesai</span>' : 'Belum selesai' ?></td></tr>
+<td><?= in_array($r['status'], ['Diambil', 'Diantar'], true) && $r['dibayar'] >= $r['total'] ? '<span class="badge bg-green">Selesai</span>' : 'Belum selesai' ?></td></tr>
 <?php endforeach; if (!$rows): ?><tr><td colspan="8">Tidak ada order.</td></tr><?php endif; ?></table>

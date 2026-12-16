@@ -224,3 +224,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 48: penomoran ulang hanya order LK
 - Migrasi hanya menomori ulang order `LK-`, melanjutkan nomor `ODR` terbesar. Order `ODR` tidak disentuh.
 - Versi pertama tahap ini menghasilkan nomor seperti `ODR2.0`; sudah diperbaiki.
+
+### Tahap 49: batal bayar mengembalikan status
+- Kalau pembayaran dibatalkan dan order Diambil/Diantar jadi belum lunas, statusnya kembali ke Selesai. Alasannya tampil di layar dan dicatat di `application/catatan_status.log` (tidak ikut git).
+- Kolom "Order" menulis "Selesai" hanya kalau Diambil/Diantar dan lunas.
