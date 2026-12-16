@@ -4,7 +4,7 @@
 <div class="card"><b>Waktu</b><br>Terima: <?= tgl($o['tgl_terima']) ?><br>Estimasi selesai: <?= tgl($o['tgl_estimasi']) ?><br><span class="kecil">Dicatat oleh <?= h($o['petugas']) ?></span></div>
 <div class="card noprint"><b>Ubah status</b>
 <form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($no) ?>"><input type="hidden" name="kembali" value="order/detail">
-<select name="status"><?php foreach (STATUS_LIST as $x): ?><option <?= $o['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select> <button class="btn">Simpan</button></form></div>
+<select name="status"><?php foreach (status_pilihan($o['status']) as $x): ?><option <?= $o['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select> <button class="btn">Simpan</button></form></div>
 </div>
 
 <table><tr><th>Layanan</th><th>Jumlah</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr>
@@ -21,7 +21,7 @@
 <div class="card noprint">
 <?php if ($punyaHp): ?>
 <a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanNota)) ?>">Kirim nota dan link tracking</a>
-<a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a>
+<?php if ($o['status'] === 'Selesai'): ?><a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a><?php endif; ?>
 <?php else: ?><div class="err">Pelanggan belum punya nomor WhatsApp. Gunakan nota manual, atau isi nomor di <a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$o['id_pelanggan'] ?>">data pelanggan</a>.</div><?php endif; ?>
 <p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
 

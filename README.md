@@ -62,3 +62,9 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Nama method mengikuti diagram: `hitungSubtotal`, `ambilTarif`, `simpanOrder`, `buatNoOrder`, `buatToken`.
 - Nota langsung terbuka setelah order disimpan.
 - Struktur tabel sudah sesuai ERD, tidak ada perubahan database.
+
+### Tahap 10: alur status sesuai activity diagram
+- Karyawan hanya bisa memajukan status satu langkah: Diterima, Diproses, Selesai, lalu Diambil atau Diantar.
+- Order harus lunas sebelum karyawan menandainya Diambil atau Diantar.
+- Pemilik tetap bisa mengubah status ke mana saja untuk koreksi.
+- Tombol "Kirim info cucian selesai" hanya muncul saat status Selesai.

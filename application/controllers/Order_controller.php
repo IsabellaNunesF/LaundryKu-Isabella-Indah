@@ -127,9 +127,14 @@ class Order_controller extends Controller {
         require_login();
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); header('Allow: POST'); exit('Method Not Allowed'); }
         $no = $_POST['no'] ?? '';
-        if (in_array($_POST['status'] ?? '', STATUS_LIST, true)) {
-            (new Order_model($this->db))->ubahStatus($no, $_POST['status']);
-            flash('Status ' . $no . ' menjadi ' . $_POST['status'] . '.');
+        $baru = $_POST['status'] ?? '';
+        $order = new Order_model($this->db);
+        $o = $order->find($no);
+        if ($o && $baru !== $o['status']) {
+            $lunas = (new Pembayaran_model($this->db))->totalDibayar($no) >= $o['total'];
+            if (!in_array($baru, status_pilihan($o['status']), true)) flash("Status $no tidak bisa diubah dari {$o['status']} menjadi itu.", 'err');
+            elseif (in_array($baru, ['Diambil', 'Diantar'], true) && !$lunas && user()['peran'] !== 'Pemilik') flash("Order $no belum lunas. Catat pembayaran dulu.", 'err');
+            else { $order->ubahStatus($no, $baru); flash('Status ' . $no . ' menjadi ' . $baru . '.'); }
         }
         // tujuan balik hanya dua pilihan ini, supaya tidak bisa diarahkan ke situs lain
         redirect(($_POST['kembali'] ?? '') === 'order/detail' ? 'order/detail/' . rawurlencode($no) : 'order');
