@@ -199,3 +199,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 43: menu samping diam
 - Logo di bilah atas digeser ke kiri. Bilah atas dan menu samping tidak ikut tergulir.
+
+### Tahap 44: foto di profil pengembang
+- Kedua pengembang tampil bersebelahan, foto persegi panjang bersudut tumpul, nama dan NIM di bawahnya. Foto tetap tidak ikut git.
