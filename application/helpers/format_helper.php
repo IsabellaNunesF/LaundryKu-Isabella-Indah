@@ -11,6 +11,14 @@ function wa_nomor($no) {
 function wa_link($no, $pesan) {
     return 'https://wa.me/' . wa_nomor($no) . '?text=' . rawurlencode($pesan);
 }
+// Contoh: "Rabu, 16 Des 26". Tanpa nama hari: "16 Des 26".
+function tgl_nota($d, $hari = false) {
+    $t = strtotime($d);
+    $bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+    $teks = date('j', $t) . ' ' . $bulan[date('n', $t) - 1] . ' ' . date('y', $t);
+    return $hari ? ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][date('w', $t)] . ", $teks" : $teks;
+}
+function status_bayar($total, $dibayar) { return $dibayar >= $total ? 'LUNAS' : ($dibayar > 0 ? 'DP' : 'BELUM LUNAS'); }
 function tanggal_valid($s, $format = 'Y-m-d') {
     $d = is_string($s) ? DateTime::createFromFormat('!' . $format, $s) : false;
     return $d && $d->format($format) === $s;

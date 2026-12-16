@@ -1,4 +1,4 @@
-<h2>Order <?= h($no) ?> <span class="badge"><?= h($o['status']) ?></span><?php if ($sisa > 0): ?> <span class="badge bg-red">Belum lunas</span><?php endif; ?></h2>
+<h2>Order <?= h($no) ?> <span class="badge"><?= h($o['status']) ?></span> <?php $sb = status_bayar($o['total'], $dibayar); ?><span class="badge <?= ['LUNAS' => 'bg-green', 'DP' => 'bg-yellow'][$sb] ?? 'bg-red' ?>"><?= $sb ?></span></h2>
 <div class="row">
 <div class="card"><b>Pelanggan</b><br><?= h($o['nama']) ?><br><?= h($o['no_hp'] ?: 'tanpa nomor WhatsApp') ?><br><span class="kecil"><?= h($o['alamat_pel']) ?></span></div>
 <div class="card"><b>Waktu</b><br>Terima: <?= tgl($o['tgl_terima']) ?><br>Estimasi selesai: <?= tgl($o['tgl_estimasi']) ?><br><span class="kecil">Dicatat oleh <?= h($o['petugas']) ?></span></div>
@@ -13,18 +13,6 @@
 <tr><td colspan="3" class="kanan">Sudah dibayar</td><td colspan="2"><?= rupiah($dibayar) ?></td></tr>
 <tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
 
-<details class="card nota"<?= isset($_GET['baru']) ? ' open' : '' ?>><summary><b>Lihat nota</b></summary><pre style="white-space:pre-wrap;margin-top:10px"><?= h($pesanNota) ?></pre></details>
-
-<?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>
-
-<h3>Kirim lewat WhatsApp</h3>
-<div class="card noprint">
-<?php if ($punyaHp): ?>
-<a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanNota)) ?>">Kirim nota dan link tracking</a>
-<?php if ($o['status'] === 'Selesai'): ?><a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a><?php endif; ?>
-<?php else: ?><div class="err">Pelanggan belum punya nomor WhatsApp. Gunakan nota manual, atau isi nomor di <a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$o['id_pelanggan'] ?>">data pelanggan</a>.</div><?php endif; ?>
-<p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
-
 <h3>Pembayaran</h3>
 <table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th></tr>
 <?php foreach ($bay as $b): ?><tr><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
@@ -38,6 +26,17 @@
 <div><label>Foto bukti (jika transfer)</label><input type="file" name="bukti" accept="image/jpeg,image/png"></div></div>
 <p><button class="btn">Catat pembayaran</button></p></form><?php endif; ?>
 
+<h3>Nota</h3>
+<details class="card nota" open><summary><b>Lihat nota</b></summary><pre style="white-space:pre-wrap;margin-top:10px"><?= preg_replace('/\*([^*\n]+)\*/', '<b>$1</b>', h($pesanNota)) ?></pre></details>
+
+<h3>Kirim lewat WhatsApp</h3>
+<div class="card noprint">
+<?php if ($punyaHp): ?>
+<a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanNota)) ?>">Kirim nota dan link tracking</a>
+<?php if ($o['status'] === 'Selesai'): ?><a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a><?php endif; ?>
+<?php else: ?><div class="err">Pelanggan belum punya nomor WhatsApp. Gunakan nota manual, atau isi nomor di <a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$o['id_pelanggan'] ?>">data pelanggan</a>.</div><?php endif; ?>
+<p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
+
 <h3>Antar jemput (gratis)</h3>
 <table><tr><th>Jadwal</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
 <?php foreach ($aj as $a): ?><tr><td><?= date('d-m-Y H:i', strtotime($a['jadwal'])) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
@@ -47,3 +46,5 @@
 <div><label>Jadwal</label><input type="datetime-local" name="jadwal" required></div>
 <div><label>Karyawan bertugas</label><select name="id_pengguna"><?php foreach ($staf as $x): ?><option value="<?= (int)$x['id_pengguna'] ?>" <?= $x['id_pengguna'] == user()['id'] ? 'selected' : '' ?>><?= h($x['nama']) ?></option><?php endforeach; ?></select></div></div>
 <p><button class="btn">Catat antar jemput</button></p></form>
+
+<?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>

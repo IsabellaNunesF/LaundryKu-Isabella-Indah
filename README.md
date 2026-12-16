@@ -79,3 +79,8 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Logo Laundry Salma dipotong bulat (`assets/img/logo-bulat.png`).
 - Logo tampil sebagai watermark halus di tengah semua halaman, termasuk login, tracking pelanggan, dan nota di layar.
 - Nota yang dikirim lewat WhatsApp berupa teks, jadi tidak memuat watermark.
+
+### Tahap 13: nota elektronik
+- Urutan halaman detail order: rincian dan subtotal, pembayaran, lalu nota dan tombol WhatsApp.
+- Nota berisi kasir, nomor nota, tanggal masuk dan estimasi, rincian layanan, riwayat pembayaran, total, dan sisa.
+- Status pembayaran pada nota: LUNAS, DP (baru dibayar sebagian), atau BELUM LUNAS (belum ada pembayaran). Daftar order memakai istilah yang sama.
