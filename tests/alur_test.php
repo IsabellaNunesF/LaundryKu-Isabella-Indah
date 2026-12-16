@@ -86,7 +86,7 @@ try {
 
     $karyawan->kirim("order/detail/$no", ['aksi' => 'bayar', 'tgl_bayar' => $hari, 'metode' => 'Cash', 'nominal' => 999999]);
     cek((int)$satu('SELECT COUNT(*) FROM pembayaran') === 0, 'bayar melebihi tagihan ditolak');
-    $karyawan->kirim("order/detail/$no", ['aksi' => 'bayar', 'tgl_bayar' => $hari, 'metode' => 'Cash', 'nominal' => 16450]);
+    $karyawan->kirim("order/detail/$no", ['aksi' => 'bayar', 'tgl_bayar' => $hari, 'metode' => 'Cash', 'nominal' => 'Rp 16.450,00']);
     cek((int)$satu('SELECT SUM(nominal) FROM pembayaran') === 16450, 'pembayaran tercatat');
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
@@ -126,6 +126,7 @@ try {
     cek($jumlah() === 0 && strpos($karyawan->isi, 'Foto gagal disimpan') !== false, 'gagal simpan foto tidak mencatat pembayaran');
     require_once "$akar/application/helpers/format_helper.php";
     cek(wa_nomor('081234') === '6281234' && wa_nomor('81234') === '6281234' && wa_nomor('+62 812-34') === '6281234', 'nomor WhatsApp diberi awalan 62');
+    cek(angka_rupiah('Rp 150.000,00') === 150000 && angka_rupiah('150000') === 150000 && angka_rupiah('-5') === 0 && angka_rupiah('10,50') === 0, 'nominal berformat rupiah terbaca');
     $idK = $satu("SELECT id_pengguna FROM pengguna WHERE username='karyawan1'");
     $idP = $satu("SELECT id_pengguna FROM pengguna WHERE username='pemilik'");
     $pemilik->kirim('pengguna', ['aksi' => 'password', 'id' => $idK, 'password' => 'sandi-lain-123']);

@@ -29,6 +29,8 @@ function terlalu_panjang(array $isian) {
     foreach ($isian as [$teks, $maks]) if (mb_strlen($teks) > $maks) return true;
     return false;
 }
+// "Rp 150.000,00" menjadi 150000. Format lain (termasuk minus atau sen) menjadi 0, lalu ditolak.
+function angka_rupiah($s) { return is_string($s) && preg_match('/\A(?:Rp ?)?([\d.]+)(?:,00)?\z/', trim($s), $m) ? (int)str_replace('.', '', $m[1]) : 0; }
 // Kode data dari nomor urut, misalnya PLG001.
 function kode($awalan, $id) { return $awalan . str_pad($id, 3, '0', STR_PAD_LEFT); }
 const STATUS_LIST = ['Diterima', 'Diproses', 'Selesai', 'Diambil', 'Diantar'];

@@ -23,7 +23,7 @@
 <form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
 <div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" <?= user()['peran'] === 'Pemilik' ? '' : 'readonly' ?>></div>
 <div><label>Metode</label><select name="metode"><option>Cash</option><option>Transfer</option></select></div>
-<div><label>Nominal</label><input type="number" name="nominal" value="<?= (int)$sisa ?>" required></div>
+<div><label>Nominal</label><input type="text" name="nominal" id="nominal" inputmode="numeric" autocomplete="off" value="Rp <?= number_format((float)$sisa, 2, ',', '.') ?>" required></div>
 <div><label>Foto bukti (jika transfer)</label><input type="file" name="bukti" accept="image/jpeg,image/png"></div></div>
 <p><button class="btn">Catat pembayaran</button></p></form><?php endif; ?>
 
@@ -50,3 +50,17 @@
 <p><button class="btn">Catat antar jemput</button></p></form>
 
 <?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>
+<script>
+// Nominal tampil sebagai "Rp 150.000,00". Ketikan masuk sebelum ",00".
+(() => {
+  const el = document.getElementById('nominal');
+  if (!el) return; // sudah lunas, tidak ada form bayar
+  const taruhKursor = () => { const p = Math.max(0, el.value.length - 3); el.setSelectionRange(p, p); };
+  el.addEventListener('input', () => {
+    const angka = el.value.split(',')[0].replace(/\D/g, '');
+    el.value = angka ? 'Rp ' + Number(angka).toLocaleString('id-ID') + ',00' : '';
+    if (angka) taruhKursor();
+  });
+  el.addEventListener('click', () => { if (el.selectionStart === el.selectionEnd) taruhKursor(); });
+})();
+</script>

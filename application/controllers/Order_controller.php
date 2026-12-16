@@ -123,7 +123,7 @@ class Order_controller extends Controller {
     }
 
     private function bayar($no, $sisa) {
-        $nom = (int)$_POST['nominal']; $metode = $_POST['metode'] === 'Transfer' ? 'Transfer' : 'Cash'; $file = null; $err = '';
+        $nom = angka_rupiah($_POST['nominal'] ?? ''); $metode = $_POST['metode'] === 'Transfer' ? 'Transfer' : 'Cash'; $file = null; $err = '';
         $tanggal = ($_POST['tgl_bayar'] ?? '') ?: date('Y-m-d');
         if ($nom <= 0) $err = 'Nominal harus lebih dari 0.';
         elseif (!tanggal_valid($tanggal)) $err = 'Tanggal bayar tidak valid.';

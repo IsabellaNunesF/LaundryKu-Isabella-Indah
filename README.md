@@ -182,3 +182,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 38: kolom order selesai
 - Daftar order menampilkan "Order selesai" untuk order yang sudah Diambil atau Diantar.
+
+### Tahap 39: nominal pembayaran dalam rupiah
+- Kolom nominal tampil sebagai `Rp 150.000,00` saat diisi.
