@@ -92,3 +92,7 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Menu "Profil Pengembang" di sidebar tampil di dalam aplikasi; `profil.php` tetap bisa dibuka publik. Nota WhatsApp tidak memuat profil.
 - `profil.php` halaman publik tanpa login dan tidak diindeks mesin pencari.
 - Foto diletakkan sendiri di `assets/dev/isabella.jpg` dan `assets/dev/indah.jpg`. Foto tidak ikut ke git.
+
+### Tahap 16: wajib lunas sebelum diambil atau diantar
+- Order yang belum lunas tidak bisa diubah ke status Diambil atau Diantar, berlaku untuk semua pengguna. Aturan ini menggantikan "hanya peringatan" pada Tahap 11.
+- Status lain tetap bebas dipilih, dan pembayaran tetap boleh dicatat kapan saja.
