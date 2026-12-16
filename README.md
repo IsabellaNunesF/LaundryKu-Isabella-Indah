@@ -146,3 +146,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 31: keterangan 200 order terbaru
 - Daftar order memberi tahu kalau hanya 200 data terbaru yang tampil.
+
+### Tahap 32: satu query tarif
+- `ambilTarif` memanggil `find`, jadi query tarif hanya di satu tempat.
