@@ -24,3 +24,13 @@ input:not([type=checkbox]),select,textarea{padding:6px 8px;border:1px solid #ccc
 .btn,.btn:hover,.btn:focus{border-radius:8px}.btn{background:#59ab6e}.btn:hover,.btn:focus{background:#4a925d}
 .content th{background:#f3f6fa}
 .content .small-box{border-radius:12px;overflow:hidden}.content .small-box h3{margin-top:0}
+
+/* Watermark logo bulat di tengah halaman. pointer-events:none supaya tombol tetap bisa diklik. */
+body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/min(70vmin,520px) no-repeat;opacity:.08;pointer-events:none;z-index:2000;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@media(min-width:768px){body.sidebar-mini:after{left:230px}}
+/* watermark milik nota, ikut di tengah nota */
+.nota{position:relative}
+.nota:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:url(img/logo-bulat.png) center/auto 90% no-repeat;opacity:.1;pointer-events:none}
+.nota pre{min-height:320px;background:none}
+/* nota terbuka: cukup satu watermark, supaya tidak menumpuk */
+body:has(.nota[open]):after{display:none}

@@ -74,3 +74,8 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Pembayaran boleh dicatat kapan saja. Order yang belum lunas hanya diberi peringatan "Belum lunas", tidak diblokir.
 - Tombol "Kirim info cucian selesai" tetap hanya muncul saat status Selesai.
 - Struktur database tetap 7 tabel sesuai skema 3.2.
+
+### Tahap 12: logo sebagai watermark
+- Logo Laundry Salma dipotong bulat (`assets/img/logo-bulat.png`).
+- Logo tampil sebagai watermark halus di tengah semua halaman, termasuk login, tracking pelanggan, dan nota di layar.
+- Nota yang dikirim lewat WhatsApp berupa teks, jadi tidak memuat watermark.
