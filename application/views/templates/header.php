@@ -1,16 +1,34 @@
 <?php
 // Dipanggil oleh view() di system/core/Controller.php. Controller harus sudah memanggil require_login().
 $u = user();
+$menu = [['', 'Beranda', 'dashboard'], ['order/tambah', 'Order Baru', 'plus-circle'], ['order', 'Daftar Order', 'list'],
+    ['pelanggan', 'Pelanggan', 'users'], ['antar-jemput', 'Antar Jemput', 'truck']];
+if ($u['peran'] === 'Pemilik') array_push($menu, ['layanan', 'Layanan dan Tarif', 'tags'], ['laporan', 'Laporan', 'bar-chart'], ['pengguna', 'Pengguna', 'user-secret']);
 ?><!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= h($judul ?? 'LaundryKu') ?> | LaundryKu</title>
-<link rel="stylesheet" href="<?= base_url('assets/style.css') ?>"></head><body>
-<header class="top"><b>LaundryKu</b><span>Laundry Salma</span><span class="sp"></span>
-<span><?= h($u['nama']) ?> (<?= h($u['peran']) ?>) <a href="<?= site_url('auth/ganti-password') ?>">Ganti password</a> | <form method="post" action="<?= site_url('auth/logout') ?>" style="display:inline"><?= csrf_field() ?><button class="btn abu">Keluar</button></form></span></header>
-<nav class="nav">
-<a href="<?= site_url() ?>">Beranda</a><a href="<?= site_url('order/tambah') ?>">Order Baru</a><a href="<?= site_url('order') ?>">Daftar Order</a>
-<a href="<?= site_url('pelanggan') ?>">Pelanggan</a><a href="<?= site_url('antar-jemput') ?>">Antar Jemput</a>
-<?php if ($u['peran'] === 'Pemilik'): ?><a href="<?= site_url('layanan') ?>">Layanan dan Tarif</a><a href="<?= site_url('laporan') ?>">Laporan</a><a href="<?= site_url('pengguna') ?>">Pengguna</a><?php endif; ?>
-</nav><main>
+<link rel="stylesheet" href="<?= base_url('assets/adminlte/bower_components/bootstrap/dist/css/bootstrap.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/adminlte/bower_components/font-awesome/css/font-awesome.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/adminlte/dist/css/AdminLTE.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/adminlte/dist/css/skins/skin-blue.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/adminlte/bower_components/datatables.net-bs/css/dataTables.bootstrap.min.css') ?>">
+<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>">
+</head><body class="hold-transition skin-blue sidebar-mini">
+<div class="wrapper">
+<header class="main-header">
+<a href="<?= site_url() ?>" class="logo"><span class="logo-mini"><b>LK</b></span><span class="logo-lg"><b>Laundry</b>Ku</span></a>
+<nav class="navbar navbar-static-top">
+<a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button"><span class="sr-only">Buka menu</span></a>
+<div class="navbar-custom-menu"><ul class="nav navbar-nav">
+<li><a href="<?= site_url('auth/ganti-password') ?>" title="Ganti password"><i class="fa fa-user"></i> <?= h($u['nama']) ?> (<?= h($u['peran']) ?>)</a></li>
+<li><form method="post" action="<?= site_url('auth/logout') ?>" class="keluar"><?= csrf_field() ?><button class="btn"><i class="fa fa-sign-out"></i> Keluar</button></form></li>
+</ul></div></nav></header>
+<aside class="main-sidebar"><section class="sidebar"><ul class="sidebar-menu" data-widget="tree">
+<li class="header">LAUNDRY SALMA</li>
+<?php foreach ($menu as [$url, $label, $ikon]): ?>
+<li class="<?= ROUTE === $url ? 'active' : '' ?>"><a href="<?= site_url($url) ?>"><i class="fa fa-<?= $ikon ?>"></i> <span><?= $label ?></span></a></li>
+<?php endforeach; ?>
+</ul></section></aside>
+<div class="content-wrapper"><section class="content">
 <?php if ($f = flash()): ?><div class="<?= h($f['tipe']) ?>"><?= h($f['pesan']) ?></div><?php endif; ?>

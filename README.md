@@ -41,3 +41,9 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Folder `uploads/` tidak bisa dibuka langsung dari browser.
 - Foto bukti dibuka lewat `bukti/NAMA_FILE`, hanya setelah login.
 - Pengujian: tamu dialihkan ke login, akses langsung ke `uploads/` ditolak (403), pengguna yang login bisa melihat foto.
+
+### Tahap 6: tampilan AdminLTE
+- Tampilan memakai AdminLTE 2.4.18 (lisensi MIT) seperti acuan, dengan menu samping dan tabel yang bisa dicari.
+- Berkas yang dipakai disalin ke `assets/adminlte/`, jadi tidak perlu folder template terpisah.
+- Penyesuaian ada di `assets/app.css`. Halaman tracking pelanggan masih memakai `assets/style.css`.
+- Tampilan ini sementara; desain yang lebih menarik menyusul.
