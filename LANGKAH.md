@@ -14,6 +14,8 @@
 
 Sudah punya database versi lama? Backup dulu, lalu jalankan `database/migrasi_kode.sql` sekali pada database `laundryku`.
 
+Database lama yang belum punya jadwal jemput dan antar terpisah: jalankan juga `database/migrasi_antar_jemput.sql` sekali.
+
 Kalau koneksi gagal, cek `application/config/database.php` (host, user, password).
 
 ## B. Alur pemakaian
@@ -23,7 +25,7 @@ Kalau koneksi gagal, cek `application/config/database.php` (host, user, password
 4. **Detail order**: tekan "Kirim nota dan link tracking" (membuka WhatsApp, tinggal kirim). Pelanggan tanpa nomor WhatsApp pakai nota manual.
 5. **Status**: ubah Diterima, Diproses, Selesai, Diambil atau Diantar. Saat Selesai, tekan "Kirim info cucian selesai".
 6. **Pembayaran**: cash atau transfer (transfer wajib foto bukti). Nominal tidak boleh melebihi sisa. Order harus lunas sebelum Diambil atau Diantar. Pemilik bisa membatalkan pembayaran yang salah catat.
-7. **Antar jemput**: catat alamat, jadwal, karyawan yang bertugas.
+7. **Antar jemput**: centang di Order Baru atau detail order, lalu isi alamat, tanggal jemput, tanggal antar, dan karyawan.
 8. **Pemilik**: ubah tarif (Layanan), lihat Laporan harian dan bulanan, kelola Pengguna.
 9. **Pelanggan** membuka link tracking (`track.php?t=TOKEN`) tanpa akun.
 

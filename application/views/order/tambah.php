@@ -2,13 +2,14 @@
 <?php if ($err): ?><div class="err"><?= h($err) ?></div><?php endif; ?>
 <form method="post" class="card" onsubmit="this.querySelector('#simpan').disabled = true"><?= csrf_field() ?>
 <label>Pelanggan</label>
-<select name="id_pelanggan" required><option value="">- pilih pelanggan -</option>
-<?php foreach ($pel as $p): ?><option value="<?= h($p['id_pelanggan']) ?>" <?= ($_POST['id_pelanggan'] ?? '') === $p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
+<select name="id_pelanggan" required onchange="this.form.alamat.value = this.selectedOptions[0].dataset.alamat || ''"><option value="">- pilih pelanggan -</option>
+<?php foreach ($pel as $p): ?><option value="<?= h($p['id_pelanggan']) ?>" data-alamat="<?= h($p['alamat']) ?>" <?= ($_POST['id_pelanggan'] ?? '') === $p['id_pelanggan'] ? 'selected' : '' ?>><?= h($p['nama']) ?> (<?= h($p['no_hp'] ?: 'tanpa nomor') ?>)</option><?php endforeach; ?></select>
 <a href="<?= site_url('pelanggan') ?>?kembali=1">+ pelanggan baru</a>
 <h3>Layanan</h3>
 <table id="tb"><tr><th>Layanan</th><th>Jumlah (Kg / satuan)</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr></table>
 <p><button type="button" class="btn abu" onclick="tambah()">+ Tambah baris layanan</button></p>
 <p><b>Total: <span id="total">Rp0</span></b><br>Estimasi selesai: <b id="estimasi">-</b></p>
+<?php $lama = $_POST; $alamat = ''; $estimasi = null; require APPPATH . 'views/order/_antar.php'; ?>
 <p class="kecil">Nomor order dan token tracking dibuat otomatis saat disimpan.</p>
 <button class="btn" id="simpan">Simpan order</button></form>
 <script>

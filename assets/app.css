@@ -110,3 +110,8 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .profil .tim .tanpa-foto{display:flex;align-items:center;justify-content:center;background:#e4f1fa;color:#5f6f7f}
 .profil .tim h2{font-size:15px;font-weight:600;margin:12px 0 4px}
 @media(max-width:480px){.tim{gap:12px!important}.tim .kartu{padding:10px!important}}
+
+/* Antar jemput: centang untuk membuka isian */
+.content label.centang{display:flex;align-items:center;gap:8px;margin:14px 0;color:var(--tinta);font-size:14.5px;cursor:pointer}
+.content label.centang input{width:18px;height:18px;margin:0}
+input[name=aksi]~.isian-antar:disabled+p{display:none}

@@ -205,3 +205,8 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 45: jarak di profil pengembang
 - Jarak antar kartu dan di dalam kartu diperlebar.
+
+### Tahap 46: jadwal jemput dan antar terpisah
+- Tabel `antar_jemput` punya `jadwal_jemput` dan `jadwal_antar` (menggantikan `jadwal`). Tabel tetap 7.
+- Isian muncul setelah "Pakai antar jemput" dicentang, di Order Baru dan detail order, disertai estimasi selesai.
+- Database lama: backup, lalu jalankan `database/migrasi_antar_jemput.sql` sekali.

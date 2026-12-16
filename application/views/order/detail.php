@@ -40,13 +40,11 @@
 <p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
 
 <h3>Antar jemput (gratis)</h3>
-<table><tr><th>Kode</th><th>Jadwal</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
-<?php foreach ($aj as $a): ?><tr><td><?= h($a['id_aj']) ?></td><td><?= date('d-m-Y H:i', strtotime($a['jadwal'])) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
-<?php endforeach; if (!$aj): ?><tr><td colspan="4">Belum ada antar jemput.</td></tr><?php endif; ?></table>
+<table><tr><th>Kode</th><th>Jadwal jemput</th><th>Jadwal antar</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
+<?php foreach ($aj as $a): ?><tr><td><?= h($a['id_aj']) ?></td><td><?= tgl_jam($a['jadwal_jemput']) ?></td><td><?= tgl_jam($a['jadwal_antar']) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
+<?php endforeach; if (!$aj): ?><tr><td colspan="5">Belum ada antar jemput.</td></tr><?php endif; ?></table>
 <form method="post" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="antar"><input type="hidden" name="no" value="<?= h($no) ?>">
-<div class="row"><div><label>Alamat</label><input name="alamat" style="width:100%" required value="<?= h($o['alamat_pel']) ?>"></div>
-<div><label>Jadwal</label><input type="datetime-local" name="jadwal" required></div>
-<div><label>Karyawan bertugas</label><select name="id_pengguna"><?php foreach ($staf as $x): ?><option value="<?= h($x['id_pengguna']) ?>" <?= $x['id_pengguna'] == user()['id'] ? 'selected' : '' ?>><?= h($x['nama']) ?></option><?php endforeach; ?></select></div></div>
+<?php $alamat = $o['alamat_pel']; $estimasi = tgl($o['tgl_estimasi']); require APPPATH . 'views/order/_antar.php'; ?>
 <p><button class="btn">Catat antar jemput</button></p></form>
 
 <?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>

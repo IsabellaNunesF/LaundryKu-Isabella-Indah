@@ -69,7 +69,8 @@ CREATE TABLE antar_jemput (
   no_order VARCHAR(20) NOT NULL,
   id_pengguna VARCHAR(10) NOT NULL,             -- karyawan yang bertugas
   alamat VARCHAR(255) NOT NULL,
-  jadwal DATETIME NOT NULL,
+  jadwal_jemput DATETIME NULL,          -- minimal salah satu jadwal terisi
+  jadwal_antar DATETIME NULL,
   FOREIGN KEY (no_order) REFERENCES `order`(no_order),
   FOREIGN KEY (id_pengguna) REFERENCES pengguna(id_pengguna)
 ) ENGINE=InnoDB;

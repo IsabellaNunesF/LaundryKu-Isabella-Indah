@@ -11,13 +11,29 @@ class Order_controller extends Controller {
             ['baris' => $baris, 'total' => $total, 'lama' => $lama, 'err' => $err] = $this->hitungOrder($_POST);
             if (!$err && !$idPel) $err = 'Pilih pelanggan.';
             if (!$err && !$baris) $err = 'Tambahkan minimal satu layanan.';
+            $antar = null;
+            if (!$err && !empty($_POST['pakai_antar'])) ['data' => $antar, 'err' => $err] = $this->bacaAntar($_POST);
             if (!$err) {
                 $no = $this->simpanOrder($idPel, $lama, $total, $baris);
+                if ($antar) (new AntarJemput_model($this->db))->tambah($no, $antar);
                 flash("Order $no tersimpan. Catat pembayaran, lalu kirim nota di bawahnya.");
                 redirect('order/detail/' . $no);
             }
         }
-        $this->view('order/tambah', ['judul' => 'Order Baru', 'layanan' => $layanan, 'pel' => $pel, 'err' => $err]);
+        $this->view('order/tambah', ['judul' => 'Order Baru', 'layanan' => $layanan, 'pel' => $pel, 'staf' => (new Pengguna_model($this->db))->staf(), 'err' => $err]);
+    }
+
+    // Isian antar jemput: alamat, petugas, dan minimal satu dari dua jadwal.
+    private function bacaAntar(array $post) {
+        $al = trim($post['alamat'] ?? ''); $petugas = (string)($post['id_pengguna'] ?? '');
+        $jemput = str_replace('T', ' ', $post['jadwal_jemput'] ?? ''); $antar = str_replace('T', ' ', $post['jadwal_antar'] ?? '');
+        $err = '';
+        if ($al === '' || ($jemput === '' && $antar === '')) $err = 'Antar jemput: isi alamat dan minimal satu tanggal.';
+        elseif (($jemput !== '' && !tanggal_valid($jemput, 'Y-m-d H:i')) || ($antar !== '' && !tanggal_valid($antar, 'Y-m-d H:i'))) $err = 'Tanggal antar jemput tidak valid.';
+        elseif ($jemput !== '' && $antar !== '' && $antar < $jemput) $err = 'Tanggal antar tidak boleh sebelum tanggal jemput.';
+        elseif (terlalu_panjang([[$al, 255]])) $err = 'Alamat maksimal 255 karakter.';
+        elseif (!in_array($petugas, array_column((new Pengguna_model($this->db))->staf(), 'id_pengguna'), true)) $err = 'Karyawan tidak ditemukan.';
+        return ['data' => ['id_pengguna' => $petugas, 'alamat' => $al, 'jadwal_jemput' => $jemput ?: null, 'jadwal_antar' => $antar ?: null], 'err' => $err];
     }
 
     // Sequence diagram pesan 3-6: subtotal dan tanggal estimasi sebelum order disimpan.
@@ -78,13 +94,10 @@ class Order_controller extends Controller {
             $aksi = $_POST['aksi'] ?? '';
             if ($aksi === 'bayar') $this->bayar($no, $sisa);
             elseif ($aksi === 'batal_bayar') $this->batalBayar($no);
-            elseif ($aksi === 'antar') {
-                $al = trim($_POST['alamat']); $jd = str_replace('T', ' ', $_POST['jadwal'] ?? '');
-                $petugas = (string)($_POST['id_pengguna'] ?? '');
-                if ($al === '' || !tanggal_valid($jd, 'Y-m-d H:i')) flash('Alamat dan jadwal wajib diisi dengan benar.', 'err');
-                elseif (terlalu_panjang([[$al, 255]])) flash('Alamat maksimal 255 karakter.', 'err');
-                elseif (!in_array($petugas, array_column((new Pengguna_model($this->db))->staf(), 'id_pengguna'), true)) flash('Karyawan tidak ditemukan.', 'err');
-                else { $antar->tambah($no, $petugas, $al, $jd); flash('Antar jemput dicatat.'); }
+            elseif ($aksi === 'antar' && !empty($_POST['pakai_antar'])) {
+                ['data' => $d, 'err' => $err] = $this->bacaAntar($_POST);
+                if ($err) flash($err, 'err');
+                else { $antar->tambah($no, $d); flash('Antar jemput dicatat.'); }
             }
             redirect('order/detail/' . rawurlencode($no));
         }

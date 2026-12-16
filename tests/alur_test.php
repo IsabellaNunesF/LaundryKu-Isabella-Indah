@@ -93,8 +93,14 @@ try {
     cek(strpos($karyawan->buka('order'), 'Order selesai') !== false, 'order yang sudah diambil ditandai selesai');
 
     cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');
-    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'alamat' => 'Jalan Uji', 'jadwal' => $hari . 'T10:00', 'id_pengguna' => 'US002']);
+    $karyawan->kirim("order/detail/$no", ['aksi' => 'antar', 'pakai_antar' => 1, 'alamat' => 'Jalan Uji', 'jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => '', 'id_pengguna' => 'US002']);
     cek($satu('SELECT id_aj FROM antar_jemput') === 'AJ001', 'kode antar jemput AJ001');
+    cek($satu('SELECT jadwal_antar FROM antar_jemput') === null, 'jadwal antar boleh kosong');
+    $aj = ['pakai_antar' => 1, 'alamat' => 'A', 'id_pengguna' => 'US002', 'id_pelanggan' => $idPel, 'id_layanan' => ['KL001'], 'jumlah' => ['1'], 'harga' => [7000], 'ket' => ['']];
+    $karyawan->kirim('order/tambah', $aj + ['jadwal_jemput' => $hari . 'T10:00', 'jadwal_antar' => $hari . 'T09:00']);
+    cek((int)$satu('SELECT COUNT(*) FROM `order`') === 1, 'antar sebelum jemput: order tidak tersimpan');
+    $karyawan->kirim('order/tambah', $aj + ['jadwal_jemput' => $hari . 'T09:00', 'jadwal_antar' => $hari . 'T17:00']);
+    cek($satu("SELECT CONCAT(no_order, ' ', HOUR(jadwal_jemput), ' ', HOUR(jadwal_antar)) FROM antar_jemput WHERE id_aj='AJ002'") === 'ODR002 9 17', 'order baru menyimpan jadwal jemput dan antar');
     $karyawan->kirim('pelanggan', ['nama' => 'Hapus', 'no_hp' => '', 'alamat' => '']);
     $pemilik->kirim('pelanggan/hapus', ['id' => 'PLG002'], 'pelanggan');
     cek((int)$satu('SELECT COUNT(*) FROM pelanggan') === 1, 'pemilik bisa menghapus pelanggan');
