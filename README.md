@@ -102,3 +102,7 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 
 ### Tahap 18: tanggal memakai WIB
 - Aplikasi memakai zona waktu Asia/Jakarta, jadi order sebelum pukul 07.00 tidak lagi bertanggal kemarin.
+
+### Tahap 19: pembayaran bisa dibatalkan
+- Pemilik bisa membatalkan pembayaran yang salah catat di halaman detail order. Foto buktinya ikut dihapus.
+- Karyawan tidak bisa. Kalau order sudah Diambil atau Diantar, pemilik perlu mencatat pembayaran yang benar.

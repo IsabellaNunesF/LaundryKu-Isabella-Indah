@@ -14,10 +14,11 @@
 <tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
 
 <h3>Pembayaran</h3>
-<table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th></tr>
+<table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th><?php $pemilik = user()['peran'] === 'Pemilik'; if ($pemilik): ?><th class="noprint">Koreksi</th><?php endif; ?></tr>
 <?php foreach ($bay as $b): ?><tr><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
-<td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . site_url('bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td></tr>
-<?php endforeach; if (!$bay): ?><tr><td colspan="5">Belum ada pembayaran.</td></tr><?php endif; ?></table>
+<td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . site_url('bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td><?php if ($pemilik): ?>
+<td class="noprint"><form method="post" onsubmit="return confirm('Batalkan pembayaran ini? Catatan dan foto buktinya dihapus permanen.')"><?= csrf_field() ?><input type="hidden" name="aksi" value="batal_bayar"><input type="hidden" name="id_bayar" value="<?= (int)$b['id_bayar'] ?>"><button class="btn btn-danger" style="background:#dd4b39">Batalkan pembayaran</button></form></td><?php endif; ?></tr>
+<?php endforeach; if (!$bay): ?><tr><td colspan="6">Belum ada pembayaran.</td></tr><?php endif; ?></table>
 <?php if ($sisa > 0): ?>
 <form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
 <div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>"></div>

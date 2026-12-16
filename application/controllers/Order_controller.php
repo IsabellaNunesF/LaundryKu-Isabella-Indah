@@ -77,6 +77,7 @@ class Order_controller extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $aksi = $_POST['aksi'] ?? '';
             if ($aksi === 'bayar') $this->bayar($no, $sisa);
+            elseif ($aksi === 'batal_bayar') $this->batalBayar($no);
             elseif ($aksi === 'antar') {
                 $al = trim($_POST['alamat']); $jd = str_replace('T', ' ', $_POST['jadwal'] ?? '');
                 $petugas = (int)($_POST['id_pengguna'] ?? 0);
@@ -136,6 +137,15 @@ class Order_controller extends Controller {
         }
         if ($err) flash($err, 'err');
         else { (new Pembayaran_model($this->db))->tambah($no, user()['id'], $tanggal, $metode, $nom, $file); flash('Pembayaran dicatat.'); }
+    }
+
+    // Koreksi salah catat, khusus pemilik. Foto buktinya ikut dibuang.
+    private function batalBayar($no) {
+        require_owner();
+        $file = (new Pembayaran_model($this->db))->hapus($no, (int)($_POST['id_bayar'] ?? 0));
+        if ($file === false) { flash('Pembayaran tidak ditemukan.', 'err'); return; }
+        if ($file) @unlink(FCPATH . 'uploads/bukti/' . basename($file));
+        flash('Pembayaran dibatalkan.');
     }
 
     public function hapus() {

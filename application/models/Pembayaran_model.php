@@ -6,6 +6,12 @@ class Pembayaran_model extends Model {
         return $this->query("SELECT b.*, o.total, pl.nama, p.nama petugas FROM pembayaran b JOIN `order` o ON o.no_order=b.no_order
   JOIN pelanggan pl ON pl.id_pelanggan=o.id_pelanggan JOIN pengguna p ON p.id_pengguna=b.id_pengguna WHERE b.tgl_bayar BETWEEN ? AND ? ORDER BY b.tgl_bayar, b.id_bayar", [$dari, $sampai])->fetchAll();
     }
+    // Mengembalikan nama file bukti (bisa null), atau false kalau tidak ada di order ini.
+    public function hapus($no, $id) {
+        $file = $this->query("SELECT bukti_transfer FROM pembayaran WHERE id_bayar=? AND no_order=?", [$id, $no])->fetchColumn();
+        if ($file !== false) $this->query("DELETE FROM pembayaran WHERE id_bayar=?", [$id]);
+        return $file;
+    }
     public function tambah($no, $idUser, $tgl, $metode, $nominal, $file) {
         $this->query("INSERT INTO pembayaran (no_order,id_pengguna,tgl_bayar,metode,nominal,bukti_transfer) VALUES (?,?,?,?,?,?)", [$no, $idUser, $tgl, $metode, $nominal, $file]);
     }
