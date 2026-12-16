@@ -129,3 +129,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 26: gagal simpan foto
 - Kalau foto bukti gagal disimpan, pembayaran tidak dicatat dan muncul pesan.
+
+### Tahap 27: nomor WhatsApp tanpa angka 0
+- Nomor berawalan 8 juga diberi awalan 62.
