@@ -49,16 +49,26 @@
 
 <?php if (user()['peran'] === 'Pemilik' && !$bay): ?><p class="noprint"><?= tombol_hapus('order/hapus', $no) ?> <span class="kecil">Hapus order ini (hanya bisa selama belum ada pembayaran).</span></p><?php endif; ?>
 <script>
-// Nominal tampil sebagai "Rp 150.000,00". Ketikan masuk sebelum ",00".
+// Nominal tampil sebagai "Rp 150.000,00". Posisi kursor diingat dari jumlah angka di kanannya.
 (() => {
   const el = document.getElementById('nominal');
   if (!el) return; // sudah lunas, tidak ada form bayar
-  const taruhKursor = () => { const p = Math.max(0, el.value.length - 3); el.setSelectionRange(p, p); };
   el.addEventListener('input', () => {
-    const angka = el.value.split(',')[0].replace(/\D/g, '');
+    const bulat = el.value.replace(/,\d*$/, '');
+    let kanan = bulat.slice(el.selectionStart).replace(/\D/g, '').length;
+    const angka = bulat.replace(/\D/g, '');
     el.value = angka ? 'Rp ' + Number(angka).toLocaleString('id-ID') + ',00' : '';
-    if (angka) taruhKursor();
+    if (!angka) return;
+    let p = el.value.length - 3;
+    while (kanan > 0 && p > 3) if (/\d/.test(el.value[--p])) kanan--;
+    while (el.value[p - 1] === '.') p--; // tepat setelah angka, supaya Backspace tidak tersangkut di titik
+    el.setSelectionRange(p, p);
   });
-  el.addEventListener('click', () => { if (el.selectionStart === el.selectionEnd) taruhKursor(); });
+  // klik hanya digeser kalau jatuh di dalam "Rp " atau ",00"
+  el.addEventListener('click', () => {
+    if (el.selectionStart !== el.selectionEnd || !el.value) return;
+    const p = Math.min(Math.max(el.selectionStart, 3), el.value.length - 3);
+    el.setSelectionRange(p, p);
+  });
 })();
 </script>

@@ -232,3 +232,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 50: tes migrasi
 - `tests/alur_test.php` menjalankan migrasi pada database skema lama (`tests/skema_lama.sql`), memeriksa kode, nomor order, 8 foreign key, lalu memastikan jalan kedua tidak merusak data.
 - Folder sementara tes dibuat unik, supaya catatan jeda login dari run sebelumnya tidak mengunci akun tes.
+
+### Tahap 51: kursor nominal tetap di tempat
+- Mengetik atau menghapus angka di tengah nominal tidak lagi melompatkan kursor ke belakang.
