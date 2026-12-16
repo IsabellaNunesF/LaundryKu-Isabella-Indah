@@ -143,3 +143,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 30: pembayaran serentak
 - Baris order dikunci saat membayar, dan sisa tagihan dihitung ulang di dalam kunci.
+
+### Tahap 31: keterangan 200 order terbaru
+- Daftar order memberi tahu kalau hanya 200 data terbaru yang tampil.
