@@ -36,6 +36,7 @@
 <a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanNota)) ?>">Kirim nota dan link tracking</a>
 <?php if ($o['status'] === 'Selesai'): ?><a class="btn wa" target="_blank" href="<?= h(wa_link($o['no_hp'], $pesanSelesai)) ?>">Kirim info cucian selesai</a><?php endif; ?>
 <?php else: ?><div class="err">Pelanggan belum punya nomor WhatsApp. Gunakan nota manual, atau isi nomor di <a href="<?= site_url('pelanggan') ?>?edit=<?= (int)$o['id_pelanggan'] ?>">data pelanggan</a>.</div><?php endif; ?>
+<?php if (preg_match('~//(localhost|127\.0\.0\.1|[^/:]+\.test)([:/]|$)~i', $link)): ?><div class="err">Link tracking hanya bisa dibuka di laptop ini. Isi $BASE_URL_TRACK di application/config/database.php sebelum mengirim.</div><?php endif; ?>
 <p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
 
 <h3>Antar jemput (gratis)</h3>

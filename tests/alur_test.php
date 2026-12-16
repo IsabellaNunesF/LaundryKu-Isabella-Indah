@@ -119,6 +119,12 @@ try {
     $pemilik->kirim('pengguna', ['aksi' => 'password', 'id' => $idP, 'password' => 'sandi-pemilik-123']);
     $pemilik->buka('pengguna');
     cek(strpos($pemilik->isi, 'name="username" value') === false && strpos($pemilik->isi, 'auth/logout') !== false, 'ganti password sendiri tetap masuk');
+    require_once "$akar/application/models/Model.php";
+    require_once "$akar/application/models/Pembayaran_model.php";
+    $model = new Pembayaran_model($db);
+    cek($model->tambah($no, $idP, $hari, 'Cash', 999999, null) === false && $model->tambah($no, $idP, $hari, 'Cash', 1000, null) === true, 'model menolak bayar melebihi sisa');
+    $pemilik->buka("order/detail/$no");
+    cek(strpos($pemilik->isi, 'hanya bisa dibuka di laptop ini') !== false, 'peringatan link localhost');
 } finally {
     proc_terminate($server); proc_close($server);
     $db->exec('DROP DATABASE IF EXISTS laundryku_test');
