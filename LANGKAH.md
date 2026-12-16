@@ -17,7 +17,7 @@ Kalau koneksi gagal, cek `application/config/database.php` (host, user, password
 ## B. Alur pemakaian
 1. **Pelanggan**: tambah nama, nomor WhatsApp, alamat.
 2. **Order Baru**: pilih pelanggan, tambah baris layanan dan jumlah (Kg atau satuan). Harga dan total terhitung otomatis. Sepatu punya rentang harga, jadi harganya bisa dipilih di antara batas.
-3. **Simpan**: sistem membuat no. order (LK-YYMMDD-001), estimasi selesai, dan token tracking.
+3. **Simpan**: sistem membuat no. order (ODR001), estimasi selesai, dan token tracking.
 4. **Detail order**: tekan "Kirim nota dan link tracking" (membuka WhatsApp, tinggal kirim). Pelanggan tanpa nomor WhatsApp pakai nota manual.
 5. **Status**: ubah Diterima, Diproses, Selesai, Diambil atau Diantar. Saat Selesai, tekan "Kirim info cucian selesai".
 6. **Pembayaran**: cash atau transfer (transfer wajib foto bukti). Nominal tidak boleh melebihi sisa. Order harus lunas sebelum Diambil atau Diantar. Pemilik bisa membatalkan pembayaran yang salah catat.

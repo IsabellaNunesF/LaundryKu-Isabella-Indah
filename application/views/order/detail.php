@@ -1,6 +1,6 @@
 <h2>Order <?= h($no) ?> <span class="badge"><?= h($o['status']) ?></span> <?php $sb = status_bayar($o['total'], $dibayar); ?><span class="badge <?= ['LUNAS' => 'bg-green', 'DP' => 'bg-yellow'][$sb] ?? 'bg-red' ?>"><?= $sb ?></span></h2>
 <div class="row">
-<div class="card"><b>Pelanggan</b><br><?= h($o['nama']) ?><br><?= h($o['no_hp'] ?: 'tanpa nomor WhatsApp') ?><br><span class="kecil"><?= h($o['alamat_pel']) ?></span></div>
+<div class="card"><b>Pelanggan</b> <?= kode('PEL', $o['id_pelanggan']) ?><br><?= h($o['nama']) ?><br><?= h($o['no_hp'] ?: 'tanpa nomor WhatsApp') ?><br><span class="kecil"><?= h($o['alamat_pel']) ?></span></div>
 <div class="card"><b>Waktu</b><br>Terima: <?= tgl($o['tgl_terima']) ?><br>Estimasi selesai: <?= tgl($o['tgl_estimasi']) ?><br><span class="kecil">Dicatat oleh <?= h($o['petugas']) ?></span></div>
 <div class="card noprint"><b>Ubah status</b>
 <form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($no) ?>"><input type="hidden" name="kembali" value="order/detail">
@@ -14,11 +14,11 @@
 <tr><td colspan="3" class="kanan">Sisa</td><td colspan="2"><?= rupiah($sisa) ?></td></tr></table>
 
 <h3>Pembayaran</h3>
-<table><tr><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th><?php $pemilik = user()['peran'] === 'Pemilik'; if ($pemilik): ?><th class="noprint">Koreksi</th><?php endif; ?></tr>
-<?php foreach ($bay as $b): ?><tr><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
+<table><tr><th>Kode</th><th>Tanggal</th><th>Metode</th><th>Nominal</th><th>Bukti</th><th>Dicatat oleh</th><?php $pemilik = user()['peran'] === 'Pemilik'; if ($pemilik): ?><th class="noprint">Koreksi</th><?php endif; ?></tr>
+<?php foreach ($bay as $b): ?><tr><td><?= kode('BYR', $b['id_bayar']) ?></td><td><?= tgl($b['tgl_bayar']) ?></td><td><?= h($b['metode']) ?></td><td><?= rupiah($b['nominal']) ?></td>
 <td><?= $b['bukti_transfer'] ? '<a target="_blank" href="' . site_url('bukti/') . h($b['bukti_transfer']) . '">Lihat foto</a>' : '-' ?></td><td><?= h($b['petugas']) ?></td><?php if ($pemilik): ?>
 <td class="noprint"><form method="post" onsubmit="return confirm('Batalkan pembayaran ini? Catatan dan foto buktinya dihapus permanen.')"><?= csrf_field() ?><input type="hidden" name="aksi" value="batal_bayar"><input type="hidden" name="id_bayar" value="<?= (int)$b['id_bayar'] ?>"><button class="btn btn-danger" style="background:#dd4b39">Batalkan pembayaran</button></form></td><?php endif; ?></tr>
-<?php endforeach; if (!$bay): ?><tr><td colspan="6">Belum ada pembayaran.</td></tr><?php endif; ?></table>
+<?php endforeach; if (!$bay): ?><tr><td colspan="7">Belum ada pembayaran.</td></tr><?php endif; ?></table>
 <?php if ($sisa > 0): ?>
 <form method="post" enctype="multipart/form-data" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="bayar"><input type="hidden" name="no" value="<?= h($no) ?>">
 <div class="row"><div><label>Tanggal</label><input type="date" name="tgl_bayar" value="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" <?= user()['peran'] === 'Pemilik' ? '' : 'readonly' ?>></div>
@@ -40,9 +40,9 @@
 <p class="kecil">Link tracking: <a href="<?= h($link) ?>" target="_blank"><?= h($link) ?></a></p></div>
 
 <h3>Antar jemput (gratis)</h3>
-<table><tr><th>Jadwal</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
-<?php foreach ($aj as $a): ?><tr><td><?= date('d-m-Y H:i', strtotime($a['jadwal'])) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
-<?php endforeach; if (!$aj): ?><tr><td colspan="3">Belum ada antar jemput.</td></tr><?php endif; ?></table>
+<table><tr><th>Kode</th><th>Jadwal</th><th>Alamat</th><th>Karyawan bertugas</th></tr>
+<?php foreach ($aj as $a): ?><tr><td><?= kode('KJA', $a['id_aj']) ?></td><td><?= date('d-m-Y H:i', strtotime($a['jadwal'])) ?></td><td><?= h($a['alamat']) ?></td><td><?= h($a['petugas']) ?></td></tr>
+<?php endforeach; if (!$aj): ?><tr><td colspan="4">Belum ada antar jemput.</td></tr><?php endif; ?></table>
 <form method="post" class="card noprint"><?= csrf_field() ?><input type="hidden" name="aksi" value="antar"><input type="hidden" name="no" value="<?= h($no) ?>">
 <div class="row"><div><label>Alamat</label><input name="alamat" style="width:100%" required value="<?= h($o['alamat_pel']) ?>"></div>
 <div><label>Jadwal</label><input type="datetime-local" name="jadwal" required></div>

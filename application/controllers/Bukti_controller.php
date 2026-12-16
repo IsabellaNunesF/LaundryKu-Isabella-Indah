@@ -5,7 +5,7 @@ class Bukti_controller extends Controller {
         require_login();
         $file = FCPATH . 'uploads/bukti/' . $nama;
         // pola nama buatan aplikasi, sekaligus menolak ".." dan "/"
-        if (!preg_match('/\ALK-\d{6}-\d+_[a-f0-9]{8}\.(jpg|png)\z/', $nama, $m) || !is_file($file)) {
+        if (!preg_match('/\A(?:LK-\d{6}-\d+|ODR\d+)_[a-f0-9]{8}\.(jpg|png)\z/', $nama, $m) || !is_file($file)) {
             http_response_code(404); exit('Berkas tidak ditemukan.');
         }
         header('Content-Type: ' . ($m[1] === 'png' ? 'image/png' : 'image/jpeg'));

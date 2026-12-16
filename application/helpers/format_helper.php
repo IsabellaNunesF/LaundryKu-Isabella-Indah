@@ -29,4 +29,6 @@ function terlalu_panjang(array $isian) {
     foreach ($isian as [$teks, $maks]) if (mb_strlen($teks) > $maks) return true;
     return false;
 }
+// Kode tampilan dari ID angka, misalnya PEL001.
+function kode($awalan, $id) { return $awalan . str_pad($id, 3, '0', STR_PAD_LEFT); }
 const STATUS_LIST = ['Diterima', 'Diproses', 'Selesai', 'Diambil', 'Diantar'];

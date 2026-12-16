@@ -75,7 +75,8 @@ try {
     $idPel = $satu('SELECT id_pelanggan FROM pelanggan');
     $karyawan->kirim('order/tambah', ['id_pelanggan' => $idPel, 'id_layanan' => [1], 'jumlah' => ['2.35'], 'harga' => [7000], 'ket' => ['']]);
     $no = $satu('SELECT no_order FROM `order`');
-    cek($no !== false, 'order tersimpan');
+    cek($no === 'ODR001', 'order tersimpan dengan nomor ODR001');
+    cek(strpos($karyawan->buka('pelanggan'), 'PEL00' . $idPel) !== false, 'kode pelanggan tampil');
     cek($satu('SELECT tgl_terima FROM `order`') === $hari, 'tanggal terima memakai WIB');
     cek((float)$satu('SELECT jumlah FROM detail_order') === 2.35 && (int)$satu('SELECT total FROM `order`') === 16450, 'berat 2,35 kg: subtotal cocok');
 

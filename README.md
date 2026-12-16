@@ -170,3 +170,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 35: peringatan link tracking lokal
 - Muncul peringatan kalau link tracking memakai `localhost`, `127.0.0.1`, atau `.test`.
+
+### Tahap 36: kode data
+- Nomor order baru berbentuk ODR001, berurutan terus. Order lama tetap memakai nomor LK-.
+- Kode tampil di aplikasi: PEL (pelanggan), LYN (layanan), PGN (pengguna), BYR (pembayaran), KJA (antar jemput). Kode dibentuk dari ID, struktur database tidak berubah.

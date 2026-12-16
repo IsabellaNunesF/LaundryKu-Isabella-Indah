@@ -12,7 +12,7 @@ class Order_model extends Model {
         if ($dari !== '') { $w[] = 'o.tgl_terima >= ?'; $p[] = $dari; }
         if ($sampai !== '') { $w[] = 'o.tgl_terima <= ?'; $p[] = $sampai; }
         return $this->query("SELECT o.*, pl.nama, (SELECT COALESCE(SUM(nominal),0) FROM pembayaran b WHERE b.no_order=o.no_order) AS dibayar
-  FROM `order` o JOIN pelanggan pl ON pl.id_pelanggan=o.id_pelanggan WHERE " . implode(' AND ', $w) . " ORDER BY o.tgl_terima DESC, o.no_order DESC LIMIT 200", $p)->fetchAll();
+  FROM `order` o JOIN pelanggan pl ON pl.id_pelanggan=o.id_pelanggan WHERE " . implode(' AND ', $w) . " ORDER BY o.tgl_terima DESC, LENGTH(o.no_order) DESC, o.no_order DESC LIMIT 200", $p)->fetchAll();
     }
     public function find($no) {
         return $this->query("SELECT o.*, pl.nama, pl.no_hp, pl.alamat AS alamat_pel, pg.nama AS petugas FROM `order` o
@@ -47,9 +47,8 @@ class Order_model extends Model {
     }
     // Dipanggil di dalam kunci milik simpan().
     private function buatNoOrder() {
-        $awal = 'LK-' . date('ymd') . '-';
-        $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 11) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE ?", [$awal . '%'])->fetchColumn();
-        return $awal . str_pad($ada + 1, 3, '0', STR_PAD_LEFT);
+        $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 4) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE 'ODR%'")->fetchColumn();
+        return kode('ODR', $ada + 1);
     }
     private function buatToken() { return bin2hex(random_bytes(8)); }
     // Order yang punya pembayaran ditolak foreign key, lalu seluruh penghapusan dibatalkan.
