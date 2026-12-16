@@ -132,3 +132,7 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 27: nomor WhatsApp tanpa angka 0
 - Nomor berawalan 8 juga diberi awalan 62.
+
+### Tahap 28: ganti password mengeluarkan sesi lama
+- Setelah password diganti, perangkat lain yang memakai akun itu harus masuk lagi.
+- Sekali setelah pembaruan ini, semua pengguna diminta masuk ulang.

@@ -15,7 +15,7 @@ class Auth extends Controller {
             elseif ($u && password_verify($_POST['password'] ?? '', $u['password'])) {
                 ftruncate($catat, 0); fclose($catat);
                 session_regenerate_id(true);
-                $_SESSION['user'] = ['id' => $u['id_pengguna'], 'nama' => $u['nama'], 'peran' => $u['peran']];
+                $_SESSION['user'] = ['id' => $u['id_pengguna'], 'nama' => $u['nama'], 'peran' => $u['peran'], 'sidik' => sidik($u['password'])];
                 $_SESSION['wajib_ganti'] = in_array($_POST['password'], PASSWORD_BAWAAN, true);
                 redirect();
             }
@@ -36,7 +36,7 @@ class Auth extends Controller {
             elseif (in_array($baru, PASSWORD_BAWAAN, true)) $err = 'Jangan memakai password bawaan.';
             elseif ($baru !== ($_POST['ulang'] ?? '')) $err = 'Ulangi password tidak sama.';
             else {
-                (new Pengguna_model($this->db))->gantiPassword(user()['id'], $baru);
+                $_SESSION['user']['sidik'] = sidik((new Pengguna_model($this->db))->gantiPassword(user()['id'], $baru));
                 unset($_SESSION['wajib_ganti']);
                 flash('Password diganti.');
                 redirect();

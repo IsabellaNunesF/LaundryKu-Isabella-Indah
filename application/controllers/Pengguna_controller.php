@@ -20,7 +20,11 @@ class Pengguna_controller extends Controller {
                 else { $pengguna->tambah($nama, $un, $pw, $_POST['peran'] === 'Pemilik' ? 'Pemilik' : 'Karyawan'); flash('Pengguna ditambahkan.'); }
             } elseif ($aksi === 'password') {
                 if (strlen($_POST['password']) < 8) flash('Password minimal 8 karakter.', 'err');
-                else { $pengguna->gantiPassword((int)$_POST['id'], $_POST['password']); flash('Password diganti.'); }
+                else {
+                    $hash = $pengguna->gantiPassword((int)$_POST['id'], $_POST['password']);
+                    if ((int)$_POST['id'] === (int)user()['id']) $_SESSION['user']['sidik'] = sidik($hash); // sesi sendiri tetap masuk
+                    flash('Password diganti.');
+                }
             }
             redirect('pengguna');
         }

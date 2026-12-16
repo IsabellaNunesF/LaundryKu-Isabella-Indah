@@ -9,6 +9,8 @@ class Pengguna_model extends Model {
     }
     public function hapus($id) { $this->query("DELETE FROM pengguna WHERE id_pengguna=?", [$id]); }
     public function gantiPassword($id, $pw) {
-        $this->query("UPDATE pengguna SET password=? WHERE id_pengguna=?", [password_hash($pw, PASSWORD_DEFAULT), $id]);
+        $hash = password_hash($pw, PASSWORD_DEFAULT);
+        $this->query("UPDATE pengguna SET password=? WHERE id_pengguna=?", [$hash, $id]);
+        return $hash;
     }
 }
