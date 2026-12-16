@@ -136,3 +136,7 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 ### Tahap 28: ganti password mengeluarkan sesi lama
 - Setelah password diganti, perangkat lain yang memakai akun itu harus masuk lagi.
 - Sekali setelah pembaruan ini, semua pengguna diminta masuk ulang.
+
+### Tahap 29: tes di dalam repo
+- `php tests/alur_test.php` menguji order, pembayaran, status, login, dan sesi. MySQL harus hidup.
+- Tes memakai database sementara `laundryku_test`, jadi data asli tidak disentuh.
