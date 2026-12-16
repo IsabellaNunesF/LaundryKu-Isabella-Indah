@@ -42,7 +42,7 @@ class Order_controller extends Controller {
         $layanan = new Layanan_model($this->db);
         $baris = []; $subtotal = []; $total = 0; $lama = 1; $err = '';
         foreach ((array)($post['id_layanan'] ?? []) as $i => $idl) {
-            $idl = (int)$idl; $jml = (float)str_replace(',', '.', $post['jumlah'][$i] ?? 0);
+            $idl = (int)$idl; $jml = round((float)str_replace(',', '.', $post['jumlah'][$i] ?? 0), 2);
             $harga = (int)($post['harga'][$i] ?? 0); $ket = trim($post['ket'][$i] ?? '');
             if (!$idl && $jml <= 0) continue;                      // baris kosong
             $tarif = $idl ? $layanan->ambilTarif($idl) : false;

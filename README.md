@@ -109,3 +109,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 
 ### Tahap 20: mencegah order dobel
 - Tombol "Simpan order" dimatikan setelah klik pertama.
+
+### Tahap 21: berat dua angka desimal
+- Berat seperti 2,35 kg diterima. Jumlah dibulatkan ke 2 desimal sebelum subtotal dihitung, sama dengan database.

@@ -19,7 +19,7 @@ function tambah() {
   let opt = '<option value="">- pilih -</option>';
   L.forEach(l => opt += `<option value="${l.id_layanan}">${l.nama_layanan} - ${l.paket_ukuran}</option>`);
   tr.innerHTML = `<td><select name="id_layanan[]" onchange="pilih(this)">${opt}</select></td>
-   <td><input name="jumlah[]" type="number" step="0.1" min="0" style="width:90px" oninput="hitung()"></td>
+   <td><input name="jumlah[]" type="number" step="0.01" min="0" style="width:90px" oninput="hitung()"></td>
    <td><input name="harga[]" type="number" style="width:100px" readonly oninput="hitung()"><div class="kecil"></div></td>
    <td class="sub">Rp0</td><td><input name="ket[]" style="width:130px"></td>`;
   document.getElementById('tb').appendChild(tr);
