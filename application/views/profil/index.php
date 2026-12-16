@@ -9,11 +9,5 @@ h1{color:#4A6FA5;margin:0 0 4px}
 h2{font-size:1.05rem;margin:10px 0 4px}p{margin:4px 0;line-height:1.5}
 </style></head><body><main>
 <h1>LaundryKu</h1><p>Sistem informasi pengelolaan laundry berbasis web untuk Laundry Salma</p>
-<?php foreach ($pengembang as $p): ?>
-<div class="kartu">
-<?php if (is_file(FCPATH . $p['foto'])): ?><img src="<?= h(base_url($p['foto'])) ?>" alt="Foto <?= h($p['nama']) ?>"><?php endif; ?>
-<h2><?= h($p['nama']) ?></h2><p>NIM <?= h($p['nim']) ?></p>
-</div>
-<?php endforeach; ?>
-<p>ISB Atma Luhur Pangkalpinang, mata kuliah Metodologi dan Pengembangan Sistem Informasi</p>
+<?php require APPPATH . 'views/profil/kartu.php'; ?>
 </main></body></html>

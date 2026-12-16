@@ -89,6 +89,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Draf nota baru muncul setelah "Lihat nota" diklik.
 
 ### Tahap 15: profil pengembang
-- Menu "Profil Pengembang" di sidebar membuka `profil.php`. Nota WhatsApp tidak memuat profil.
+- Menu "Profil Pengembang" di sidebar tampil di dalam aplikasi; `profil.php` tetap bisa dibuka publik. Nota WhatsApp tidak memuat profil.
 - `profil.php` halaman publik tanpa login dan tidak diindeks mesin pencari.
 - Foto diletakkan sendiri di `assets/dev/isabella.jpg` dan `assets/dev/indah.jpg`. Foto tidak ikut ke git.

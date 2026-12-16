@@ -29,7 +29,7 @@ if ($u['peran'] === 'Pemilik') array_push($menu, ['layanan', 'Layanan dan Tarif'
 <?php foreach ($menu as [$url, $label, $ikon]): ?>
 <li class="<?= ROUTE === $url ? 'active' : '' ?>"><a href="<?= site_url($url) ?>"><i class="fa fa-<?= $ikon ?>"></i> <span><?= $label ?></span></a></li>
 <?php endforeach; ?>
-<li><a href="<?= base_url('profil.php') ?>" target="_blank"><i class="fa fa-id-card"></i> <span>Profil Pengembang</span></a></li>
+<li class="<?= ROUTE === 'pengembang' ? 'active' : '' ?>"><a href="<?= site_url('pengembang') ?>"><i class="fa fa-id-card"></i> <span>Profil Pengembang</span></a></li>
 </ul></section></aside>
 <div class="content-wrapper"><section class="content">
 <?php if ($f = flash()): ?><div class="<?= h($f['tipe']) ?>"><?= h($f['pesan']) ?></div><?php endif; ?>

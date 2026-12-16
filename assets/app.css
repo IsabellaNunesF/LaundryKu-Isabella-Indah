@@ -34,3 +34,6 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .nota pre{min-height:320px;background:none}
 /* nota terbuka: cukup satu watermark, supaya tidak menumpuk */
 body:has(.nota[open]):after{display:none}
+.profil{max-width:420px;margin:0 auto;text-align:center}
+.profil .kartu{background:#fff;border-top:4px solid #59ab6e;border-radius:12px;padding:20px;margin:16px 0;box-shadow:0 4px 14px rgba(33,41,52,.08)}
+.profil .kartu img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid #59ab6e}
