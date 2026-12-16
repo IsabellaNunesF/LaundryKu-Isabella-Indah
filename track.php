@@ -1,4 +1,4 @@
 <?php
 // Alamat lama dipertahankan: link ini sudah terkirim ke WhatsApp pelanggan.
-$_GET['r'] = 'track';
+$_GET['route'] = 'lacak';
 require __DIR__ . '/index.php';

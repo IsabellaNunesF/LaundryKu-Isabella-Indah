@@ -1,0 +1,12 @@
+<?php
+class Pembayaran_model extends Model {
+    public function totalDibayar($no) { return (int)$this->query("SELECT COALESCE(SUM(nominal),0) FROM pembayaran WHERE no_order=?", [$no])->fetchColumn(); }
+    public function untukOrder($no) { return $this->query("SELECT b.*, p.nama petugas FROM pembayaran b JOIN pengguna p ON p.id_pengguna=b.id_pengguna WHERE b.no_order=? ORDER BY b.id_bayar", [$no])->fetchAll(); }
+    public function periode($dari, $sampai) {
+        return $this->query("SELECT b.*, o.total, pl.nama, p.nama petugas FROM pembayaran b JOIN `order` o ON o.no_order=b.no_order
+  JOIN pelanggan pl ON pl.id_pelanggan=o.id_pelanggan JOIN pengguna p ON p.id_pengguna=b.id_pengguna WHERE b.tgl_bayar BETWEEN ? AND ? ORDER BY b.tgl_bayar, b.id_bayar", [$dari, $sampai])->fetchAll();
+    }
+    public function tambah($no, $idUser, $tgl, $metode, $nominal, $file) {
+        $this->query("INSERT INTO pembayaran (no_order,id_pengguna,tgl_bayar,metode,nominal,bukti_transfer) VALUES (?,?,?,?,?,?)", [$no, $idUser, $tgl, $metode, $nominal, $file]);
+    }
+}

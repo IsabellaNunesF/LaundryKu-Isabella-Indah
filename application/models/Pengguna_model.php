@@ -1,0 +1,13 @@
+<?php
+class Pengguna_model extends Model {
+    public function cariUsername($un) { return $this->query("SELECT * FROM pengguna WHERE username = ?", [$un])->fetch(); }
+    public function usernameAda($un) { return (bool)$this->query("SELECT COUNT(*) FROM pengguna WHERE username=?", [$un])->fetchColumn(); }
+    public function semua() { return $this->query("SELECT * FROM pengguna ORDER BY peran DESC, nama")->fetchAll(); }
+    public function staf() { return $this->query("SELECT id_pengguna, nama FROM pengguna ORDER BY nama")->fetchAll(); }
+    public function tambah($nama, $un, $pw, $peran) {
+        $this->query("INSERT INTO pengguna (nama,username,password,peran) VALUES (?,?,?,?)", [$nama, $un, password_hash($pw, PASSWORD_DEFAULT), $peran]);
+    }
+    public function gantiPassword($id, $pw) {
+        $this->query("UPDATE pengguna SET password=? WHERE id_pengguna=?", [password_hash($pw, PASSWORD_DEFAULT), $id]);
+    }
+}

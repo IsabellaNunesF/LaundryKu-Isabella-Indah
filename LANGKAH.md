@@ -5,14 +5,14 @@
 2. Salin folder `laundryku` ke `C:\laragon\www\`.
 3. Buka **Database** di Laragon (HeidiSQL), sambungkan ke MySQL (user `root`, password kosong).
 4. Jalankan isi `database/laundryku.sql` (File > Run SQL file, atau tempel lalu F9). Ini membuat database `laundryku`, 7 tabel, 2 pengguna, dan tarif dari wawancara.
-   Salin juga `config/koneksi.example.php` menjadi `config/koneksi.php`.
+   Salin juga `application/config/database.example.php` menjadi `application/config/database.php`.
 5. Buka `http://localhost/laundryku/` (atau `http://laundryku.test` kalau Laragon membuat virtual host otomatis).
 6. Masuk dengan:
    - Pemilik: `pemilik` / `pemilik123`
    - Karyawan: `karyawan1` / `karyawan123`
    Password ini sementara: saat login pertama aplikasi meminta password baru.
 
-Kalau koneksi gagal, cek `config/koneksi.php` (host, user, password).
+Kalau koneksi gagal, cek `application/config/database.php` (host, user, password).
 
 ## B. Alur pemakaian
 1. **Pelanggan**: tambah nama, nomor WhatsApp, alamat.
@@ -26,34 +26,30 @@ Kalau koneksi gagal, cek `config/koneksi.php` (host, user, password).
 9. **Pelanggan** membuka link tracking (`track.php?t=TOKEN`) tanpa akun.
 
 ## C. Mencoba tracking dari HP
-Link `localhost` tidak bisa dibuka HP. Hubungkan HP dan laptop ke WiFi yang sama, cek IP laptop (`ipconfig`, misalnya 192.168.1.5), lalu isi `$BASE_URL_TRACK` di `config/koneksi.php`:
+Link `localhost` tidak bisa dibuka HP. Hubungkan HP dan laptop ke WiFi yang sama, cek IP laptop (`ipconfig`, misalnya 192.168.1.5), lalu isi `$BASE_URL_TRACK` di `application/config/database.php`:
 `$BASE_URL_TRACK = 'http://192.168.1.5/laundryku';`
 Link di pesan WhatsApp akan memakai alamat itu. Izinkan Apache di firewall Windows kalau HP tidak bisa membuka.
 
 ## D. Susunan MVC
-Semua halaman lewat `index.php?r=...`. Kecuali `track.php`, yang tetap dipakai untuk link pelanggan.
-
 | Folder / file | Isi |
 |---|---|
-| index.php | Front controller: daftar rute |
-| app/models/ | Query database |
-| app/controllers/ | Cek login, baca input, panggil model, pilih view |
-| app/views/ | Tampilan HTML |
-| app/core/helpers.php | Fungsi bantu (h, rupiah, flash, view, redirect) |
-| config/koneksi.php | Koneksi database |
+| index.php | Front controller |
+| system/core/ | Router dan Controller dasar |
+| application/config/ | config, database, routes |
+| application/controllers/ | Cek login, baca input, panggil model, pilih view |
+| application/models/ | Query database |
+| application/views/ | Tampilan HTML, header dan footer di templates/ |
+| application/helpers/ | url, auth, csrf, flash, format |
 
-| Rute | Fitur | Controller |
-|---|---|---|
-| login, logout | Login per orang | AuthController |
-| home | Beranda | HomeController |
-| pelanggan | Entry data pelanggan | PelangganController |
-| layanan | Layanan dan tarif (pemilik) | LayananController |
-| order/baru | Entry order, nomor unik, harga otomatis | OrderController |
-| order/daftar, order/status | Daftar, pencarian riwayat, ubah status | OrderController |
-| order/detail | Nota WA, pembayaran, bukti transfer, antar jemput | OrderController |
-| antar_jemput | Daftar jadwal antar jemput | AntarJemputController |
-| laporan | Laporan harian dan bulanan (pemilik) | LaporanController |
-| pengguna | Kelola pengguna (pemilik) | PenggunaController |
-| track.php?t=TOKEN | Halaman tracking pelanggan (tanpa login) | TrackController |
+| URL | Fitur |
+|---|---|
+| auth/login, auth/logout, auth/ganti-password | Akun |
+| (alamat utama) | Beranda |
+| order, order/tambah, order/detail/NOMOR | Order, nota WA, pembayaran, antar jemput |
+| pelanggan | Data pelanggan |
+| layanan, laporan, pengguna | Khusus pemilik |
+| antar-jemput | Jadwal antar jemput |
+| track.php?t=TOKEN | Tracking pelanggan (tanpa login) |
 
-Menambah halaman: buat method di controller, buat view, lalu daftarkan rutenya di `index.php`.
+URL bersih memakai `.htaccess` (mod_rewrite, sudah aktif di Laragon).
+Menambah halaman: buat method di controller, buat view, lalu daftarkan di `application/config/routes.php`.

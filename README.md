@@ -16,9 +16,16 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Pengujian: halaman hasil MVC dibandingkan dengan versi lama, POST tanpa token ditolak (403), dan 15 order serentak mendapat nomor berbeda.
 
 ### Tahap 2: keamanan repositori publik
-- `config/koneksi.php` tidak disimpan di git. Salin `config/koneksi.example.php` menjadi `config/koneksi.php`.
+- `application/config/database.php` tidak disimpan di git. Salin `application/config/database.example.php` menjadi `application/config/database.php`.
 - Data contoh tidak memakai nama asli.
 - Password bawaan hanya sementara: pengguna wajib menggantinya (minimal 8 karakter) saat login pertama.
 - Semua pengguna bisa mengganti password sendiri lewat tautan "Ganti password".
 - Pengujian: dengan password bawaan semua halaman dialihkan ke ganti password, dan terbuka setelah password diganti.
 
+### Tahap 3: struktur mengikuti acuan dan URL bersih
+- Susunan folder menjadi `system/core` (Router, Controller) dan `application` (config, controllers, models, views, helpers).
+- Semua rute didaftarkan di `application/config/routes.php`; URL menjadi seperti `/laundryku/order/detail/LK-261216-001`.
+- Konfigurasi database pindah ke `application/config/database.php` (salin dari `database.example.php`).
+- Akses database tetap memakai PDO (acuan memakai mysqli) supaya query yang sudah teruji tidak ditulis ulang.
+- Link tracking lama `track.php?t=...` tetap berlaku.
+- Pengujian lewat Apache: semua menu 200, semua link dan CSS ditemukan, alur order sampai tracking berjalan.
