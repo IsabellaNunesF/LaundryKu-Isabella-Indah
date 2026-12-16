@@ -120,3 +120,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 23: folder .git tidak bisa dibuka
 - Semua path berawalan titik ditolak (403), jadi riwayat kode tidak bisa diunduh lewat WiFi.
+
+### Tahap 24: batas percobaan login
+- Setelah 5 kali salah password, akun itu dijeda 5 menit untuk alamat IP tersebut.

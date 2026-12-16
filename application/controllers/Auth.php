@@ -5,13 +5,25 @@ class Auth extends Controller {
         $err = '';
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $u = (new Pengguna_model($this->db))->cariUsername(trim($_POST['username'] ?? ''));
-            if ($u && password_verify($_POST['password'] ?? '', $u['password'])) {
+            // Jeda 5 menit setelah 5 kali salah. Dicatat di file server, karena cookie bisa dibuang penebak.
+            $kunci = ($u ? $u['id_pengguna'] : 'x' . trim($_POST['username'] ?? '')) . '|' . ($_SERVER['REMOTE_ADDR'] ?? '');
+            $catat = fopen(sys_get_temp_dir() . '/laundryku_login_' . md5(APPPATH . $kunci), 'c+');
+            flock($catat, LOCK_EX); // percobaan serentak antre, tidak bisa melewati batas
+            [$salah, $kapan] = array_map('intval', explode(' ', stream_get_contents($catat) . ' 0'));
+            if (time() - $kapan >= 300) $salah = 0;
+            if ($salah >= 5) $err = 'Terlalu banyak percobaan. Coba lagi dalam 5 menit.';
+            elseif ($u && password_verify($_POST['password'] ?? '', $u['password'])) {
+                ftruncate($catat, 0); fclose($catat);
                 session_regenerate_id(true);
                 $_SESSION['user'] = ['id' => $u['id_pengguna'], 'nama' => $u['nama'], 'peran' => $u['peran']];
                 $_SESSION['wajib_ganti'] = in_array($_POST['password'], PASSWORD_BAWAAN, true);
                 redirect();
             }
-            $err = 'Username atau password salah.';
+            else {
+                ftruncate($catat, 0); rewind($catat); fwrite($catat, ($salah + 1) . ' ' . time());
+                $err = 'Username atau password salah.';
+            }
+            fclose($catat);
         }
         $this->view('auth/login', ['err' => $err]);
     }
