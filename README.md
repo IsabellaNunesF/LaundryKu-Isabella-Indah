@@ -246,3 +246,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 54: harga maksimal dihapus
 - Layanan hanya punya satu harga. Harga di Order Baru tidak bisa diubah. Cuci Sepatu jadi Rp35.000.
 - Kolom `harga_max` masih ada di database (diisi sama dengan harga) supaya skema tidak berubah.
+
+### Tahap 55: judul laporan
+- Judul Laporan menampilkan tanggal atau bulan lagi; variabel di loop menu diganti nama.

@@ -26,8 +26,8 @@ if ($u['peran'] === 'Pemilik') array_push($menu, ['layanan', 'Layanan dan Tarif'
 </ul></div></nav></header>
 <aside class="main-sidebar"><section class="sidebar"><ul class="sidebar-menu" data-widget="tree">
 <li class="header">LAUNDRY SALMA</li>
-<?php foreach ($menu as [$url, $label, $ikon]): ?>
-<li class="<?= ROUTE === $url ? 'active' : '' ?>"><a href="<?= site_url($url) ?>"><i class="fa fa-<?= $ikon ?>"></i> <span><?= $label ?></span></a></li>
+<?php foreach ($menu as [$tautan, $teksMenu, $ikonMenu]): ?>
+<li class="<?= ROUTE === $tautan ? 'active' : '' ?>"><a href="<?= site_url($tautan) ?>"><i class="fa fa-<?= $ikonMenu ?>"></i> <span><?= $teksMenu ?></span></a></li>
 <?php endforeach; ?>
 <li class="<?= ROUTE === 'pengembang' ? 'active' : '' ?>"><a href="<?= site_url('pengembang') ?>"><i class="fa fa-id-card"></i> <span>Profil Pengembang</span></a></li>
 </ul></section></aside>

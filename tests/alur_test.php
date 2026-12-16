@@ -122,6 +122,8 @@ try {
     cek($karyawan->kode === 403 && (int)$satu('SELECT COUNT(*) FROM pembayaran') === 1, 'karyawan tidak bisa membatalkan pembayaran');
     $pemilik->kirim("order/detail/$no", ['aksi' => 'batal_bayar', 'id_bayar' => $idBayar]);
     cek((int)$satu('SELECT COUNT(*) FROM pembayaran') === 0, 'pemilik bisa membatalkan pembayaran');
+    cek((bool)preg_match('~Laporan Transaksi harian: \d\d-\d\d-\d{4}<~', $pemilik->buka('laporan')), 'judul laporan harian berisi tanggal');
+    cek(strpos($pemilik->buka('laporan?jenis=bulanan&bulan=2026-12'), 'Laporan Transaksi bulanan: 12-2026<') !== false, 'judul laporan bulanan berisi bulan');
     cek($satu('SELECT status FROM `order` WHERE no_order=\'ODR001\'') === 'Selesai', 'batal bayar mengembalikan status ke Selesai');
     cek(strpos((string)@file_get_contents("$salin/application/catatan_status.log"), 'dikembalikan dari Diambil ke Selesai') !== false, 'alasan perubahan status dicatat');
     cek(strpos($pemilik->buka('order'), '>Selesai</span>') === false, 'order belum lunas tidak ditandai selesai');
