@@ -6,7 +6,9 @@ class Pelanggan_controller extends Controller {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nama = trim($_POST['nama'] ?? ''); $hp = trim($_POST['no_hp'] ?? ''); $alamat = trim($_POST['alamat'] ?? '');
             $id = (int)($_POST['id'] ?? 0);
-            if ($nama === '') { flash('Nama wajib diisi.'); }
+            if ($nama === '') { flash('Nama wajib diisi.', 'err'); }
+            elseif (terlalu_panjang([[$nama, 100], [$hp, 20], [$alamat, 255]])) { flash('Isian terlalu panjang.', 'err'); }
+            elseif ($hp !== '' && !preg_match('/\A[0-9+(). -]+\z/', $hp)) { flash('Nomor WhatsApp hanya boleh berisi angka.', 'err'); }
             elseif ($id) { $pelanggan->ubah($id, $nama, $hp, $alamat); flash('Data pelanggan diubah.'); }
             else { $pelanggan->tambah($nama, $hp, $alamat); flash('Pelanggan ditambahkan.'); }
             redirect(!empty($_POST['kembali']) ? 'order/tambah' : 'pelanggan');

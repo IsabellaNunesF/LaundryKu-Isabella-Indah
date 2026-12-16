@@ -29,3 +29,10 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Akses database tetap memakai PDO (acuan memakai mysqli) supaya query yang sudah teruji tidak ditulis ulang.
 - Link tracking lama `track.php?t=...` tetap berlaku.
 - Pengujian lewat Apache: semua menu 200, semua link dan CSS ditemukan, alur order sampai tracking berjalan.
+
+### Tahap 4: logout, pesan kesalahan, dan validasi
+- Logout hanya lewat tombol (POST dengan token CSRF) dan menghapus cookie sesi.
+- Pesan kesalahan tampil merah, pesan berhasil tampil hijau.
+- Input divalidasi di server: panjang teks sesuai kolom database, tanggal, jumlah, nomor WhatsApp, dan petugas antar jemput. Password minimal 8 karakter.
+- Aksi yang mengubah data menolak method selain POST (405).
+- Pengujian: input tidak valid ditolak dengan pesan merah tanpa error server dan tanpa menambah data.

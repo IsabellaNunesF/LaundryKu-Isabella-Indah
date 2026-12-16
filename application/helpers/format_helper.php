@@ -11,4 +11,13 @@ function wa_nomor($no) {
 function wa_link($no, $pesan) {
     return 'https://wa.me/' . wa_nomor($no) . '?text=' . rawurlencode($pesan);
 }
+function tanggal_valid($s, $format = 'Y-m-d') {
+    $d = is_string($s) ? DateTime::createFromFormat('!' . $format, $s) : false;
+    return $d && $d->format($format) === $s;
+}
+// Panjang teks tidak boleh melebihi ukuran kolom database.
+function terlalu_panjang(array $isian) {
+    foreach ($isian as [$teks, $maks]) if (mb_strlen($teks) > $maks) return true;
+    return false;
+}
 const STATUS_LIST = ['Diterima', 'Diproses', 'Selesai', 'Diambil', 'Diantar'];

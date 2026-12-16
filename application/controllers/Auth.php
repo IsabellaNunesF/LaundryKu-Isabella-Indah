@@ -33,7 +33,11 @@ class Auth extends Controller {
         $this->view('auth/ganti_password', ['judul' => 'Ganti Password', 'err' => $err, 'wajib' => !empty($_SESSION['wajib_ganti'])]);
     }
     public function logout() {
-        $_SESSION = []; session_destroy();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); header('Allow: POST'); exit('Method Not Allowed'); }
+        $_SESSION = [];
+        $c = session_get_cookie_params();
+        setcookie(session_name(), '', time() - 3600, $c['path'], $c['domain'], $c['secure'], $c['httponly']);
+        session_destroy();
         redirect('auth/login');
     }
 }
