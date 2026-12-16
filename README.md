@@ -192,3 +192,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 41: logo LaundryKu
 - Logo baru (tanpa tulisan "Sistem Informasi Laundry") di bilah atas, login, lacak, dan profil.
 - Watermark diganti logo ini, lebih kecil, diam di tengah layar saat digulir, termasuk saat nota dibuka. Menggantikan watermark Tahap 12.
+
+### Tahap 42: merapikan tabel dan form
+- Kotak cari ganda di halaman Pelanggan dihapus.
+- Tombol form diberi jarak, isi tabel sejajar tengah, tombol Ubah dan Hapus rata kanan.

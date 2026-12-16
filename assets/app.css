@@ -80,3 +80,14 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .content .dataTables_wrapper>.row:not(:nth-child(2))>div{padding:0 4px}
 .pagination>li>a,.pagination>li>span{border-color:var(--garis);color:var(--biru)}
 .pagination>.active>a,.pagination>.active>a:hover,.pagination>.active>a:focus{background:var(--biru);border-color:var(--biru)}
+
+/* Kerapian: jarak tombol form, isi tabel sejajar tengah, tombol aksi di kanan */
+.content form>p{margin:16px 0 0}
+.content th,.content td{vertical-align:middle}
+.content td .btn{padding:5px 14px;font-size:13px}
+.content td form{margin:0}
+.content td.aksi{white-space:nowrap;text-align:right;width:1%}
+.content td.aksi .btn+form{margin-left:6px}
+.content .card>h3:first-child{margin-top:0}
+.content .dataTables_wrapper label{margin:0}.content .dataTables_filter label{text-align:right!important}
+.content .dataTables_info{padding-top:0}.content .dataTables_paginate .pagination{margin:0}
