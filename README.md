@@ -202,3 +202,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 
 ### Tahap 44: foto di profil pengembang
 - Kedua pengembang tampil bersebelahan, foto persegi panjang bersudut tumpul, nama dan NIM di bawahnya. Foto tetap tidak ikut git.
+
+### Tahap 45: jarak di profil pengembang
+- Jarak antar kartu dan di dalam kartu diperlebar.
