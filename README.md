@@ -196,3 +196,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 42: merapikan tabel dan form
 - Kotak cari ganda di halaman Pelanggan dihapus.
 - Tombol form diberi jarak, isi tabel sejajar tengah, tombol Ubah dan Hapus rata kanan.
+
+### Tahap 43: menu samping diam
+- Logo di bilah atas digeser ke kiri. Bilah atas dan menu samping tidak ikut tergulir.

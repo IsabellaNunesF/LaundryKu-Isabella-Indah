@@ -91,3 +91,14 @@ body:after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;background:ur
 .content .card>h3:first-child{margin-top:0}
 .content .dataTables_wrapper label{margin:0}.content .dataTables_filter label{text-align:right!important}
 .content .dataTables_info{padding-top:0}.content .dataTables_paginate .pagination{margin:0}
+
+/* Logo di kiri bilah atas; bilah atas dan menu samping diam saat halaman digulir (layar lebar) */
+@media(min-width:768px){
+.main-header .logo{text-align:left;padding:0 18px}
+.sidebar-collapse .main-header .logo{text-align:center;padding:0}
+.main-header{position:fixed;top:0;left:0;right:0}
+.main-sidebar{position:fixed;bottom:0;overflow-y:auto}
+.sidebar-collapse .main-sidebar{overflow:visible}
+.content-wrapper{padding-top:50px}
+}
+@media print{.content-wrapper{padding-top:0}}
