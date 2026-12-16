@@ -141,7 +141,11 @@ class Order_controller extends Controller {
             }
         }
         if ($err) flash($err, 'err');
-        else { (new Pembayaran_model($this->db))->tambah($no, user()['id'], $tanggal, $metode, $nom, $file); flash('Pembayaran dicatat.'); }
+        elseif ((new Pembayaran_model($this->db))->tambah($no, user()['id'], $tanggal, $metode, $nom, $file)) flash('Pembayaran dicatat.');
+        else {
+            if ($file) @unlink(FCPATH . 'uploads/bukti/' . $file);
+            flash('Order ini baru saja dibayar dari tempat lain. Periksa sisa tagihan.', 'err');
+        }
     }
 
     // Koreksi salah catat, khusus pemilik. Foto buktinya ikut dibuang.

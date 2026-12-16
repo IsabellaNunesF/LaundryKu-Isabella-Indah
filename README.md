@@ -140,3 +140,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 ### Tahap 29: tes di dalam repo
 - `php tests/alur_test.php` menguji order, pembayaran, status, login, dan sesi. MySQL harus hidup.
 - Tes memakai database sementara `laundryku_test`, jadi data asli tidak disentuh.
+
+### Tahap 30: pembayaran serentak
+- Baris order dikunci saat membayar, dan sisa tagihan dihitung ulang di dalam kunci.

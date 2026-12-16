@@ -12,7 +12,15 @@ class Pembayaran_model extends Model {
         if ($file !== false) $this->query("DELETE FROM pembayaran WHERE id_bayar=?", [$id]);
         return $file;
     }
+    // Baris order dikunci, supaya dua pembayaran serentak tidak melebihi tagihan. false kalau melebihi sisa.
     public function tambah($no, $idUser, $tgl, $metode, $nominal, $file) {
+        $this->db->beginTransaction();
+        $total = (int)$this->query("SELECT total FROM `order` WHERE no_order=? FOR UPDATE", [$no])->fetchColumn();
+        // FOR UPDATE: baca pembayaran terbaru, bukan salinan awal transaksi
+        $dibayar = (int)$this->query("SELECT COALESCE(SUM(nominal),0) FROM pembayaran WHERE no_order=? FOR UPDATE", [$no])->fetchColumn();
+        if ($nominal > $total - $dibayar) { $this->db->rollBack(); return false; }
         $this->query("INSERT INTO pembayaran (no_order,id_pengguna,tgl_bayar,metode,nominal,bukti_transfer) VALUES (?,?,?,?,?,?)", [$no, $idUser, $tgl, $metode, $nominal, $file]);
+        $this->db->commit();
+        return true;
     }
 }
