@@ -228,3 +228,7 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 49: batal bayar mengembalikan status
 - Kalau pembayaran dibatalkan dan order Diambil/Diantar jadi belum lunas, statusnya kembali ke Selesai. Alasannya tampil di layar dan dicatat di `application/catatan_status.log` (tidak ikut git).
 - Kolom "Order" menulis "Selesai" hanya kalau Diambil/Diantar dan lunas.
+
+### Tahap 50: tes migrasi
+- `tests/alur_test.php` menjalankan migrasi pada database skema lama (`tests/skema_lama.sql`), memeriksa kode, nomor order, 8 foreign key, lalu memastikan jalan kedua tidak merusak data.
+- Folder sementara tes dibuat unik, supaya catatan jeda login dari run sebelumnya tidak mengunci akun tes.

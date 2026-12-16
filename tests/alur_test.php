@@ -4,7 +4,7 @@
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
 
 $akar = dirname(__DIR__);
-$salin = sys_get_temp_dir() . '/laundryku_test_' . getmypid();
+$salin = sys_get_temp_dir() . '/laundryku_test_' . bin2hex(random_bytes(6)); // unik: catatan jeda login memakai path ini
 $port = 8899;
 $db = new PDO('mysql:host=127.0.0.1;charset=utf8mb4', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
 
@@ -151,9 +151,54 @@ try {
     cek($model->tambah($no, $idP, $hari, 'Cash', 999999, null) === false && $model->tambah($no, $idP, $hari, 'Cash', 1000, null) === true, 'model menolak bayar melebihi sisa');
     $pemilik->buka("order/detail/$no");
     cek(strpos($pemilik->isi, 'hanya bisa dibuka di laptop ini') !== false, 'peringatan link localhost');
+    // Migrasi database lama, dijalankan lewat mysql.exe seperti saat dipakai sungguhan.
+    $mysql = getenv('MYSQL_BIN') ?: (glob('C:/laragon/bin/mysql/*/bin/mysql.exe')[0] ?? 'mysql');
+    $jalankan = function ($file, $paksa = false) use ($mysql) {
+        $p = proc_open(array_merge([$mysql, '-u', 'root'], $paksa ? ['--force'] : [], ['laundryku_migrasi_test']), [0 => ['file', $file, 'r'], 1 => ['pipe', 'w'], 2 => ['redirect', 1]], $pipa);
+        $teks = stream_get_contents($pipa[1]);
+        return [proc_close($p), $teks];
+    };
+    $db->exec('DROP DATABASE IF EXISTS laundryku_migrasi_test');
+    $db->exec('CREATE DATABASE laundryku_migrasi_test');
+    $lama = new PDO('mysql:host=127.0.0.1;dbname=laundryku_migrasi_test;charset=utf8mb4', 'root', '', [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+    $jalankan("$akar/tests/skema_lama.sql");
+    $lama->exec("INSERT INTO pelanggan (nama) VALUES ('Contoh')");
+    // order LK- lama, dan satu order yang sudah berkode ODR
+    foreach (['LK-261216-001', 'ODR001'] as $i => $n) {
+        $lama->exec("INSERT INTO `order` VALUES ('$n', 1, 1, '2026-12-16', '2026-12-19', 'Diterima', 7000, 'token$i')");
+        $lama->exec("INSERT INTO detail_order (no_order,id_layanan,jumlah,harga_satuan,subtotal) VALUES ('$n', 1, 1, 7000, 7000)");
+        $lama->exec("INSERT INTO pembayaran (no_order,id_pengguna,tgl_bayar,metode,nominal) VALUES ('$n', 2, '2026-12-16', 'Cash', 1000)");
+        $lama->exec("INSERT INTO antar_jemput (no_order,id_pengguna,alamat,jadwal) VALUES ('$n', 2, 'A', '2026-12-17 09:00')");
+    }
+    $isi = function () use ($lama) {
+        $semua = [];
+        foreach (['pengguna', 'pelanggan', 'layanan', '`order`', 'detail_order', 'pembayaran', 'antar_jemput'] as $t) $semua[$t] = $lama->query("SELECT * FROM $t ORDER BY 1")->fetchAll(PDO::FETCH_NUM);
+        return $semua;
+    };
+    $fk = fn() => (int)$lama->query("SELECT COUNT(*) FROM information_schema.referential_constraints WHERE constraint_schema='laundryku_migrasi_test'")->fetchColumn();
+    $gabung = fn($sql) => implode(' ', $lama->query($sql)->fetchAll(PDO::FETCH_COLUMN));
+
+    [$kode1] = $jalankan("$akar/database/migrasi_kode.sql");
+    [$kode2] = $jalankan("$akar/database/migrasi_antar_jemput.sql");
+    cek($kode1 === 0 && $kode2 === 0, 'migrasi database lama berjalan');
+    cek($gabung('SELECT id_pengguna FROM pengguna ORDER BY 1') === 'US001 US002' && $gabung('SELECT id_pelanggan FROM pelanggan') === 'PLG001'
+        && $gabung('SELECT id_layanan FROM layanan ORDER BY 1 LIMIT 1') === 'KL001', 'migrasi: kode pengguna, pelanggan, layanan');
+    cek($gabung('SELECT no_order FROM `order` ORDER BY 1') === 'ODR001 ODR002', 'migrasi: order LK menjadi ODR002, ODR001 tetap');
+    cek($gabung("SELECT token_tracking FROM `order` ORDER BY no_order") === 'token1 token0', 'migrasi: nomor tidak tertukar');
+    cek($gabung('SELECT CONCAT(id_detail, \'>\', no_order) FROM detail_order ORDER BY 1') === 'DODR001>ODR002 DODR002>ODR001'
+        && $gabung('SELECT CONCAT(id_bayar, \'>\', no_order, \'>\', id_pengguna) FROM pembayaran ORDER BY 1') === 'BYR001>ODR002>US002 BYR002>ODR001>US002'
+        && $gabung('SELECT CONCAT(id_aj, \'>\', no_order) FROM antar_jemput ORDER BY 1') === 'AJ001>ODR002 AJ002>ODR001', 'migrasi: data anak mengikuti induknya');
+    cek($fk() === 8, 'migrasi: 8 foreign key');
+
+    $sebelum = $isi();
+    [$kode, $teks] = $jalankan("$akar/database/migrasi_kode.sql");
+    cek($kode !== 0 && stripos($teks, 'migrasi sudah pernah dijalankan') !== false && $isi() === $sebelum && $fk() === 8, 'migrasi kedua ditolak tanpa merusak data');
+    $jalankan("$akar/database/migrasi_kode.sql", true); // alat yang lanjut walau ada error
+    cek($isi() === $sebelum && $fk() === 8, 'migrasi kedua yang dipaksa lanjut tidak merusak data');
 } finally {
     proc_terminate($server); proc_close($server);
     $db->exec('DROP DATABASE IF EXISTS laundryku_test');
+    $db->exec('DROP DATABASE IF EXISTS laundryku_migrasi_test');
     if ($gagal) echo file_get_contents("$salin/server.log");
     buang($salin);
 }
