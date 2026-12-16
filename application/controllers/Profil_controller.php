@@ -15,7 +15,7 @@ class Profil_controller extends Controller {
     private function pengembang() {
         return [
             ['nama' => 'Isabella Nunes Fernandes', 'nim' => '2522500038', 'foto' => 'assets/dev/isabella.jpg'],
-            ['nama' => 'Indah Permata Sriningsih', 'nim' => '2522500049', 'foto' => 'assets/dev/indah.jpg'],
+            ['nama' => 'Indah Permata Sriningsih', 'nim' => '2522500041', 'foto' => 'assets/dev/indah.jpg'],
         ];
     }
 }

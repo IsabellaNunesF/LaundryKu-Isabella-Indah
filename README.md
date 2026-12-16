@@ -96,3 +96,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 ### Tahap 16: wajib lunas sebelum diambil atau diantar
 - Order yang belum lunas tidak bisa diubah ke status Diambil atau Diantar, berlaku untuk semua pengguna. Aturan ini menggantikan "hanya peringatan" pada Tahap 11.
 - Status lain tetap bebas dipilih, dan pembayaran tetap boleh dicatat kapan saja.
+
+### Tahap 17: perbaikan NIM
+- NIM di halaman profil pengembang dibetulkan.
