@@ -6,6 +6,18 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 
+## Aturan yang berlaku sekarang
+- Status: bebas dipilih di antara Diterima, Diproses, Selesai, Diambil, Diantar. Order harus lunas sebelum Diambil atau Diantar, untuk semua pengguna.
+- Pembayaran: boleh kapan saja, tidak melebihi sisa. Karyawan hanya bertanggal hari ini; pemilik boleh tanggal lampau.
+- Hapus dan batalkan pembayaran: khusus pemilik. Order yang punya pembayaran tidak bisa dihapus.
+
+Catatan tahap di bawah adalah riwayat; kalau berbeda, ikuti aturan di atas.
+
+## Backup database
+`C:\laragon\bin\mysql\mysql-8.0.30-winx64\bin\mysqldump -u root -r laundryku-backup.sql laundryku`
+
+Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data pelanggan. Foto bukti di `uploads/bukti/` disalin terpisah.
+
 ## Catatan pengembangan
 
 ### Tahap 1: MVC dan perbaikan keamanan dasar
@@ -152,3 +164,6 @@ Cara memasang dan memakai: [LANGKAH.md](LANGKAH.md).
 
 ### Tahap 33: pengaturan tidak terpakai dihapus
 - `index_page` dihapus. Aplikasi memang memerlukan mod_rewrite.
+
+### Tahap 34: ringkasan aturan dan backup di README
+- Aturan yang berlaku sekarang dan cara backup ditulis di bagian atas README.
