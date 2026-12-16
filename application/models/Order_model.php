@@ -25,17 +25,15 @@ class Order_model extends Model {
         return $this->query("SELECT d.*, l.nama_layanan, l.paket_ukuran, l.kategori FROM detail_order d JOIN layanan l ON l.id_layanan=d.id_layanan WHERE d.no_order=? ORDER BY d.id_detail", [$no])->fetchAll();
     }
     // $baris: [id_layanan, jumlah, harga, subtotal, keterangan]
-    public function simpan($idPel, $idUser, $lama, $total, array $baris) {
+    public function simpan($idPel, $idUser, $tglEstimasi, $total, array $baris) {
         // Kunci supaya dua order yang disimpan bersamaan tidak mendapat nomor yang sama.
         if ($this->query("SELECT GET_LOCK('laundryku_no_order', 10)")->fetchColumn() != 1) throw new RuntimeException('Gagal mengunci nomor order.');
         try {
             $this->db->beginTransaction();
-            $awal = 'LK-' . date('ymd') . '-';
-            $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 11) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE ?", [$awal . '%'])->fetchColumn();
-            $no = $awal . str_pad($ada + 1, 3, '0', STR_PAD_LEFT);
-            $token = bin2hex(random_bytes(8));
+            $no = $this->buatNoOrder();
+            $token = $this->buatToken();
             $this->query("INSERT INTO `order` (no_order,id_pelanggan,id_pengguna,tgl_terima,tgl_estimasi,status,total,token_tracking) VALUES (?,?,?,?,?,?,?,?)",
-                [$no, $idPel, $idUser, date('Y-m-d'), date('Y-m-d', strtotime("+$lama days")), 'Diterima', $total, $token]);
+                [$no, $idPel, $idUser, date('Y-m-d'), $tglEstimasi, 'Diterima', $total, $token]);
             $ins = $this->db->prepare("INSERT INTO detail_order (no_order,id_layanan,jumlah,harga_satuan,subtotal,keterangan) VALUES (?,?,?,?,?,?)");
             foreach ($baris as $b) $ins->execute([$no, $b[0], $b[1], $b[2], $b[3], $b[4]]);
             $this->db->commit();
@@ -47,6 +45,13 @@ class Order_model extends Model {
             $this->query("SELECT RELEASE_LOCK('laundryku_no_order')");
         }
     }
+    // Dipanggil di dalam kunci milik simpan().
+    private function buatNoOrder() {
+        $awal = 'LK-' . date('ymd') . '-';
+        $ada = $this->query("SELECT COALESCE(MAX(CAST(SUBSTRING(no_order, 11) AS UNSIGNED)), 0) FROM `order` WHERE no_order LIKE ?", [$awal . '%'])->fetchColumn();
+        return $awal . str_pad($ada + 1, 3, '0', STR_PAD_LEFT);
+    }
+    private function buatToken() { return bin2hex(random_bytes(8)); }
     // Order yang punya pembayaran ditolak foreign key, lalu seluruh penghapusan dibatalkan.
     public function hapus($no) {
         $this->db->beginTransaction();

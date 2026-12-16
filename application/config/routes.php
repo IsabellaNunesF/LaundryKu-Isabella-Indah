@@ -5,6 +5,7 @@ $route['auth/login']          = ['Auth', 'login'];
 $route['auth/logout']         = ['Auth', 'logout'];
 $route['auth/ganti-password'] = ['Auth', 'gantiPassword'];
 $route['order']               = ['Order_controller', 'index'];
+$route['order/hitung']        = ['Order_controller', 'hitungSubtotal'];
 $route['order/tambah']        = ['Order_controller', 'tambah'];
 $route['order/detail/(:any)'] = ['Order_controller', 'detail'];
 $route['order/status']        = ['Order_controller', 'status'];

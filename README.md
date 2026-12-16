@@ -3,8 +3,6 @@ Pengembangan web sistem informasi LaundryKu (mata kuliah Metodologi Pengembangan
 
 Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan tarif, order, pembayaran, antar jemput, laporan, dan halaman tracking pelanggan.
 
-## Cara menjalankan
-Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laundryku`, jalankan `database/laundryku.sql`, lalu buka `http://localhost/laundryku/`.
 
 ## Catatan pengembangan
 
@@ -58,3 +56,9 @@ Lihat [LANGKAH.md](LANGKAH.md). Ringkasnya: salin folder ke `C:\laragon\www\laun
 - Halaman login dan tracking pelanggan memakai template Zay (TemplateMo), sama seperti halaman publik pada repo acuan.
 - Halaman admin tetap AdminLTE, dengan warna Zay (hijau dan gelap) dan kartu ringkasan berikon di Beranda.
 - Penyesuaian warna ada di `assets/app.css` (admin) dan `assets/publik.css` (pelanggan).
+
+### Tahap 9: alur order sesuai sequence diagram
+- Form order menampilkan subtotal, total, dan tanggal estimasi sebelum disimpan. Angkanya dihitung oleh controller (`order/hitung`), sama dengan yang dipakai saat menyimpan.
+- Nama method mengikuti diagram: `hitungSubtotal`, `ambilTarif`, `simpanOrder`, `buatNoOrder`, `buatToken`.
+- Nota langsung terbuka setelah order disimpan.
+- Struktur tabel sudah sesuai ERD, tidak ada perubahan database.

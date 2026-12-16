@@ -8,29 +8,54 @@ class Order_controller extends Controller {
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $idPel = (int)($_POST['id_pelanggan'] ?? 0);
-            $map = []; foreach ($layanan as $l) $map[$l['id_layanan']] = $l;
-            $baris = []; $total = 0; $lama = 1;
-            foreach (($_POST['id_layanan'] ?? []) as $i => $idl) {
-                $idl = (int)$idl; $jml = (float)str_replace(',', '.', $_POST['jumlah'][$i] ?? 0);
-                $harga = (int)($_POST['harga'][$i] ?? 0);
-                if (!$idl && $jml <= 0) continue;                      // baris kosong
-                if (terlalu_panjang([[trim($_POST['ket'][$i] ?? ''), 255]])) { $err = 'Keterangan maksimal 255 karakter.'; break; }
-                if ($jml > 9999) { $err = 'Jumlah terlalu besar.'; break; }
-                if (!isset($map[$idl]) || $jml <= 0) { $err = 'Setiap baris harus punya layanan dan jumlah lebih dari 0.'; break; }
-                $l = $map[$idl];
-                if ($harga < $l['harga_min'] || $harga > $l['harga_max']) { $err = 'Harga ' . $l['nama_layanan'] . ' di luar tarif.'; break; }
-                $sub = (int)round($jml * $harga); $total += $sub; $lama = max($lama, (int)$l['lama_pengerjaan']);
-                $baris[] = [$idl, $jml, $harga, $sub, trim($_POST['ket'][$i] ?? '')];
-            }
+            ['baris' => $baris, 'total' => $total, 'lama' => $lama, 'err' => $err] = $this->hitungOrder($_POST);
             if (!$err && !$idPel) $err = 'Pilih pelanggan.';
             if (!$err && !$baris) $err = 'Tambahkan minimal satu layanan.';
             if (!$err) {
-                $no = (new Order_model($this->db))->simpan($idPel, user()['id'], $lama, $total, $baris);
+                $no = $this->simpanOrder($idPel, $lama, $total, $baris);
                 flash("Order $no tersimpan. Kirim nota ke pelanggan lewat tombol WhatsApp di bawah.");
-                redirect('order/detail/' . $no);
+                redirect('order/detail/' . $no . '?baru=1');
             }
         }
         $this->view('order/tambah', ['judul' => 'Order Baru', 'layanan' => $layanan, 'pel' => $pel, 'err' => $err]);
+    }
+
+    // Sequence diagram pesan 3-6: subtotal dan tanggal estimasi sebelum order disimpan.
+    public function hitungSubtotal() {
+        require_login();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') { http_response_code(405); header('Allow: POST'); exit('Method Not Allowed'); }
+        $h = $this->hitungOrder($_POST);
+        header('Content-Type: application/json');
+        echo json_encode(['subtotal' => (object)$h['subtotal'], 'total' => $h['total'],
+            'tanggalEstimasi' => $h['baris'] ? tgl($this->tanggalEstimasi($h['lama'])) : '-']);
+    }
+
+    private function tanggalEstimasi($lama) { return date('Y-m-d', strtotime("+$lama days")); }
+
+    // Sequence diagram pesan 8-10.
+    private function simpanOrder($idPel, $lama, $total, array $baris) {
+        return (new Order_model($this->db))->simpan($idPel, user()['id'], $this->tanggalEstimasi($lama), $total, $baris);
+    }
+
+    // Dipakai untuk pratinjau dan penyimpanan, supaya angkanya selalu sama. Baris yang salah dilewati.
+    private function hitungOrder(array $post) {
+        $layanan = new Layanan_model($this->db);
+        $baris = []; $subtotal = []; $total = 0; $lama = 1; $err = '';
+        foreach ((array)($post['id_layanan'] ?? []) as $i => $idl) {
+            $idl = (int)$idl; $jml = (float)str_replace(',', '.', $post['jumlah'][$i] ?? 0);
+            $harga = (int)($post['harga'][$i] ?? 0); $ket = trim($post['ket'][$i] ?? '');
+            if (!$idl && $jml <= 0) continue;                      // baris kosong
+            $tarif = $idl ? $layanan->ambilTarif($idl) : false;
+            if (terlalu_panjang([[$ket, 255]])) $salah = 'Keterangan maksimal 255 karakter.';
+            elseif ($jml > 9999) $salah = 'Jumlah terlalu besar.';
+            elseif (!$tarif || $jml <= 0) $salah = 'Setiap baris harus punya layanan dan jumlah lebih dari 0.';
+            elseif ($harga < $tarif['harga_min'] || $harga > $tarif['harga_max']) $salah = 'Harga ' . $tarif['nama_layanan'] . ' di luar tarif.';
+            else $salah = '';
+            if ($salah) { $err = $err ?: $salah; continue; }
+            $sub = (int)round($jml * $harga); $total += $sub; $lama = max($lama, (int)$tarif['lama_pengerjaan']);
+            $subtotal[$i] = $sub; $baris[] = [$idl, $jml, $harga, $sub, $ket];
+        }
+        return compact('baris', 'subtotal', 'total', 'lama', 'err');
     }
 
     public function index() {

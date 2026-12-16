@@ -8,8 +8,8 @@
 <h3>Layanan</h3>
 <table id="tb"><tr><th>Layanan</th><th>Jumlah (Kg / satuan)</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr></table>
 <p><button type="button" class="btn abu" onclick="tambah()">+ Tambah baris layanan</button></p>
-<p><b>Total: <span id="total">Rp0</span></b></p>
-<p class="kecil">Nomor order, estimasi selesai, dan token tracking dibuat otomatis saat disimpan.</p>
+<p><b>Total: <span id="total">Rp0</span></b><br>Estimasi selesai: <b id="estimasi">-</b></p>
+<p class="kecil">Nomor order dan token tracking dibuat otomatis saat disimpan.</p>
 <button class="btn">Simpan order</button></form>
 <script>
 const L = <?= json_encode($layanan, JSON_UNESCAPED_UNICODE) ?>;
@@ -33,12 +33,15 @@ function pilih(sel) {
   }
   hitung();
 }
-function hitung() {
-  let t = 0;
-  document.querySelectorAll('#tb tr').forEach((tr, i) => { if (!i) return;
-    const s = (parseFloat(tr.querySelector('[name="jumlah[]"]').value) || 0) * (parseFloat(tr.querySelector('[name="harga[]"]').value) || 0);
-    tr.querySelector('.sub').textContent = rp(s); t += Math.round(s); });
-  document.getElementById('total').textContent = rp(t);
+let urutan = 0;
+async function hitung() {
+  const ini = ++urutan;
+  const r = await fetch(<?= json_encode(site_url('order/hitung')) ?>, {method: 'POST', body: new FormData(document.getElementById('tb').closest('form'))});
+  if (!r.ok || ini !== urutan) return; // abaikan jawaban lama
+  const d = await r.json();
+  document.querySelectorAll('#tb .sub').forEach((td, i) => td.textContent = rp(d.subtotal[i] || 0));
+  document.getElementById('total').textContent = rp(d.total);
+  document.getElementById('estimasi').textContent = d.tanggalEstimasi;
 }
 tambah();
 </script>
