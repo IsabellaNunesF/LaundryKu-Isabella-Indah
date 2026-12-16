@@ -31,7 +31,7 @@ $uri = $_GET['route'] ?? ($_SERVER['PATH_INFO'] ?? '');
 $tujuan = is_string($uri) ? (new Router($route))->cari($uri) : null;
 if (!$tujuan) { http_response_code(404); exit('Halaman tidak ditemukan.'); }
 define('ROUTE', trim($uri, '/'));
-if (ROUTE !== 'lacak') { // halaman pelanggan tidak memakai sesi
+if (ROUTE !== 'lacak' && ROUTE !== 'profil') { // halaman publik tidak memakai sesi
     session_start();
     if ($_SERVER['REQUEST_METHOD'] === 'POST') cek_csrf();
 }

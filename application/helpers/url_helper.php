@@ -15,3 +15,4 @@ function base_url_track() {
     return $skema . '://' . $_SERVER['HTTP_HOST'] . rtrim(base_url(), '/');
 }
 function link_tracking($token) { return base_url_track() . '/track.php?t=' . $token; }
+function link_profil() { return base_url_track() . '/profil.php'; }

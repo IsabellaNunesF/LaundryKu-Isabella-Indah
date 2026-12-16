@@ -87,3 +87,8 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 
 ### Tahap 14: nota tertutup
 - Draf nota baru muncul setelah "Lihat nota" diklik.
+
+### Tahap 15: profil pengembang
+- Nota WhatsApp diakhiri blok profil pengembang dan link ke `profil.php`.
+- `profil.php` halaman publik tanpa login dan tidak diindeks mesin pencari.
+- Foto diletakkan sendiri di `assets/dev/isabella.jpg` dan `assets/dev/indah.jpg`. Foto tidak ikut ke git.

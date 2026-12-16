@@ -91,7 +91,7 @@ class Order_controller extends Controller {
         $det = $order->detail($no);
         $link = link_tracking($o['token_tracking']);
         $bay = $pembayaran->untukOrder($no);
-        $pesanNota = $this->susunNota($o, $det, $bay, $dibayar, $link);
+        $pesanNota = $this->susunNota($o, $det, $bay, $dibayar, $link, link_profil());
         $pesanSelesai = "Halo {$o['nama']}, cucian Anda (No. Order $no) di Laundry Salma sudah selesai. Silakan diambil atau tunggu pengantaran.\nStatus: $link";
 
         $this->view('order/detail', ['judul' => 'Order ' . $no, 'no' => $no, 'o' => $o, 'dibayar' => $dibayar, 'sisa' => $sisa, 'det' => $det,
@@ -100,7 +100,7 @@ class Order_controller extends Controller {
     }
 
     // Nota elektronik: ditampilkan di layar dan dikirim lewat WhatsApp. *teks* berarti tebal.
-    private function susunNota(array $o, array $det, array $bay, $dibayar, $link) {
+    private function susunNota(array $o, array $det, array $bay, $dibayar, $link, $link_profil = '') {
         $rp = fn($n) => 'Rp ' . number_format((float)$n, 0, ',', '.');
         $garis = '---------------------------';
         $n = ['*NOTA ELEKTRONIK*', '*Laundry Salma*', 'Jl. Tj. Bunga, Air Itam, Pangkalpinang', $garis,
@@ -118,6 +118,8 @@ class Order_controller extends Controller {
         if (!$bay) $n[] = 'Belum ada pembayaran';
         array_push($n, $garis, 'Total = *' . $rp($o['total']) . '*', 'Sisa Pembayaran = *' . $rp(max(0, $o['total'] - $dibayar)) . '*', $garis,
             '*=== ' . status_bayar($o['total'], $dibayar) . ' ===*', 'Pantau status cucian:', $link, $garis, 'Terima kasih, Laundry Salma');
+        array_push($n, $garis, '*Profil Pengembang*', 'Isabella Nunes Fernandes', 'Indah Permata Sriningsih', 'ISB Atma Luhur Pangkalpinang');
+        if ($link_profil !== '') $n[] = 'Foto dan profil: ' . $link_profil;
         return implode("\n", $n);
     }
 
