@@ -84,3 +84,6 @@ Aplikasi pencatatan order laundry untuk Laundry Salma: pelanggan, layanan dan ta
 - Urutan halaman detail order: rincian dan subtotal, pembayaran, lalu nota dan tombol WhatsApp.
 - Nota berisi kasir, nomor nota, tanggal masuk dan estimasi, rincian layanan, riwayat pembayaran, total, dan sisa.
 - Status pembayaran pada nota: LUNAS, DP (baru dibayar sebagian), atau BELUM LUNAS (belum ada pembayaran). Daftar order memakai istilah yang sama.
+
+### Tahap 14: nota tertutup
+- Draf nota baru muncul setelah "Lihat nota" diklik.

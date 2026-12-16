@@ -27,7 +27,7 @@
 <p><button class="btn">Catat pembayaran</button></p></form><?php endif; ?>
 
 <h3>Nota</h3>
-<details class="card nota" open><summary><b>Lihat nota</b></summary><pre style="white-space:pre-wrap;margin-top:10px"><?= preg_replace('/\*([^*\n]+)\*/', '<b>$1</b>', h($pesanNota)) ?></pre></details>
+<details class="card nota"><summary><b>Lihat nota</b></summary><pre style="white-space:pre-wrap;margin-top:10px"><?= preg_replace('/\*([^*\n]+)\*/', '<b>$1</b>', h($pesanNota)) ?></pre></details>
 
 <h3>Kirim lewat WhatsApp</h3>
 <div class="card noprint">
