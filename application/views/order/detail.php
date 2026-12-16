@@ -2,9 +2,11 @@
 <div class="row">
 <div class="card"><b>Pelanggan</b> <?= h($o['id_pelanggan']) ?><br><?= h($o['nama']) ?><br><?= h($o['no_hp'] ?: 'tanpa nomor WhatsApp') ?><br><span class="kecil"><?= h($o['alamat_pel']) ?></span></div>
 <div class="card"><b>Waktu</b><br>Terima: <?= tgl($o['tgl_terima']) ?><br>Estimasi selesai: <?= tgl($o['tgl_estimasi']) ?><br><span class="kecil">Dicatat oleh <?= h($o['petugas']) ?></span></div>
+<?php if (!in_array($o['status'], ['Diambil', 'Diantar'], true)): ?>
 <div class="card noprint"><b>Ubah status</b>
 <form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($no) ?>"><input type="hidden" name="kembali" value="order/detail">
 <select name="status"><?php foreach (STATUS_LIST as $x): ?><option <?= $o['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select> <button class="btn">Simpan</button></form></div>
+<?php endif; ?>
 </div>
 
 <table><tr><th>Layanan</th><th>Jumlah</th><th>Harga satuan</th><th>Subtotal</th><th>Keterangan</th></tr>

@@ -10,7 +10,8 @@
 <?php foreach ($rows as $r): $bay = status_bayar($r['total'], $r['dibayar']); ?>
 <tr><td><a href="<?= site_url('order/detail') ?>/<?= h($r['no_order']) ?>"><?= h($r['no_order']) ?></a></td><td><?= h($r['nama']) ?></td><td><?= tgl($r['tgl_terima']) ?></td><td><?= tgl($r['tgl_estimasi']) ?></td>
 <td><?= rupiah($r['total']) ?></td><td><?= $bay ?></td>
+<?php if (in_array($r['status'], ['Diambil', 'Diantar'], true)): ?><td><?= h($r['status']) ?></td><?php else: ?>
 <td><form method="post" action="<?= site_url('order/status') ?>"><?= csrf_field() ?><input type="hidden" name="no" value="<?= h($r['no_order']) ?>">
-<select name="status" onchange="this.form.submit()"><?php foreach (STATUS_LIST as $x): ?><option <?= $r['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select></form></td>
+<select name="status" onchange="this.form.submit()"><?php foreach (STATUS_LIST as $x): ?><option <?= $r['status'] === $x ? 'selected' : '' ?>><?= $x ?></option><?php endforeach; ?></select></form></td><?php endif; ?>
 <td><?= in_array($r['status'], ['Diambil', 'Diantar'], true) && $r['dibayar'] >= $r['total'] ? '<span class="badge bg-green">Selesai</span>' : 'Belum selesai' ?></td></tr>
 <?php endforeach; if (!$rows): ?><tr><td colspan="8">Tidak ada order.</td></tr><?php endif; ?></table>

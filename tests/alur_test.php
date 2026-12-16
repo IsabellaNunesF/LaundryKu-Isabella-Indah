@@ -91,6 +91,8 @@ try {
     cek((int)$satu('SELECT SUM(nominal) FROM pembayaran') === 16450, 'pembayaran tercatat');
     $karyawan->kirim('order/status', ['no' => $no, 'status' => 'Diambil'], "order/detail/$no");
     cek($satu('SELECT status FROM `order`') === 'Diambil', 'lunas bisa Diambil');
+    foreach (['Diterima', 'Diproses', 'Selesai'] as $mundur) $karyawan->kirim('order/status', ['no' => $no, 'status' => $mundur], "order/detail/$no");
+    cek($satu("SELECT status FROM `order` WHERE no_order='$no'") === 'Diambil', 'order yang sudah diambil tidak bisa mundur');
     cek(strpos($karyawan->buka('order'), '>Selesai</span>') !== false, 'order yang sudah diambil ditandai selesai');
 
     cek($satu('SELECT id_bayar FROM pembayaran') === 'BYR001', 'kode pembayaran BYR001');

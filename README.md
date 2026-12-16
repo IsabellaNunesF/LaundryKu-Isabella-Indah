@@ -239,3 +239,6 @@ Simpan hasilnya di luar folder aplikasi dan jangan di-commit, karena berisi data
 ### Tahap 52: menghapus kode tidak terpakai
 - Pencarian `$q` di Pelanggan dan logo lama `logo-bulat.png` dihapus.
 - Gaya profil pengembang disatukan di `assets/profil.css`.
+
+### Tahap 53: status order yang sudah keluar dikunci
+- Order berstatus Diambil/Diantar tidak bisa diubah lagi. Pilihan statusnya juga disembunyikan di Daftar Order dan detail order. Satu-satunya jalan kembali ke Selesai: pemilik membatalkan pembayaran.
